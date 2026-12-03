@@ -222,6 +222,27 @@ input[type="range"]{width:100%;accent-color:var(--cyan);cursor:pointer;padding:0
 .chart-toggle{padding:4px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:50px;color:var(--cyan);font-size:.72rem;cursor:pointer;font-family:'JetBrains Mono',monospace}
 .chart-toggle:hover{background:var(--cyan);color:#000}
 
+/* ML PIPELINE VISUALIZER */
+.pipeline-card{background:linear-gradient(135deg,rgba(15,23,42,0.85),rgba(10,15,30,0.92));border:1px solid rgba(124,58,237,0.3);border-radius:24px;padding:30px;margin-bottom:32px;position:relative;overflow:hidden}
+.pipeline-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green))}
+.pipeline-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.pipeline-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px;position:relative}
+.pipe-step{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:16px 14px;cursor:pointer;transition:all .3s;text-align:left;position:relative}
+.pipe-step:hover{border-color:rgba(0,212,255,0.45);transform:translateY(-3px)}
+.pipe-step.active{background:linear-gradient(135deg,rgba(0,212,255,0.14),rgba(124,58,237,0.18));border-color:var(--cyan);box-shadow:0 8px 28px rgba(0,212,255,0.16)}
+.pipe-step.done{border-color:rgba(0,255,136,0.45)}
+.pipe-num{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.pipe-step.done .pipe-num{color:var(--green)}
+.pipe-name{font-size:.88rem;font-weight:700;color:var(--text);line-height:1.3}
+.pipe-sub{font-size:.74rem;color:var(--muted);margin-top:4px}
+.pipe-detail{background:rgba(2,8,23,0.72);border:1px solid var(--border);border-radius:18px;padding:22px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:22px;align-items:center}
+.pipe-code{background:#040914;border:1px solid rgba(0,212,255,0.2);border-radius:12px;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:.76rem;line-height:1.65;color:#cbd5e1;overflow-x:auto;white-space:pre}
+.pipe-metrics{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.pipe-pill{padding:6px 12px;border-radius:50px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.22);font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan)}
+.pipe-pill.green{background:rgba(0,255,136,0.1);border-color:rgba(0,255,136,0.3);color:var(--green)}
+@media(max-width:960px){.pipeline-steps{grid-template-columns:repeat(2,1fr)}.pipe-detail{grid-template-columns:1fr}}
+@media(max-width:560px){.pipeline-steps{grid-template-columns:1fr}}
+
 /* CONTACT */
 .contact-bg{background:var(--bg2)}
 .contact-wrapper{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;align-items:start}
@@ -603,6 +624,45 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
           <div class="sim-grade-badge" id="simBadge">Mention B · Très Bon Niveau</div>
         </div>
       </div>
+    </div>
+
+    <!-- INTERACTIVE ML PIPELINE VISUALIZER -->
+    <div class="pipeline-card reveal">
+      <div class="pipeline-top">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px">Architecture ML · Zéro Donnée Exposée</div>
+          <h3 style="font-size:1.25rem;margin:0">Pipeline d'Entraînement Random Forest <span style="color:var(--green)">(89% Précision)</span></h3>
+        </div>
+        <button class="btn-primary" id="pipePlayBtn" onclick="playPipeline()" style="padding:10px 20px;font-size:.82rem">▶ Simuler l'Entraînement</button>
+      </div>
+      <div class="pipeline-steps" id="pipeSteps">
+        <button type="button" class="pipe-step active" onclick="selectPipe(0)">
+          <div class="pipe-num"><span>01</span><span>Cleaning</span></div>
+          <div class="pipe-name">Nettoyage des Données</div>
+          <div class="pipe-sub">Doublons &amp; Encodage</div>
+        </button>
+        <button type="button" class="pipe-step" onclick="selectPipe(1)">
+          <div class="pipe-num"><span>02</span><span>Features</span></div>
+          <div class="pipe-name">Feature Engineering</div>
+          <div class="pipe-sub">Sélection &amp; Scaling</div>
+        </button>
+        <button type="button" class="pipe-step" onclick="selectPipe(2)">
+          <div class="pipe-num"><span>03</span><span>Split &amp; CV</span></div>
+          <div class="pipe-name">Validation Croisée</div>
+          <div class="pipe-sub">80/20 · 5-Fold CV</div>
+        </button>
+        <button type="button" class="pipe-step" onclick="selectPipe(3)">
+          <div class="pipe-num"><span>04</span><span>Training</span></div>
+          <div class="pipe-name">Random Forest</div>
+          <div class="pipe-sub">100 Arbres (Bagging)</div>
+        </button>
+        <button type="button" class="pipe-step" onclick="selectPipe(4)">
+          <div class="pipe-num"><span>05</span><span>Score</span></div>
+          <div class="pipe-name">Évaluation Finale</div>
+          <div class="pipe-sub">89.0% Accuracy</div>
+        </button>
+      </div>
+      <div class="pipe-detail" id="pipeDetail"></div>
     </div>
 
     <div class="charts-grid reveal">
@@ -1034,6 +1094,76 @@ function updateSim(){
   chart4.update('none');
 }
 updateSim();
+
+// INTERACTIVE ML PIPELINE VISUALIZER
+const pipeData=[
+  {
+    title:'01 · Nettoyage & Préparation (Data Cleaning)',
+    desc:'Vérification de l\'intégrité des entrées, suppression des doublons, traitement des valeurs aberrantes et encodage des variables catégorielles (One-Hot / Label Encoding).',
+    pills:['0 Valeur Manquante','Encodage Catégoriel','Contrôle Qualité'],
+    code:`# 1. Nettoyage & Encodage\ndf = df.drop_duplicates()\ndf = pd.get_dummies(df, drop_first=True)\nassert df.isna().sum().sum() == 0`
+  },
+  {
+    title:'02 · Ingénierie des Variables (Feature Engineering)',
+    desc:'Sélection des variables les plus corrélées à la réussite (notes précédentes, temps d\'étude, absences) et standardisation des échelles numériques.',
+    pills:['Corrélation r = 0.83','StandardScaler','Sélection K-Best'],
+    code:`# 2. Sélection & Normalisation\nfeatures = ['G1', 'G2', 'studytime', 'absences']\nX_scaled = StandardScaler().fit_transform(X[features])`
+  },
+  {
+    title:'03 · Découpage & Validation Croisée (5-Fold CV)',
+    desc:'Séparation stratifiée en 80% pour l\'apprentissage et 20% pour le test final, combinée à une validation croisée à 5 plis pour éviter tout biais.',
+    pills:['Train 80% / Test 20%','5-Fold Cross-Validation','Stratified Split'],
+    code:`# 3. Découpage & Validation Croisée\nX_tr, X_te, y_tr, y_te = train_test_split(\n    X_scaled, y, test_size=0.2, random_state=42\n)`
+  },
+  {
+    title:'04 · Entraînement Random Forest (100 Arbres)',
+    desc:'Construction d\'un ensemble de 100 arbres de décision indépendants (Bagging + sélection aléatoire de variables) afin de réduire la variance et le surapprentissage.',
+    pills:['n_estimators = 100','Critère : Gini','Anti-Overfitting'],
+    code:`# 4. Modèle Random Forest\nrf = RandomForestClassifier(\n    n_estimators=100, max_depth=8, random_state=42\n)\nrf.fit(X_tr, y_tr)`
+  },
+  {
+    title:'05 · Évaluation & Performance Finale (89.0%)',
+    desc:'Prédiction sur le jeu de test jamais vu : Random Forest obtient les meilleurs résultats face à SVM (86%), Arbre de Décision (82%) et KNN (80%).',
+    pills:['Accuracy : 89.0%','F1-Score : 0.88','Meilleur Modèle'],
+    isFinal:true,
+    code:`# 5. Évaluation sur Test Set\ny_pred = rf.predict(X_te)\n# Accuracy: 89.0% | F1-Score: 0.88`
+  }
+];
+let pipeTimer=null;
+function selectPipe(idx){
+  const steps=document.querySelectorAll('#pipeSteps .pipe-step');
+  steps.forEach((s,i)=>{
+    s.classList.toggle('active',i===idx);
+    s.classList.toggle('done',i<idx||(idx===4&&i===4));
+  });
+  const d=pipeData[idx];
+  document.getElementById('pipeDetail').innerHTML=`
+    <div>
+      <h4 style="font-size:1.05rem;color:var(--text);margin-bottom:8px">${d.title}</h4>
+      <p style="font-size:.86rem;color:var(--muted);line-height:1.65;margin:0">${d.desc}</p>
+      <div class="pipe-metrics">${d.pills.map(p=>`<span class="pipe-pill${d.isFinal?' green':''}">${p}</span>`).join('')}</div>
+    </div>
+    <pre class="pipe-code">${d.code}</pre>
+  `;
+}
+function playPipeline(){
+  if(pipeTimer){clearInterval(pipeTimer);pipeTimer=null;}
+  const btn=document.getElementById('pipePlayBtn');
+  btn.textContent='⏳ Simulation en cours...';
+  let step=0;
+  selectPipe(0);
+  pipeTimer=setInterval(()=>{
+    step++;
+    if(step>=pipeData.length){
+      clearInterval(pipeTimer);pipeTimer=null;
+      btn.textContent='▶ Simuler l\'Entraînement';
+      toast('Pipeline terminé : Random Forest prêt (89.0% Précision) !');
+      return;
+    }
+    selectPipe(step);
+  },1200);
+}
+selectPipe(0);
 </script>
 
 </body>
