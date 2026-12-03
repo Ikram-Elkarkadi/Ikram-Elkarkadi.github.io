@@ -190,18 +190,44 @@ section{scroll-margin-top:84px}
 .tag{padding:4px 11px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.18);border-radius:50px;font-size:.72rem;font-weight:600;color:var(--cyan);font-family:'JetBrains Mono',monospace}
 .featured-badge{padding:3px 10px;background:linear-gradient(135deg,var(--purple),var(--pink));border-radius:50px;font-size:.7rem;font-weight:700;color:#fff;letter-spacing:.5px}
 
-/* TIMELINE */
+/* TIMELINE (MODERN GLASS CARDS) */
 .experience-bg{background:var(--bg2)}
-.timeline{position:relative;padding-left:30px}
-.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1.5px;background:linear-gradient(to bottom,var(--cyan),var(--purple),transparent)}
-.timeline-item{position:relative;padding:0 0 42px 36px}
-.timeline-item::before{content:'';position:absolute;left:-6px;top:8px;width:13px;height:13px;background:var(--bg);border:2.5px solid var(--cyan);border-radius:50%;box-shadow:0 0 15px rgba(0,212,255,0.5)}
-.timeline-date{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--cyan);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
-.timeline-title{font-size:1.08rem;font-weight:700;margin-bottom:4px}
+.timeline{position:relative;padding-left:34px;display:flex;flex-direction:column;gap:24px}
+.timeline::before{content:'';position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:linear-gradient(to bottom,var(--green),var(--cyan),var(--purple),transparent)}
+.timeline-item{position:relative;background:linear-gradient(145deg,rgba(15,23,42,0.82),rgba(10,15,30,0.92));border:1px solid var(--border);border-radius:20px;padding:24px 28px;transition:all .3s}
+.timeline-item:hover{border-color:rgba(0,212,255,0.4);transform:translateX(6px);box-shadow:0 14px 40px rgba(0,212,255,0.1)}
+.timeline-item::before{content:'';position:absolute;left:-34px;top:28px;width:14px;height:14px;background:var(--bg);border:3px solid var(--cyan);border-radius:50%;box-shadow:0 0 15px rgba(0,212,255,0.6)}
+.timeline-item.current::before{border-color:var(--green);box-shadow:0 0 16px var(--green)}
+.timeline-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.timeline-date{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--cyan);text-transform:uppercase;letter-spacing:1px}
+.timeline-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;letter-spacing:.5px}
+.timeline-badge.live{background:rgba(0,255,136,0.12);color:var(--green);border:1px solid rgba(0,255,136,0.35)}
+.timeline-badge.pro{background:rgba(124,58,237,0.18);color:#c4b5fd;border:1px solid rgba(124,58,237,0.4)}
+.timeline-badge.done{background:rgba(0,212,255,0.1);color:var(--cyan);border:1px solid rgba(0,212,255,0.3)}
+.timeline-badge .pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+.timeline-title{font-size:1.15rem;font-weight:700;margin-bottom:4px;color:var(--text)}
 .timeline-company{color:var(--muted);font-size:.88rem;margin-bottom:12px}
 .timeline-desc{color:var(--muted);font-size:.88rem;line-height:1.75}
-.timeline-desc ul{padding-left:18px}
+.timeline-desc ul{padding-left:18px;margin-bottom:14px}
 .timeline-desc li{margin-bottom:5px}
+.timeline-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+
+/* PROJECT MODAL ENHANCED */
+.modal-box.wide{max-width:780px;max-height:90vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(0,212,255,0.3) transparent}
+.pmodal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:1px solid var(--border);padding-bottom:12px}
+.pmodal-tab{padding:7px 15px;border-radius:50px;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--muted);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .25s}
+.pmodal-tab.active{background:linear-gradient(135deg,rgba(0,212,255,0.22),rgba(124,58,237,0.28));border-color:var(--cyan);color:#fff}
+.pmodal-pane{display:none;animation:fadeIn .25s ease}
+.pmodal-pane.active{display:block}
+.arch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+@media(max-width:600px){.arch-grid{grid-template-columns:1fr}}
+.arch-box{background:rgba(2,8,23,0.75);border:1px solid rgba(0,212,255,0.2);border-radius:14px;padding:14px}
+.arch-box h5{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan);text-transform:uppercase;margin-bottom:6px}
+.arch-box p{font-size:.82rem;color:var(--muted);line-height:1.55;margin:0}
+.gallery-main{width:100%;height:260px;object-fit:cover;border-radius:14px;border:1px solid var(--border);background:#040914}
+.gallery-thumbs{display:flex;gap:10px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.gallery-thumb{width:96px;height:60px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.65;transition:all .2s;flex-shrink:0}
+.gallery-thumb.active,.gallery-thumb:hover{opacity:1;border-color:var(--cyan)}
 
 /* DATA LAB + LIVE ML SIMULATOR */
 .simulator-card{background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(124,58,237,0.06));border:1px solid rgba(0,212,255,0.25);border-radius:24px;padding:32px;margin-bottom:32px}
@@ -562,29 +588,64 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
       <h2 class="section-title">Formation &amp; <span>Expérience</span></h2>
     </div>
     <div class="timeline">
-      <div class="timeline-item reveal">
-        <div class="timeline-date">2026 — 2027</div>
+      <div class="timeline-item current reveal">
+        <div class="timeline-top">
+          <div class="timeline-date">2026 — 2027</div>
+          <span class="timeline-badge live"><span class="pulse-dot"></span>EN COURS</span>
+        </div>
         <div class="timeline-title">Licence / Bachelor en Science des Données (SD)</div>
         <div class="timeline-company">EST Kelaâ des Sraghna · Université Cadi Ayyad, Maroc</div>
-        <div class="timeline-desc">Études approfondies en méthodologies Data Science, algorithmes de Machine Learning, ingénierie Big Data et modélisation statistique.</div>
+        <div class="timeline-desc">
+          Études approfondies en méthodologies Data Science, algorithmes de Machine Learning, ingénierie Big Data et modélisation statistique.
+          <div class="timeline-tags">
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Big Data</span>
+            <span class="tag">Python</span>
+            <span class="tag">Statistiques</span>
+          </div>
+        </div>
       </div>
+
       <div class="timeline-item reveal">
-        <div class="timeline-date">Stage · Ménara Holding</div>
-        <div class="timeline-title">Stagiaire Data &amp; Développeuse Web</div>
+        <div class="timeline-top">
+          <div class="timeline-date">Juin 2026 · Stage Technique</div>
+          <span class="timeline-badge pro">EXPÉRIENCE PRO</span>
+        </div>
+        <div class="timeline-title">Stagiaire Data &amp; Développeuse Web — Actifs Immobiliers</div>
         <div class="timeline-company">Ménara Holding · Marrakech, Maroc</div>
         <div class="timeline-desc">
           <ul>
-            <li>Conception et développement d'une application web immobilière Full-Stack (Ménara Holding)</li>
-            <li>Intégration de tableaux de bord analytiques interactifs pour le reporting décisionnel (BI)</li>
-            <li>Optimisation des requêtes SQL, réduisant le temps de chargement de 40%</li>
+            <li>Conception d'un écosystème décisionnel Full-Stack (<b>Laravel MVC</b>, <b>MySQL</b>, <b>Chart.js</b>, <b>Leaflet.js</b>) pour le pilotage du patrimoine immobilier</li>
+            <li>Intégration d'un moteur prédictif (<b>AI Price Simulator</b>), d'un assistant IA (<b>LIZA AI</b>) et d'un pipeline automatisé de <b>Data Cleaning</b> (100% intégrité)</li>
+            <li>Mise en place du <b>Security Hub</b> (Audit Logs) et optimisation SQL réduisant la latence de <b>40%</b></li>
           </ul>
+          <div class="timeline-tags">
+            <span class="tag">-40% Latence SQL</span>
+            <span class="tag">Laravel MVC</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Chart.js</span>
+            <span class="tag">LIZA AI</span>
+            <span class="tag">Security Hub</span>
+          </div>
         </div>
       </div>
+
       <div class="timeline-item reveal">
-        <div class="timeline-date">2024 — 2026</div>
+        <div class="timeline-top">
+          <div class="timeline-date">2024 — 2026</div>
+          <span class="timeline-badge done">DIPLÔME OBTENU</span>
+        </div>
         <div class="timeline-title">DUT en Ingénierie des Données</div>
         <div class="timeline-company">EST Kelaâ des Sraghna · Université Cadi Ayyad, Maroc</div>
-        <div class="timeline-desc">Formation fondamentale en bases de données, génie logiciel, algorithmique, réseaux et systèmes d'information.</div>
+        <div class="timeline-desc">
+          Formation fondamentale en bases de données relationnelles (MCD/MLD), génie logiciel, algorithmique, réseaux et systèmes d'information.
+          <div class="timeline-tags">
+            <span class="tag">SQL / MCD / MLD</span>
+            <span class="tag">Algorithmes</span>
+            <span class="tag">Génie Logiciel</span>
+            <span class="tag">UML</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -745,7 +806,7 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 
 <!-- PROJECT DETAILS MODAL -->
 <div class="modal-overlay" id="projectModal" onclick="if(event.target===this)closeModal('projectModal')">
-  <div class="modal-box">
+  <div class="modal-box wide">
     <button class="modal-close" onclick="closeModal('projectModal')">✕</button>
     <div id="modalContent"></div>
   </div>
@@ -917,31 +978,68 @@ const defaultProjects=[
     image:makeCoverSvg('ML · DATASET UCI','89% Précision','#00D4FF','#7C3AED'),
     shortDesc:'Analyse exploratoire (EDA) et modélisation prédictive sur le dataset UCI avec Decision Tree & Random Forest (89% de précision). Voir détails →',
     desc:'Pipeline complet d\'analyse exploratoire et d\'apprentissage supervisé sur le dataset UCI Student Performance. Évaluation comparative de Logistic Regression, Decision Trees, KNN, SVM et Random Forest.',
-    highlights:['89% de précision avec le classificateur Random Forest','Étude de corrélation entre temps d\'étude, absences et notes','Visualisations statistiques claires avec Seaborn & Matplotlib'],
+    highlights:['89% de précision avec le classificateur Random Forest (F1: 0.88)','Étude de corrélation entre temps d\'étude, absences et notes','Visualisations statistiques claires avec Seaborn & Matplotlib'],
+    arch:[
+      {h:'01 · Ingestion & EDA',p:'Chargement CSV (649 lignes, 33 variables), contrôle qualité et analyse des corrélations (Pandas / Seaborn).'},
+      {h:'02 · Feature Engineering',p:'Encodage des variables, sélection des attributs clés (G1, G2, studytime, absences) et StandardScaler.'},
+      {h:'03 · Modélisation ML',p:'Benchmark de 5 classificateurs (Random Forest, SVM, Arbre de Décision, KNN, Régression Logistique).'},
+      {h:'04 · Validation & Score',p:'Validation croisée 5-Fold et évaluation finale : Random Forest atteint 89.0% de précision.'}
+    ],
+    gallery:[
+      {label:'Benchmark ML (89%)',src:makeCoverSvg('RANDOM FOREST','89% Précision','#00D4FF','#7C3AED')},
+      {label:'Pipeline EDA',src:makeCoverSvg('ANALYSE EDA','649 Lignes · 33 Cols','#00FF88','#00D4FF')}
+    ],
     tags:['Python','Scikit-learn','Pandas','Seaborn'],
     link:'https://github.com/Ikram-Elkarkadi/python-data-analysis',
     featured:true
   },
   {
-    title:'Ménara Holding',
-    sub:'Stage @ Ménara Holding · Marrakech',
+    title:'Ménara Holding · Actifs Immobiliers',
+    sub:'Stage Technique Juin 2026 · Ménara Holding, Marrakech',
     type:'web',
-    image:makeCoverSvg('BI FULL-STACK','-40% Latence SQL','#7C3AED','#F72585'),
-    shortDesc:'Application web immobilière Full-Stack réalisée en stage chez Ménara Holding à Marrakech avec tableaux de bord BI. Voir détails →',
-    desc:'Plateforme web immobilière Full-Stack combinant la gestion des opérations et des tableaux de bord analytiques interactifs pour le pilotage décisionnel.',
-    highlights:['Développement de bout en bout avec PHP, Laravel, MySQL & Chart.js','Optimisation des requêtes SQL complexes (-40% de temps de chargement)','Indicateurs KPI interactifs et filtrage immobilier en temps réel'],
-    tags:['PHP','Laravel','MySQL','Chart.js'],
+    image:makeCoverSvg('BI IMMOBILIER','-40% Latence SQL','#7C3AED','#F72585'),
+    shortDesc:'Écosystème décisionnel Full-Stack Laravel pour la gestion et l\'analyse des actifs immobiliers : Hub Analytique, AI Price Simulator, LIZA AI & Security Hub. Voir détails →',
+    desc:'Application web décisionnelle conçue durant mon stage technique chez Ménara Holding à Marrakech. Elle centralise le patrimoine immobilier national, automatise le nettoyage des données (Data Cleaning) et intègre un moteur de simulation prédictive des prix ainsi qu\'un assistant IA conversationnel (LIZA AI).',
+    highlights:[
+      'Hub Analytique : Valorisation moyenne au m², Indice de liquidité et Score d\'intégrité (100%)',
+      'AI Price Simulator : Estimation de valeur marchande par ville, surface et typologie',
+      'Pipeline CSV & Santé des Données : Détection et normalisation automatique des anomalies',
+      'Security Hub & Audit Logs : Traçabilité immuable des opérations + -40% latence SQL'
+    ],
+    arch:[
+      {h:'1 · Couche Présentation (UI)',p:'Laravel Blade, Bootstrap/Tailwind CSS, Chart.js (comparatifs régionaux) et cartes géospatiales Leaflet.js.'},
+      {h:'2 · Logique Métier (Laravel MVC)',p:'DashboardController, PropertyController (CRUD & filtrage multi-critères), AuthController, AiController (LIZA AI).'},
+      {h:'3 · Traitement & Moteur IA',p:'Pipeline d\'importation/nettoyage CSV (zéro erreur), AI Price Simulator et génération de rapports PDF.'},
+      {h:'4 · Base MySQL & Security Hub',p:'4 tables relationnelles (USER, PROPERTY, SIMULATION_HISTORY, AUDIT_LOG) avec journalisation immuable.'}
+    ],
+    gallery:[
+      {label:'Hub Analytique KPI',src:makeCoverSvg('HUB ANALYTIQUE','1780 Dh/m² · 100%','#7C3AED','#00D4FF')},
+      {label:'AI Price Simulator',src:makeCoverSvg('AI SIMULATOR','Prédiction Marché','#F72585','#7C3AED')},
+      {label:'Santé des Données',src:makeCoverSvg('DATA CLEANING','100% Intégrité','#00FF88','#00D4FF')},
+      {label:'Security Hub (Logs)',src:makeCoverSvg('SECURITY HUB','Audit Immuable','#00D4FF','#7C3AED')}
+    ],
+    tags:['PHP','Laravel MVC','MySQL','Chart.js','Leaflet.js','LIZA AI'],
     link:'',
     featured:false
   },
   {
     title:'Système de Gestion des Absences',
-    sub:'Automatisation & Reporting',
+    sub:'Automatisation & Reporting Académique',
     type:'auto',
     image:makeCoverSvg('AUTOMATISATION','PDF Temps Réel','#00FF88','#00D4FF'),
     shortDesc:'Système automatisé de suivi des présences étudiantes avec analytique en temps réel, alertes d\'absence et export PDF. Voir détails →',
     desc:'Application automatisée de suivi des présences conçue pour le milieu académique avec génération instantanée de rapports et détection des absences.',
     highlights:['Tableau de bord analytique des présences en temps réel','Déclenchement automatique d\'alertes d\'absence','Génération de rapports récapitulatifs PDF en un clic'],
+    arch:[
+      {h:'1 · Saisie & Suivi',p:'Interface de pointage rapide par séance, module et groupe d\'étudiants.'},
+      {h:'2 · Base Relationnelle SQL',p:'Stockage structuré des présences, justificatifs et seuils d\'alerte.'},
+      {h:'3 · Moteur d\'Alertes',p:'Détection automatique des dépassements de seuil d\'absence.'},
+      {h:'4 · Export PDF Automatisé',p:'Génération instantanée de bilans individuels et collectifs prêts à imprimer.'}
+    ],
+    gallery:[
+      {label:'Dashboard Présences',src:makeCoverSvg('SUIVI TEMPS RÉEL','Alertes Auto','#00FF88','#00D4FF')},
+      {label:'Export PDF',src:makeCoverSvg('RAPPORT PDF','Export 1-Clic','#00D4FF','#7C3AED')}
+    ],
     tags:['Python','SQL','Automatisation','Reporting'],
     link:'',
     featured:false
@@ -981,16 +1079,45 @@ function renderProjectsGrid(){
 }
 renderProjectsGrid();
 
+function switchPModalTab(idx,btn){
+  document.querySelectorAll('.pmodal-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pmodal-pane').forEach((p,i)=>p.classList.toggle('active',i===idx));
+}
+function setGalleryImg(src,thumb){
+  document.getElementById('pmMainImg').src=src;
+  document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active'));
+  if(thumb)thumb.classList.add('active');
+}
 function openProject(i){
   const p=getProjects()[i];if(!p)return;
   const imgSrc=p.image||makeCoverSvg('PROJET',p.title.slice(0,18),'#00D4FF','#7C3AED');
+  const gal=(p.gallery&&p.gallery.length)?p.gallery:[{label:'Aperçu',src:imgSrc}];
+  const archHtml=(p.arch&&p.arch.length)?`<div class="arch-grid">${p.arch.map(a=>`<div class="arch-box"><h5>${a.h}</h5><p>${a.p}</p></div>`).join('')}</div>`:'';
   document.getElementById('modalContent').innerHTML=`
-    <img src="${imgSrc}" alt="${p.title}" style="width:100%;height:220px;object-fit:cover;border-radius:14px;border:1px solid var(--border);margin-bottom:18px"/>
-    <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan);margin-bottom:6px">${p.sub||''}</div>
-    <h2 style="font-size:1.5rem;margin-bottom:12px">${p.title}</h2>
-    <p style="color:var(--muted);line-height:1.75;margin-bottom:16px;font-size:.93rem">${p.desc||p.shortDesc||''}</p>
-    ${(p.highlights&&p.highlights.length)?`<div style="margin-bottom:18px"><strong style="font-size:.85rem;color:var(--text)">Points Clés :</strong><ul style="margin-top:8px;padding-left:20px;color:var(--muted);font-size:.88rem;line-height:1.7">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul></div>`:''}
-    <div class="project-tags" style="margin-bottom:22px">${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--cyan);margin-bottom:6px">${p.sub||''}</div>
+    <h2 style="font-size:1.5rem;margin-bottom:4px">${p.title}</h2>
+    <div class="pmodal-tabs">
+      <button type="button" class="pmodal-tab active" onclick="switchPModalTab(0,this)">Aperçu &amp; Fonctions</button>
+      <button type="button" class="pmodal-tab" onclick="switchPModalTab(1,this)">Schéma d'Architecture</button>
+      <button type="button" class="pmodal-tab" onclick="switchPModalTab(2,this)">Galerie (${gal.length})</button>
+    </div>
+    <div class="pmodal-pane active">
+      <img src="${imgSrc}" alt="${p.title}" style="width:100%;height:190px;object-fit:cover;border-radius:14px;border:1px solid var(--border);margin-bottom:16px"/>
+      <p style="color:var(--muted);line-height:1.75;margin-bottom:14px;font-size:.92rem">${p.desc||p.shortDesc||''}</p>
+      ${(p.highlights&&p.highlights.length)?`<div style="margin-bottom:16px"><strong style="font-size:.85rem;color:var(--text)">Fonctionnalités &amp; Résultats Clés :</strong><ul style="margin-top:8px;padding-left:20px;color:var(--muted);font-size:.87rem;line-height:1.7">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul></div>`:''}
+    </div>
+    <div class="pmodal-pane">
+      <p style="color:var(--muted);font-size:.86rem;margin-bottom:8px">Architecture technique et modules principaux du projet :</p>
+      ${archHtml}
+    </div>
+    <div class="pmodal-pane">
+      <img id="pmMainImg" src="${gal[0].src}" alt="${gal[0].label}" class="gallery-main"/>
+      <div class="gallery-thumbs">
+        ${gal.map((g,idx)=>`<img src="${g.src}" title="${g.label}" alt="${g.label}" class="gallery-thumb${idx===0?' active':''}" onclick="setGalleryImg('${g.src}',this)"/>`).join('')}
+      </div>
+    </div>
+    <div class="project-tags" style="margin:18px 0 20px">${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
     ${p.link?`<a href="${p.link}" target="_blank" class="btn-primary" style="display:inline-block;padding:11px 24px;font-size:.86rem">Ouvrir le Projet ↗</a>`:`<span style="font-size:.82rem;color:var(--muted)">Projet d'Entreprise / Interne Privé</span>`}
   `;
   document.getElementById('projectModal').classList.add('open');
