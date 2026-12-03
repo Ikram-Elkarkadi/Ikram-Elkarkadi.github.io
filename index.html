@@ -611,7 +611,7 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
           <div class="timeline-date">Juin 2026 · Stage Technique</div>
           <span class="timeline-badge pro">EXPÉRIENCE PRO</span>
         </div>
-        <div class="timeline-title">Stagiaire Data &amp; Développeuse Web — Actifs Immobiliers</div>
+        <div class="timeline-title"><a href="menara-holding.html" style="color:inherit;text-decoration:none;border-bottom:1.5px dashed rgba(0,212,255,0.5)">Stagiaire Data &amp; Développeuse Web — Actifs Immobiliers ↗</a></div>
         <div class="timeline-company">Ménara Holding · Marrakech, Maroc</div>
         <div class="timeline-desc">
           <ul>
@@ -619,6 +619,9 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
             <li>Intégration d'un moteur prédictif (<b>AI Price Simulator</b>), d'un assistant IA (<b>LIZA AI</b>) et d'un pipeline automatisé de <b>Data Cleaning</b> (100% intégrité)</li>
             <li>Mise en place du <b>Security Hub</b> (Audit Logs) et optimisation SQL réduisant la latence de <b>40%</b></li>
           </ul>
+          <div style="margin:12px 0 4px">
+            <a href="menara-holding.html" class="btn-primary" style="display:inline-block;padding:9px 20px;font-size:.82rem">Voir la Présentation Complète &amp; Photos Réelles ↗</a>
+          </div>
           <div class="timeline-tags">
             <span class="tag">-40% Latence SQL</span>
             <span class="tag">Laravel MVC</span>
@@ -997,7 +1000,7 @@ const defaultProjects=[
     title:'Ménara Holding · Actifs Immobiliers',
     sub:'Stage Technique Juin 2026 · Ménara Holding, Marrakech',
     type:'web',
-    image:makeCoverSvg('BI IMMOBILIER','-40% Latence SQL','#7C3AED','#F72585'),
+    image:'assets/menara/p26_fig1.jpeg',
     shortDesc:'Écosystème décisionnel Full-Stack Laravel pour la gestion et l\'analyse des actifs immobiliers : Hub Analytique, AI Price Simulator, LIZA AI & Security Hub. Voir détails →',
     desc:'Application web décisionnelle conçue durant mon stage technique chez Ménara Holding à Marrakech. Elle centralise le patrimoine immobilier national, automatise le nettoyage des données (Data Cleaning) et intègre un moteur de simulation prédictive des prix ainsi qu\'un assistant IA conversationnel (LIZA AI).',
     highlights:[
@@ -1013,13 +1016,15 @@ const defaultProjects=[
       {h:'4 · Base MySQL & Security Hub',p:'4 tables relationnelles (USER, PROPERTY, SIMULATION_HISTORY, AUDIT_LOG) avec journalisation immuable.'}
     ],
     gallery:[
-      {label:'Hub Analytique KPI',src:makeCoverSvg('HUB ANALYTIQUE','1780 Dh/m² · 100%','#7C3AED','#00D4FF')},
-      {label:'AI Price Simulator',src:makeCoverSvg('AI SIMULATOR','Prédiction Marché','#F72585','#7C3AED')},
-      {label:'Santé des Données',src:makeCoverSvg('DATA CLEANING','100% Intégrité','#00FF88','#00D4FF')},
-      {label:'Security Hub (Logs)',src:makeCoverSvg('SECURITY HUB','Audit Immuable','#00D4FF','#7C3AED')}
+      {label:'Hub Analytique KPI',src:'assets/menara/p26_fig1.jpeg'},
+      {label:'Comparatif Régional',src:'assets/menara/p26_fig2.png'},
+      {label:'AI Price Simulator',src:'assets/menara/p28_fig2.jpeg'},
+      {label:'Santé des Données',src:'assets/menara/p28_fig3.png'},
+      {label:'Architecture MVC',src:'assets/menara/p24_fig1.jpeg'}
     ],
     tags:['PHP','Laravel MVC','MySQL','Chart.js','Leaflet.js','LIZA AI'],
-    link:'',
+    link:'menara-holding.html',
+    linkText:'Présentation & Photos ↗',
     featured:false
   },
   {
@@ -1059,7 +1064,7 @@ function renderProjectsGrid(){
       <div class="project-header">
         <div class="project-name" style="margin:0">${p.title}</div>
         <div class="project-links" onclick="event.stopPropagation()">
-          ${p.link?`<a href="${p.link}" target="_blank" class="project-link">GitHub ↗</a>`:`<span class="project-link" onclick="openProject(${i})">Détails →</span>`}
+          ${p.link?`<a href="${p.link}" ${p.link.startsWith('http')?'target="_blank"':''} class="project-link">${p.linkText||'GitHub ↗'}</a>`:`<span class="project-link" onclick="openProject(${i})">Détails →</span>`}
         </div>
       </div>
       <div class="project-body" style="padding-top:12px">
@@ -1118,7 +1123,7 @@ function openProject(i){
       </div>
     </div>
     <div class="project-tags" style="margin:18px 0 20px">${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-    ${p.link?`<a href="${p.link}" target="_blank" class="btn-primary" style="display:inline-block;padding:11px 24px;font-size:.86rem">Ouvrir le Projet ↗</a>`:`<span style="font-size:.82rem;color:var(--muted)">Projet d'Entreprise / Interne Privé</span>`}
+    ${p.link?`<a href="${p.link}" ${p.link.startsWith('http')?'target="_blank"':''} class="btn-primary" style="display:inline-block;padding:11px 24px;font-size:.86rem">${p.linkText||'Ouvrir le Projet ↗'}</a>`:`<span style="font-size:.82rem;color:var(--muted)">Projet d'Entreprise / Interne Privé</span>`}
   `;
   document.getElementById('projectModal').classList.add('open');
 }
