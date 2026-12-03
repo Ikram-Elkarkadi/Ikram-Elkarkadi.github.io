@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Ikram Elkarkadi | Interactive Voice & Data Science Presenter</title>
+<title>Ikram Elkarkadi | Studio de Présentation Vocale &amp; Data Science</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020817'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%2300d4ff'%3EIK.%3C/text%3E%3C/svg%3E"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
 <style>
 :root{--bg:#020817;--card:rgba(15,23,42,0.82);--cyan:#00d4ff;--purple:#7c3aed;--green:#00ff88;--pink:#f72585;--text:#f8fafc;--muted:#94a3b8;--border:rgba(255,255,255,0.1)}
@@ -69,16 +70,16 @@ main{position:relative;z-index:1;flex:1;max-width:1200px;width:100%;margin:0 aut
 
 <header>
   <div class="brand">
-    <a href="index.html" class="btn">← Back to Portfolio</a>
-    <span class="brand-badge">🎙️ VOICE &amp; DATA PITCH STUDIO</span>
+    <a href="index.html" class="btn">← Retour au Portfolio</a>
+    <span class="brand-badge">STUDIO PITCH VOCAL &amp; DATA</span>
   </div>
   <div class="controls">
     <select class="lang-sel" id="langSel" onchange="updateSpeechLang()">
-      <option value="fr-FR">🇫🇷 Français (Soutenance)</option>
-      <option value="en-US">🇬🇧 English (International)</option>
+      <option value="fr-FR" selected>FR · Français</option>
+      <option value="en-US">EN · English (International)</option>
     </select>
-    <button class="btn" id="sfxBtn" onclick="toggleSfx()">🔊 Sound FX: ON</button>
-    <button class="btn btn-primary" id="speakBtn" onclick="toggleSpeak()">🎙️ Play Voice Narration</button>
+    <button class="btn" id="sfxBtn" onclick="toggleSfx()">Effets Sonores : ON</button>
+    <button class="btn btn-primary" id="speakBtn" onclick="toggleSpeak()">Lire la Narration</button>
   </div>
 </header>
 
@@ -90,11 +91,11 @@ main{position:relative;z-index:1;flex:1;max-width:1200px;width:100%;margin:0 aut
   <div class="presenter-footer">
     <div style="display:flex;align-items:center;gap:12px">
       <div class="voice-wave" id="wave"><span></span><span></span><span></span><span></span></div>
-      <span id="statusTxt" style="font-size:.84rem;color:var(--muted)">Ready to present · Click "Play Voice Narration" or use ← / → keys</span>
+      <span id="statusTxt" style="font-size:.84rem;color:var(--muted)">Prêt pour la présentation · Cliquez sur « Lire la Narration » ou utilisez les flèches ← / →</span>
     </div>
     <div style="display:flex;gap:10px">
-      <button class="btn" onclick="prevSlide()">⏮️ Previous</button>
-      <button class="btn btn-primary" onclick="nextSlide()">Next Slide ⏭️</button>
+      <button class="btn" onclick="prevSlide()">← Précédent</button>
+      <button class="btn btn-primary" onclick="nextSlide()">Diapositive Suivante →</button>
     </div>
   </div>
 </main>
@@ -105,10 +106,10 @@ let cur=0, sfxOn=true, speaking=false, chartInst=null;
 
 const slides=[
   {
-    kicker:'01 / ACADEMIC & PROFESSIONAL PROFILE',
-    title:'Ikram <span>Elkarkadi</span> — Data Science & AI',
-    text:'Bachelor in Data Science (SD) at EST Kelaâ des Sraghna, Université Cadi Ayyad, following a DUT in Data Engineering. Passionate about transforming complex raw datasets into predictive models and executive business intelligence.',
-    metrics:[{v:'Bachelor',l:'Data Science (SD)'},{v:'DUT',l:'Data Engineering'},{v:'89%',l:'Best ML Accuracy'}],
+    kicker:'01 / PROFIL ACADÉMIQUE & PROFESSIONNEL',
+    title:'Ikram <span>Elkarkadi</span> — Data Science & IA',
+    text:'Étudiante en Licence Science des Données (SD) à l\'EST Kelaâ des Sraghna, Université Cadi Ayyad (2026 – 2027), après l\'obtention d\'un DUT en Ingénierie des Données (2024 – 2026). Passionnée par la transformation des données brutes en modèles prédictifs et en tableaux de bord décisionnels.',
+    metrics:[{v:'Licence SD',l:'2026 – 2027'},{v:'DUT Data',l:'2024 – 2026'},{v:'89%',l:'Précision ML Max'}],
     img:'https://ikram-elkarkadi.github.io/assets/hero-banner.svg',
     speech:{
       'fr-FR':"Bonjour et bienvenue dans ma présentation interactive. Je suis Ikram Elkarkadi, étudiante en Licence Science des Données à l'EST Kelaâ des Sraghna, Université Cadi Ayyad, après avoir obtenu mon DUT en Ingénierie des Données. Mon objectif est de transformer les données brutes en intelligence décisionnelle.",
@@ -116,10 +117,10 @@ const slides=[
     }
   },
   {
-    kicker:'02 / END-TO-END DATA SCIENCE METHODOLOGY',
-    title:'From <span>Ingestion</span> to <span>ML Deployment</span>',
-    text:'Every project follows a rigorous 5-stage scientific workflow: SQL/CSV Data Ingestion, Exploratory Data Analysis with Pandas & Seaborn, Feature Scaling, Supervised ML Benchmarking, and Interactive BI Deployment.',
-    metrics:[{v:'649',l:'UCI Dataset Rows'},{v:'33',l:'Analyzed Features'},{v:'5 Models',l:'Benchmarked'}],
+    kicker:'02 / MÉTHODOLOGIE DATA SCIENCE DE BOUT EN BOUT',
+    title:'De l\'<span>Ingestion</span> au <span>Déploiement ML</span>',
+    text:'Chaque projet suit un workflow scientifique rigoureux en 5 étapes : ingestion SQL/CSV, analyse exploratoire (EDA) avec Pandas & Seaborn, ingénierie des variables, benchmark de modèles supervisés et déploiement BI interactif.',
+    metrics:[{v:'649',l:'Lignes Dataset UCI'},{v:'33',l:'Variables Analysées'},{v:'5 Modèles',l:'Comparés'}],
     img:'https://ikram-elkarkadi.github.io/assets/pipeline.svg',
     speech:{
       'fr-FR':"Ma méthodologie suit cinq étapes rigoureuses : l'ingestion des données SQL et CSV, l'analyse exploratoire avec Pandas et Seaborn, la préparation des variables, l'entraînement de cinq modèles de Machine Learning, et enfin le déploiement sur des tableaux de bord interactifs.",
@@ -127,10 +128,10 @@ const slides=[
     }
   },
   {
-    kicker:'03 / MACHINE LEARNING BENCHMARK',
-    title:'Predictive Modeling: <span>89% Accuracy</span>',
-    text:'In the Student Performance ML Pipeline, Random Forest achieved 89% accuracy (F1-Score 0.88), outperforming SVM (86%), Decision Tree (82%), KNN (80%), and Logistic Regression (78%). Complete with Pytest unit tests and Streamlit app.',
-    metrics:[{v:'89%',l:'Random Forest'},{v:'0.88',l:'F1-Score'},{v:'Pytest',l:'Verified Pipeline'}],
+    kicker:'03 / BENCHMARK MACHINE LEARNING',
+    title:'Modélisation Prédictive : <span>89% de Précision</span>',
+    text:'Dans le pipeline ML Student Performance, Random Forest atteint 89% de précision (F1-Score 0.88), surpassant SVM (86%), Arbre de Décision (82%), KNN (80%) et Régression Logistique (78%), avec tests unitaires Pytest.',
+    metrics:[{v:'89%',l:'Random Forest'},{v:'0.88',l:'F1-Score'},{v:'Pytest',l:'Pipeline Vérifié'}],
     chart:true,
     speech:{
       'fr-FR':"Sur le projet d'analyse de performance des étudiants, j'ai comparé cinq algorithmes supervisés. La forêt aléatoire obtient la meilleure performance avec quatre-vingt-neuf pour cent de précision, accompagnée d'un pipeline Scikit-learn reproductible et de tests unitaires Pytest.",
@@ -138,21 +139,21 @@ const slides=[
     }
   },
   {
-    kicker:'04 / LIVE GITHUB ANALYZER FUNCTION',
-    title:'Real-Time <span>GitHub Portfolio Audit</span>',
-    text:'This built-in tool connects live to the GitHub REST API to inspect any profile, audit public repositories, verify descriptions and topics, and measure technical completeness in real time.',
-    metrics:[{v:'REST API',l:'Live GitHub Sync'},{v:'100%',l:'Public Portfolio'},{v:'CI/Tests',l:'Code Quality'}],
+    kicker:'04 / AUDIT GITHUB EN TEMPS RÉEL',
+    title:'Analyse du <span>Portfolio GitHub Live</span>',
+    text:'Cet outil intégré se connecte en direct à l\'API REST GitHub pour inspecter un profil, auditer les dépôts publics, vérifier les descriptions et mesurer la complétude technique en temps réel.',
+    metrics:[{v:'API REST',l:'Synchro GitHub Live'},{v:'100%',l:'Portfolio Public'},{v:'CI/Tests',l:'Qualité Code'}],
     githubTool:true,
     speech:{
-      'fr-FR':"Cette application intègre une fonction d'audit GitHub en temps réel via l'API REST. Elle permet d'analyser instantanément les dépôts publics, les langages utilisés et la qualité de la documentation directement pendant la soutenance.",
+      'fr-FR':"Cette application intègre une fonction d'audit GitHub en temps réel via l'API REST. Elle permet d'analyser instantanément les dépôts publics, les langages utilisés et la qualité de la documentation directement pendant la présentation.",
       'en-US':"This application includes a live GitHub Audit function powered by the GitHub REST API. It inspects public repositories, programming languages, and documentation quality in real time during the presentation."
     }
   },
   {
-    kicker:'05 / INDUSTRY IMPACT & INTERNSHIP',
-    title:'<span>Ménara Holding</span> · Real Estate BI',
-    text:'During my internship at Ménara Holding in Marrakech, I built a full-stack real estate intelligence web platform using PHP/Laravel, MySQL, and Chart.js — optimizing SQL queries to cut page load latency by 40%.',
-    metrics:[{v:'-40%',l:'SQL Query Latency'},{v:'Laravel',l:'Full-Stack App'},{v:'Chart.js',l:'Executive KPIs'}],
+    kicker:'05 / IMPACT INDUSTRIEL & STAGE',
+    title:'<span>Ménara Holding</span> · BI Immobilier',
+    text:'Lors de mon stage chez Ménara Holding à Marrakech, j\'ai conçu et développé une plateforme web immobilière Full-Stack (PHP/Laravel, MySQL, Chart.js), optimisant les requêtes SQL pour réduire le temps de chargement de 40%.',
+    metrics:[{v:'-40%',l:'Latence SQL'},{v:'Laravel',l:'App Full-Stack'},{v:'Chart.js',l:'KPIs Décisionnels'}],
     img:'https://ikram-elkarkadi.github.io/assets/projects-showcase.svg',
     speech:{
       'fr-FR':"Enfin, lors de mon stage chez Ménara Holding à Marrakech, j'ai développé une application web immobilière intégrant des tableaux de bord décisionnels, tout en optimisant les requêtes SQL pour réduire le temps de chargement de quarante pour cent. Merci pour votre attention !",
@@ -172,7 +173,7 @@ function playChime(freq=520){
     osc.connect(g);g.connect(ac.destination);osc.start();osc.stop(ac.currentTime+0.2);
   }catch{}
 }
-function toggleSfx(){sfxOn=!sfxOn;document.getElementById('sfxBtn').textContent=sfxOn?'🔊 Sound FX: ON':'🔇 Sound FX: OFF';if(sfxOn)playChime(600);}
+function toggleSfx(){sfxOn=!sfxOn;document.getElementById('sfxBtn').textContent=sfxOn?'Effets Sonores : ON':'Effets Sonores : OFF';if(sfxOn)playChime(600);}
 
 function renderDots(){
   document.getElementById('dots').innerHTML=slides.map((_,i)=>`<div class="dot ${i===cur?'active':''}" onclick="goSlide(${i})"></div>`).join('');
@@ -192,23 +193,23 @@ function renderSlide(){
   const customImg=getCustomPhoto(cur);
   let rightHtml='';
   if(s.chart){
-    rightHtml=`<div class="visual-box"><div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan)">LIVE MODEL ACCURACY COMPARISON (%)</div><canvas id="mlChart" height="230"></canvas></div>`;
+    rightHtml=`<div class="visual-box"><div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan)">COMPARAISON DE PRÉCISION DES MODÈLES (%)</div><canvas id="mlChart" height="230"></canvas></div>`;
   } else if(s.githubTool){
     rightHtml=`<div class="visual-box">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan)">LIVE GITHUB REPO ANALYZER</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan)">ANALYSEUR DE DÉPÔTS GITHUB LIVE</div>
       <div class="gh-input-row">
-        <input class="gh-input" id="ghUser" value="Ikram-Elkarkadi" placeholder="GitHub username"/>
-        <button class="btn btn-primary" onclick="fetchGitHub()">Analyze ⚡</button>
+        <input class="gh-input" id="ghUser" value="Ikram-Elkarkadi" placeholder="Nom d'utilisateur GitHub"/>
+        <button class="btn btn-primary" onclick="fetchGitHub()">Analyser</button>
       </div>
-      <div class="gh-repos-list" id="ghOut"><div style="color:var(--muted);font-size:.82rem">Loading live GitHub data...</div></div>
+      <div class="gh-repos-list" id="ghOut"><div style="color:var(--muted);font-size:.82rem">Chargement des données GitHub en direct...</div></div>
     </div>`;
   } else {
     const imgUrl=customImg||s.img;
     rightHtml=`<div class="visual-box">
       <img src="${imgUrl}" class="visual-img" alt="${s.title}"/>
       <div class="upload-photo-bar">
-        <span>📸 Slide Visual / Photo</span>
-        <label class="btn" style="padding:5px 12px;font-size:.75rem">Upload Custom Photo<input type="file" accept="image/*" style="display:none" onchange="uploadSlidePhoto(this)"/></label>
+        <span>Visuel / Photo de la diapositive</span>
+        <label class="btn" style="padding:5px 12px;font-size:.75rem">Importer une photo<input type="file" accept="image/*" style="display:none" onchange="uploadSlidePhoto(this)"/></label>
       </div>
     </div>`;
   }
@@ -227,7 +228,7 @@ function renderSlide(){
     if(chartInst)chartInst.destroy();
     chartInst=new Chart(document.getElementById('mlChart'),{
       type:'bar',
-      data:{labels:['Random Forest','SVM','Decision Tree','KNN','Logistic Reg'],datasets:[{data:[89,86,82,80,78],backgroundColor:['#00ff88','#00d4ff','#7c3aed','#a855f7','#f72585'],borderRadius:8}]},
+      data:{labels:['Random Forest','SVM','Arbre Décision','KNN','Rég. Logistique'],datasets:[{data:[89,86,82,80,78],backgroundColor:['#00ff88','#00d4ff','#7c3aed','#a855f7','#f72585'],borderRadius:8}]},
       options:{plugins:{legend:{display:false}},scales:{y:{min:60,max:100,ticks:{color:'#94a3b8'},grid:{color:'rgba(255,255,255,0.06)'}},x:{ticks:{color:'#e2e8f0'},grid:{display:false}}}}
     });
   }
@@ -237,22 +238,22 @@ function renderSlide(){
 async function fetchGitHub(){
   const u=document.getElementById('ghUser').value.trim()||'Ikram-Elkarkadi';
   const out=document.getElementById('ghOut');
-  out.innerHTML='<div style="color:var(--cyan);font-size:.82rem">Fetching live repos from api.github.com...</div>';
+  out.innerHTML='<div style="color:var(--cyan);font-size:.82rem">Récupération des dépôts depuis api.github.com...</div>';
   try{
     const res=await fetch(`https://api.github.com/users/${encodeURIComponent(u)}/repos?sort=updated&per_page=8`);
     const repos=await res.json();
-    if(!Array.isArray(repos)){out.innerHTML='<div style="color:var(--pink)">User not found or rate limited.</div>';return;}
+    if(!Array.isArray(repos)){out.innerHTML='<div style="color:var(--pink)">Utilisateur introuvable ou limite API atteinte.</div>';return;}
     out.innerHTML=repos.map(r=>`
       <div class="gh-repo-item">
-        <div><a href="${r.html_url}" target="_blank" style="color:var(--cyan);font-weight:700;text-decoration:none">${r.name} ↗</a><div style="color:var(--muted);font-size:.73rem">${r.description||'Public repository'}</div></div>
+        <div><a href="${r.html_url}" target="_blank" style="color:var(--cyan);font-weight:700;text-decoration:none">${r.name} ↗</a><div style="color:var(--muted);font-size:.73rem">${r.description||'Dépôt public'}</div></div>
         <span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--green)">${r.language||'Markdown'}</span>
       </div>
     `).join('');
-  }catch{out.innerHTML='<div style="color:var(--pink)">Network error fetching GitHub API.</div>';}
+  }catch{out.innerHTML='<div style="color:var(--pink)">Erreur réseau lors de l\'appel à l\'API GitHub.</div>';}
 }
 
 function speakCurrent(){
-  if(!('speechSynthesis' in window)){alert('Voice narration not supported in this browser.');return;}
+  if(!('speechSynthesis' in window)){alert('La synthèse vocale n\'est pas supportée par ce navigateur.');return;}
   window.speechSynthesis.cancel();
   const lang=document.getElementById('langSel').value;
   const utter=new SpeechSynthesisUtterance(slides[cur].speech[lang]);
@@ -261,20 +262,20 @@ function speakCurrent(){
     speaking=true;
     document.getElementById('wave').classList.add('on');
     document.getElementById('speakBtn').className='btn btn-speaking';
-    document.getElementById('speakBtn').textContent='⏹ Stop Voice';
-    document.getElementById('statusTxt').textContent='🔊 Narrating Slide '+(cur+1)+' of '+slides.length+'...';
+    document.getElementById('speakBtn').textContent='Arrêter la Voix';
+    document.getElementById('statusTxt').textContent='Narration Diapositive '+(cur+1)+' sur '+slides.length+'...';
   };
   utter.onend=()=>{
     speaking=false;
     document.getElementById('wave').classList.remove('on');
     document.getElementById('speakBtn').className='btn btn-primary';
-    document.getElementById('speakBtn').textContent='🎙️ Play Voice Narration';
-    document.getElementById('statusTxt').textContent='Slide '+(cur+1)+' / '+slides.length+' finished';
+    document.getElementById('speakBtn').textContent='Lire la Narration';
+    document.getElementById('statusTxt').textContent='Diapositive '+(cur+1)+' / '+slides.length+' terminée';
   };
   window.speechSynthesis.speak(utter);
 }
 function toggleSpeak(){
-  if(speaking){window.speechSynthesis.cancel();speaking=false;document.getElementById('wave').classList.remove('on');document.getElementById('speakBtn').className='btn btn-primary';document.getElementById('speakBtn').textContent='🎙️ Play Voice Narration';}
+  if(speaking){window.speechSynthesis.cancel();speaking=false;document.getElementById('wave').classList.remove('on');document.getElementById('speakBtn').className='btn btn-primary';document.getElementById('speakBtn').textContent='Lire la Narration';}
   else speakCurrent();
 }
 function updateSpeechLang(){if(speaking)speakCurrent();}
