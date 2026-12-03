@@ -1,10 +1,14 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Ikram Elkarkadi | Interactive Data Science & AI Portfolio</title>
-<meta name="description" content="Ikram Elkarkadi — Data Science Student specializing in Analytics, Big Data and Machine Learning. Turning Data Into Intelligence."/>
+<title>Ikram Elkarkadi | Portfolio Interactif Data Science & IA</title>
+<meta name="description" content="Ikram Elkarkadi — Étudiante en Licence Science des Données (SD), spécialisée en Analytics, Big Data, Machine Learning et Business Intelligence."/>
+<meta property="og:title" content="Ikram Elkarkadi | Portfolio Data Science & IA"/>
+<meta property="og:description" content="Découvrez mes projets en Machine Learning, Analytics, Business Intelligence et mon simulateur ML interactif."/>
+<meta property="og:type" content="website"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020817'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%2300d4ff'%3EIK.%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
@@ -23,7 +27,10 @@
   --glow-purple:0 0 40px rgba(124,58,237,0.3);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(0,212,255,0.35) #020817}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#020817}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cyan),var(--purple));border-radius:8px}
 body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
 
 /* SCROLL PROGRESS */
@@ -32,7 +39,7 @@ body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--tex
 /* CURSOR */
 .cursor{position:fixed;width:10px;height:10px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9998;transition:transform .12s;mix-blend-mode:difference}
 .cursor-follower{position:fixed;width:38px;height:38px;border:1.5px solid rgba(0,212,255,0.4);border-radius:50%;pointer-events:none;z-index:9997;transition:transform .15s ease,border-color .2s}
-@media(hover:none){.cursor,.cursor-follower{display:none}}
+@media(hover:none),(pointer:coarse){.cursor,.cursor-follower{display:none!important}}
 
 /* NAVBAR */
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
@@ -49,8 +56,12 @@ nav.scrolled{background:rgba(2,8,23,0.88);backdrop-filter:blur(20px);border-bott
 .cmd-kbd{padding:2px 6px;background:rgba(255,255,255,0.08);border-radius:4px;font-size:.7rem}
 .nav-cta{padding:9px 22px;background:linear-gradient(135deg,var(--cyan),var(--purple));border-radius:50px;color:#fff;text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.5px;transition:transform .3s,box-shadow .3s}
 .nav-cta:hover{transform:translateY(-2px);box-shadow:var(--glow-cyan)}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
-.hamburger span{width:24px;height:2px;background:var(--text);transition:all .3s}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001;background:transparent;border:none;padding:6px}
+.hamburger span{width:24px;height:2px;background:var(--text);transition:all .3s;display:block}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-cta-li{display:none}
 
 /* CANVAS BG */
 #canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -140,8 +151,10 @@ section{position:relative;z-index:1;padding:95px 5%}
 .filter-tab.active{background:linear-gradient(135deg,var(--cyan),var(--purple));border-color:transparent;color:#fff;box-shadow:0 4px 20px rgba(0,212,255,0.25)}
 
 /* SKILLS */
+section{scroll-margin-top:84px}
 .skills-bg{background:var(--bg2)}
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:24px}
+@media(max-width:700px){.skills-grid{grid-template-columns:1fr}}
 .skill-category{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;transition:all .35s}
 .skill-category:hover{border-color:var(--purple);transform:translateY(-4px);box-shadow:var(--glow-purple)}
 .skill-category.hidden{display:none}
@@ -168,7 +181,7 @@ section{position:relative;z-index:1;padding:95px 5%}
 .project-header{padding:18px 24px 0;display:flex;justify-content:space-between;align-items:center}
 .project-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
 .project-links{display:flex;gap:8px;align-items:center}
-.project-link{padding:6px 12px;background:rgba(255,255,255,0.06);border-radius:10px;display:flex;align-items:center;gap:5px;color:var(--text);text-decoration:none;font-size:.78rem;font-weight:600;transition:all .3s}
+.project-link{padding:6px 12px;background:rgba(255,255,255,0.06);border-radius:10px;display:inline-flex;align-items:center;gap:5px;color:var(--text);text-decoration:none;font-size:.78rem;font-weight:600;white-space:nowrap;transition:all .3s}
 .project-link:hover{background:var(--cyan);color:#000}
 .project-body{padding:18px 26px 26px}
 .project-name{font-size:1.15rem;font-weight:700;margin-bottom:10px}
@@ -201,7 +214,9 @@ input[type="range"]{width:100%;accent-color:var(--cyan);cursor:pointer;padding:0
 .sim-score{font-size:3.5rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
 .sim-grade-badge{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:50px;font-size:.8rem;font-weight:700;background:rgba(0,255,136,0.12);color:var(--green);border:1px solid rgba(0,255,136,0.3)}
 .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.chart-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px}
+.charts-grid > *{min-width:0}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;overflow:hidden;min-width:0}
+.chart-card canvas{max-width:100%!important}
 .chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
 .chart-title{font-size:.9rem;font-weight:600;color:var(--text)}
 .chart-toggle{padding:4px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:50px;color:var(--cyan);font-size:.72rem;cursor:pointer;font-family:'JetBrains Mono',monospace}
@@ -232,7 +247,10 @@ textarea{resize:vertical;min-height:115px}
 .modal-box{background:#0b1124;border:1px solid rgba(0,212,255,0.3);border-radius:24px;max-width:620px;width:100%;padding:32px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.7)}
 .modal-close{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.06);border:none;color:var(--text);cursor:pointer;font-size:1.1rem}
 .modal-close:hover{background:var(--pink);color:#fff}
-.cmd-list{margin-top:16px;display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto}
+.cmd-list{margin-top:16px;display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(0,212,255,0.3) transparent}
+.cmd-list::-webkit-scrollbar{width:6px}
+.cmd-list::-webkit-scrollbar-thumb{background:rgba(0,212,255,0.3);border-radius:6px}
+.ico-svg{width:16px;height:16px;flex-shrink:0;color:var(--cyan);vertical-align:middle}
 .cmd-item{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s}
 .cmd-item:hover{border-color:var(--cyan);background:rgba(0,212,255,0.08)}
 
@@ -265,8 +283,9 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
   .projects-grid{grid-template-columns:1fr}
 }
 @media(max-width:768px){
-  .nav-links{display:none;position:fixed;inset:0;background:rgba(2,8,23,.97);flex-direction:column;align-items:center;justify-content:center;gap:28px;z-index:999}
+  .nav-links{display:none;position:fixed;inset:0;background:rgba(2,8,23,0.96);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:26px;z-index:999}
   .nav-links.open{display:flex}
+  .mobile-cta-li{display:block;margin-top:8px}
   .hamburger{display:flex}
   .cmd-btn,.nav-cta{display:none}
   .form-row{grid-template-columns:1fr}
@@ -284,32 +303,34 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <nav id="navbar">
   <a href="#home" class="logo">IK.</a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#experience">Experience</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#experience">Parcours</a></li>
     <li><a href="#datalab">Data Lab</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li class="mobile-cta-li"><a href="#contact" class="nav-cta" style="display:inline-block">Me Contacter</a></li>
   </ul>
   <div class="nav-actions">
-    <button class="cmd-btn" onclick="openCmd()">⌘ Quick Menu <span class="cmd-kbd">Ctrl+K</span></button>
-    <a href="#contact" class="nav-cta">Hire Me</a>
+    <button class="cmd-btn" onclick="openCmd()">⌘ Menu Rapide <span class="cmd-kbd">Ctrl+K</span></button>
+    <a href="#contact" class="nav-cta">Me Contacter</a>
   </div>
-  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <button type="button" class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleMenu()"><span></span><span></span><span></span></button>
 </nav>
 
+<main>
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-grid">
     <div>
-      <div class="hero-badge"><div class="dot"></div>Available for Data Science Collaborations & Internships</div>
+      <div class="hero-badge"><div class="dot"></div>Disponible pour Collaborations &amp; Stages en Data Science</div>
       <h1 class="hero-title">Ikram<br/><span>Elkarkadi</span></h1>
-      <p class="hero-subtitle">// Bachelor in Data Science · Morocco 🇲🇦</p>
+      <p class="hero-subtitle">// Licence en Science des Données (SD) · Maroc</p>
       <div class="typewriter" id="typewriter"></div>
       <div class="hero-buttons">
-        <a href="#projects" class="btn-primary">Explore Projects ↓</a>
-        <a href="presenter.html" class="btn-secondary" style="border-color:rgba(0,212,255,0.45);color:var(--cyan)">🎙️ Voice Pitch Studio</a>
-        <a href="#datalab" class="btn-secondary">Try ML Simulator ⚡</a>
+        <a href="#projects" class="btn-primary">Explorer les Projets ↓</a>
+        <a href="presenter.html" class="btn-secondary" style="border-color:rgba(0,212,255,0.45);color:var(--cyan)">Studio Pitch Vocal</a>
+        <a href="#datalab" class="btn-secondary">Simulateur ML</a>
       </div>
     </div>
 
@@ -325,7 +346,7 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
       </div>
       <div class="terminal-body" id="termBody">
         <div class="terminal-line"><span class="term-prompt">ikram@data:~$</span> <span class="term-cmd">python train_model.py</span></div>
-        <div class="term-out">[EDA] UCI Student Dataset loaded (649 rows, 33 cols)<br/>[ML] RandomForest Accuracy: <b style="color:var(--green)">89.0%</b> | F1: 0.88<br/>Click a data command below or type <b>help</b>.</div>
+        <div class="term-out">[EDA] Dataset Étudiants UCI chargé (649 lignes, 33 colonnes)<br/>[ML] Précision RandomForest : <b style="color:var(--green)">89.0%</b> | F1 : 0.88<br/>Cliquez sur une commande ci-dessous ou tapez <b>help</b>.</div>
       </div>
       <div class="terminal-chips">
         <button class="term-chip" onclick="runTerm('dataset')">dataset</button>
@@ -337,7 +358,7 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
       </div>
       <div class="terminal-input-row">
         <span class="term-prompt" style="font-family:'JetBrains Mono',monospace;font-size:.82rem">$</span>
-        <input class="terminal-input" id="termInput" placeholder="Try: dataset, eda, models, pipeline..." onkeydown="if(event.key==='Enter'){runTerm(this.value);this.value=''}"/>
+        <input class="terminal-input" id="termInput" placeholder="Essayez : dataset, eda, models, whoami..." onkeydown="if(event.key==='Enter'){runTerm(this.value);this.value=''}"/>
       </div>
     </div>
   </div>
@@ -356,85 +377,90 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
               <text x="41" y="48" text-anchor="middle" fill="url(#avGrad)" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="800" letter-spacing="-1">IE</text>
               <defs><linearGradient id="avGrad" x1="0" y1="0" x2="82" y2="82"><stop offset="0%" stop-color="#00D4FF"/><stop offset="100%" stop-color="#A855F7"/></linearGradient></defs>
             </svg>
-            <div class="avatar-status" title="Available for Data Science Collaborations"></div>
+            <div class="avatar-status" title="Disponible pour des collaborations en Data Science"></div>
           </div>
           <div class="about-name">Ikram Elkarkadi</div>
-          <div class="about-role">// Data Science &amp; AI Engineer</div>
-          <div class="info-item"><div class="info-left"><span>📍</span><span>Kelaâ des Sraghna, Morocco</span></div></div>
-          <div class="info-item"><div class="info-left"><span>🎓</span><span>EST · Université Cadi Ayyad</span></div></div>
-          <div class="info-item"><div class="info-left"><span>💼</span><span>Ex-Intern @ Ménara Holding</span></div></div>
+          <div class="about-role">// Data Science &amp; Ingénierie IA</div>
+          <div class="info-item"><div class="info-left"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Kelaâ des Sraghna, Maroc</span></div></div>
+          <div class="info-item"><div class="info-left"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>EST · Université Cadi Ayyad</span></div></div>
+          <div class="info-item"><div class="info-left"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Ex-Stagiaire @ Ménara Holding</span></div></div>
           <div class="info-item">
-            <div class="info-left"><span>📧</span><span>ikramelkarkadi@gmail.com</span></div>
-            <button class="copy-mini" onclick="copyText('ikramelkarkadi@gmail.com','Email copied!')">Copy</button>
+            <div class="info-left"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>ikramelkarkadi@gmail.com</span></div>
+            <button class="copy-mini" onclick="copyText('ikramelkarkadi@gmail.com','Email copié !')">Copier</button>
           </div>
         </div>
         <div class="stats-row">
-          <div class="stat-box"><div class="stat-num" data-target="3">0</div><div class="stat-label">Core Projects</div></div>
-          <div class="stat-box"><div class="stat-num" data-target="2">0</div><div class="stat-label">Degrees</div></div>
-          <div class="stat-box"><div class="stat-num" data-target="89">0</div><div class="stat-label">Best ML Acc %</div></div>
+          <div class="stat-box"><div class="stat-num" data-target="3" data-suffix="+">0</div><div class="stat-label">Projets Clés</div></div>
+          <div class="stat-box"><div class="stat-num" data-target="2" data-suffix="">0</div><div class="stat-label">Diplômes</div></div>
+          <div class="stat-box"><div class="stat-num" data-target="89" data-suffix="%">0</div><div class="stat-label">Précision ML Max</div></div>
         </div>
       </div>
       <div class="about-text reveal">
-        <div class="section-label">About Me</div>
-        <h2 class="section-title" style="margin-bottom:24px">Turning Raw Data into <span>Actionable Insights</span></h2>
+        <div class="section-label">À propos</div>
+        <h2 class="section-title" style="margin-bottom:24px">Transformer les Données Brutes en <span>Décisions Stratégiques</span></h2>
         <div class="about-tabs">
-          <button class="about-tab active" onclick="switchAbout(0,this)">🎯 Overview</button>
-          <button class="about-tab" onclick="switchAbout(1,this)">🤖 ML &amp; Research</button>
-          <button class="about-tab" onclick="switchAbout(2,this)">⚡ Engineering &amp; BI</button>
+          <button class="about-tab active" onclick="switchAbout(0,this)">Vue d'ensemble</button>
+          <button class="about-tab" onclick="switchAbout(1,this)">ML &amp; Recherche</button>
+          <button class="about-tab" onclick="switchAbout(2,this)">Ingénierie &amp; BI</button>
         </div>
         <div class="about-panel active" id="aboutP0">
           <div class="bento-grid">
             <div class="bento-card">
-              <div class="bento-tag">🎓 Current Degree</div>
-              <div class="bento-title">Bachelor in Data Science (SD)</div>
-              <p class="bento-desc">EST Kelaâ des Sraghna · Université Cadi Ayyad (2024–Present)</p>
+              <div class="bento-tag">Diplôme en cours</div>
+              <div class="bento-title">Licence / Bachelor en Science des Données (SD)</div>
+              <p class="bento-desc">EST Kelaâ des Sraghna · Université Cadi Ayyad (2026 – 2027)</p>
             </div>
             <div class="bento-card">
-              <div class="bento-tag">🏛️ Foundation</div>
-              <div class="bento-title">DUT in Data Engineering</div>
-              <p class="bento-desc">Databases, Algorithms, Software &amp; Data Systems (2022–2024)</p>
+              <div class="bento-tag">Diplôme obtenu</div>
+              <div class="bento-title">DUT en Ingénierie des Données</div>
+              <p class="bento-desc">EST Kelaâ des Sraghna · Bases de données, Algorithmes, Systèmes &amp; Génie Logiciel (2024 – 2026)</p>
             </div>
             <div class="bento-card full">
-              <div class="bento-tag">⚡ Value Proposition</div>
-              <div class="bento-title">Bridging Data Analytics, Machine Learning &amp; Full-Stack BI</div>
-              <p class="bento-desc">Transforming raw datasets into predictive models and real-time interactive dashboards that drive strategic decisions.</p>
+              <div class="bento-tag">Valeur Ajoutée</div>
+              <div class="bento-title">Allier Data Analytics, Machine Learning &amp; Business Intelligence Full-Stack</div>
+              <p class="bento-desc">Transformer des jeux de données bruts en modèles prédictifs fiables et en tableaux de bord interactifs pour guider la prise de décision.</p>
+            </div>
+            <div class="bento-card full">
+              <div class="bento-tag">Langues</div>
+              <div class="bento-title">Arabe (Maternel) · Français (Courant) · Anglais (Professionnel)</div>
+              <p class="bento-desc">Communication technique et rédaction de rapports analytiques dans un environnement multilingue.</p>
             </div>
           </div>
         </div>
         <div class="about-panel" id="aboutP1">
           <div class="bento-grid">
             <div class="bento-card">
-              <div class="bento-tag">🤖 Best Classifier</div>
-              <div class="bento-title">Random Forest Model</div>
-              <p class="bento-desc">UCI Student Performance predictive modeling &amp; EDA</p>
-              <div class="bento-metric">89.0% Accuracy</div>
+              <div class="bento-tag">Meilleur Modèle</div>
+              <div class="bento-title">Random Forest Classifier</div>
+              <p class="bento-desc">Modélisation prédictive &amp; EDA sur le dataset UCI Student Performance</p>
+              <div class="bento-metric">89.0% Précision</div>
             </div>
             <div class="bento-card">
-              <div class="bento-tag">📊 Core Toolkit</div>
+              <div class="bento-tag">Outils Principaux</div>
               <div class="bento-title">Python · Scikit-learn · Pandas</div>
-              <p class="bento-desc">Feature engineering, cross-validation &amp; Seaborn visualization</p>
-              <div class="bento-metric">5 ML Models</div>
+              <p class="bento-desc">Feature engineering, validation croisée &amp; visualisation Seaborn</p>
+              <div class="bento-metric">5 Modèles ML</div>
             </div>
           </div>
         </div>
         <div class="about-panel" id="aboutP2">
           <div class="bento-grid">
             <div class="bento-card">
-              <div class="bento-tag">🏢 Industry Internship</div>
+              <div class="bento-tag">Stage en Entreprise</div>
               <div class="bento-title">Ménara Holding · Marrakech</div>
-              <p class="bento-desc">Engineered Ménara Holding real estate BI web platform</p>
-              <div class="bento-metric">-40% SQL Latency</div>
+              <p class="bento-desc">Conception et développement d'une plateforme web immobilière BI</p>
+              <div class="bento-metric">-40% Latence SQL</div>
             </div>
             <div class="bento-card">
-              <div class="bento-tag">🌐 Full-Stack BI</div>
+              <div class="bento-tag">BI Full-Stack</div>
               <div class="bento-title">Laravel · MySQL · Chart.js</div>
-              <p class="bento-desc">Connected relational databases to live executive KPI dashboards</p>
-              <div class="bento-metric">Real-Time KPIs</div>
+              <p class="bento-desc">Connexion de bases relationnelles à des tableaux de bord KPI en temps réel</p>
+              <div class="bento-metric">KPIs Temps Réel</div>
             </div>
           </div>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
-          <button onclick="openCV()" class="btn-primary" style="padding:11px 24px;font-size:.86rem">View / Print CV 📄</button>
+          <button onclick="openCV()" class="btn-primary" style="padding:11px 24px;font-size:.86rem">Voir / Imprimer CV</button>
           <a href="https://linkedin.com/in/ikram-elkarkadi/" target="_blank" class="btn-secondary" style="padding:10px 22px;font-size:.85rem">LinkedIn ↗</a>
           <a href="https://github.com/Ikram-Elkarkadi" target="_blank" class="btn-secondary" style="padding:10px 22px;font-size:.85rem">GitHub ↗</a>
         </div>
@@ -447,44 +473,44 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <section id="skills" class="skills-bg">
   <div class="container">
     <div style="text-align:center;margin-bottom:30px" class="reveal">
-      <div class="section-label">Tech Stack</div>
-      <h2 class="section-title" style="margin-bottom:20px">Interactive <span>Skills Matrix</span></h2>
+      <div class="section-label">Stack Technique</div>
+      <h2 class="section-title" style="margin-bottom:20px">Matrice de <span>Compétences</span></h2>
     </div>
     <div class="filter-tabs">
-      <button class="filter-tab active" onclick="filterSkills('all',this)">All Stack</button>
-      <button class="filter-tab" onclick="filterSkills('lang',this)">Languages</button>
+      <button class="filter-tab active" onclick="filterSkills('all',this)">Tout</button>
+      <button class="filter-tab" onclick="filterSkills('lang',this)">Langages</button>
       <button class="filter-tab" onclick="filterSkills('ml',this)">Machine Learning</button>
-      <button class="filter-tab" onclick="filterSkills('data',this)">Big Data & BI</button>
-      <button class="filter-tab" onclick="filterSkills('web',this)">Web & Dev</button>
+      <button class="filter-tab" onclick="filterSkills('data',this)">Big Data &amp; BDD</button>
+      <button class="filter-tab" onclick="filterSkills('web',this)">Web &amp; Outils</button>
     </div>
     <div class="skills-grid">
       <div class="skill-category reveal" data-cat="lang">
-        <div class="skill-cat-title"><span>🐍</span>Languages</div>
-        <div class="skill-item" onclick="toast('Python: Used in Student Performance ML & Automation')"><div class="skill-info"><span>Python</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-item" onclick="toast('SQL: Optimized queries at Ménara Holding (-40% load time)')"><div class="skill-info"><span>SQL</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
-        <div class="skill-item" onclick="toast('R: Statistical modeling & exploratory analysis')"><div class="skill-info"><span>R</span><span>70%</span></div><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
-        <div class="skill-item" onclick="toast('JavaScript: Interactive charts & web apps')"><div class="skill-info"><span>JavaScript</span><span>65%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+        <div class="skill-cat-title"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Langages</div>
+        <div class="skill-item" onclick="toast('Python : Utilisé dans l\'analyse prédictive ML & l\'automatisation')"><div class="skill-info"><span>Python</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item" onclick="toast('SQL : Requêtes optimisées chez Ménara Holding (-40% temps de chargement)')"><div class="skill-info"><span>SQL</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item" onclick="toast('R : Modélisation statistique et analyse exploratoire')"><div class="skill-info"><span>R</span><span>70%</span></div><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+        <div class="skill-item" onclick="toast('JavaScript : Graphiques interactifs et interfaces web')"><div class="skill-info"><span>JavaScript</span><span>65%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
       </div>
       <div class="skill-category reveal" data-cat="ml">
-        <div class="skill-cat-title"><span>🤖</span>Machine Learning</div>
-        <div class="skill-item" onclick="toast('Scikit-learn: Random Forest, SVM, Decision Trees')"><div class="skill-info"><span>Scikit-learn</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
-        <div class="skill-item" onclick="toast('Pandas & NumPy: Data cleaning & feature engineering')"><div class="skill-info"><span>Pandas / NumPy</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
-        <div class="skill-item" onclick="toast('Matplotlib & Seaborn: EDA & statistical plots')"><div class="skill-info"><span>Matplotlib / Seaborn</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
-        <div class="skill-item" onclick="toast('TensorFlow: Neural network foundations')"><div class="skill-info"><span>TensorFlow</span><span>60%</span></div><div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div></div>
+        <div class="skill-cat-title"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>Machine Learning</div>
+        <div class="skill-item" onclick="toast('Scikit-learn : Random Forest, SVM, Arbres de décision')"><div class="skill-info"><span>Scikit-learn</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item" onclick="toast('Pandas & NumPy : Nettoyage de données & feature engineering')"><div class="skill-info"><span>Pandas / NumPy</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+        <div class="skill-item" onclick="toast('Matplotlib & Seaborn : EDA & graphiques statistiques')"><div class="skill-info"><span>Matplotlib / Seaborn</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item" onclick="toast('TensorFlow : Fondamentaux des réseaux de neurones')"><div class="skill-info"><span>TensorFlow</span><span>60%</span></div><div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div></div>
       </div>
       <div class="skill-category reveal" data-cat="data">
-        <div class="skill-cat-title"><span>🗄️</span>Big Data & Databases</div>
-        <div class="skill-item" onclick="toast('MySQL / PostgreSQL: Relational schema design & tuning')"><div class="skill-info"><span>MySQL / PostgreSQL</span><span>82%</span></div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
-        <div class="skill-item" onclick="toast('MongoDB: Document-oriented NoSQL pipelines')"><div class="skill-info"><span>MongoDB</span><span>72%</span></div><div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div></div>
-        <div class="skill-item" onclick="toast('Hadoop / Spark: Distributed big data processing')"><div class="skill-info"><span>Hadoop / Spark</span><span>65%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
-        <div class="skill-item" onclick="toast('Power BI / Tableau: Executive BI dashboards')"><div class="skill-info"><span>Power BI / Tableau</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+        <div class="skill-cat-title"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>Big Data &amp; Bases de Données</div>
+        <div class="skill-item" onclick="toast('MySQL / PostgreSQL : Conception relationnelle & optimisation')"><div class="skill-info"><span>MySQL / PostgreSQL</span><span>82%</span></div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+        <div class="skill-item" onclick="toast('MongoDB : Pipelines NoSQL orientés documents')"><div class="skill-info"><span>MongoDB</span><span>72%</span></div><div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div></div>
+        <div class="skill-item" onclick="toast('Hadoop / Spark : Traitement distribué de données massives')"><div class="skill-info"><span>Hadoop / Spark</span><span>65%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+        <div class="skill-item" onclick="toast('Power BI / Tableau : Tableaux de bord décisionnels')"><div class="skill-info"><span>Power BI / Tableau</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
       </div>
       <div class="skill-category reveal" data-cat="web">
-        <div class="skill-cat-title"><span>🌐</span>Web & Tools</div>
-        <div class="skill-item" onclick="toast('PHP / Laravel: Built Ménara Holding backend')"><div class="skill-info"><span>PHP / Laravel</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
-        <div class="skill-item" onclick="toast('HTML / CSS: Responsive UI & modern interfaces')"><div class="skill-info"><span>HTML / CSS</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
-        <div class="skill-item" onclick="toast('Git / GitHub: Version control & collaboration')"><div class="skill-info"><span>Git / GitHub</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
-        <div class="skill-item" onclick="toast('Jupyter / VS Code: Rapid data prototyping')"><div class="skill-info"><span>Jupyter / VS Code</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-cat-title"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Web &amp; Outils</div>
+        <div class="skill-item" onclick="toast('PHP / Laravel : Développement backend chez Ménara Holding')"><div class="skill-info"><span>PHP / Laravel</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+        <div class="skill-item" onclick="toast('HTML / CSS : Interfaces modernes et responsives')"><div class="skill-info"><span>HTML / CSS</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+        <div class="skill-item" onclick="toast('Git / GitHub : Gestion de versions & collaboration')"><div class="skill-info"><span>Git / GitHub</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item" onclick="toast('Jupyter / VS Code : Prototypage rapide en Data Science')"><div class="skill-info"><span>Jupyter / VS Code</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
       </div>
     </div>
   </div>
@@ -495,16 +521,13 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
   <div class="container">
     <div style="text-align:center;margin-bottom:30px" class="reveal">
       <div class="section-label">Portfolio</div>
-      <h2 class="section-title" style="margin-bottom:20px">Featured <span>Projects</span></h2>
+      <h2 class="section-title" style="margin-bottom:20px">Projets <span>Phares</span></h2>
     </div>
-    <div class="filter-tabs" style="margin-bottom:20px">
-      <button class="filter-tab active" onclick="filterProjects('all',this)">All Projects</button>
-      <button class="filter-tab" onclick="filterProjects('ml',this)">Data Science & ML</button>
-      <button class="filter-tab" onclick="filterProjects('web',this)">Full-Stack Web</button>
-      <button class="filter-tab" onclick="filterProjects('auto',this)">Automation</button>
-    </div>
-    <div style="text-align:center;margin-bottom:34px">
-      <a href="admin.html#projects" class="copy-mini" style="text-decoration:none;padding:7px 16px;font-size:.78rem;display:inline-flex;align-items:center;gap:6px">📸 Manage Project Photos &amp; Info →</a>
+    <div class="filter-tabs" style="margin-bottom:34px">
+      <button class="filter-tab active" onclick="filterProjects('all',this)">Tous les Projets</button>
+      <button class="filter-tab" onclick="filterProjects('ml',this)">Data Science &amp; ML</button>
+      <button class="filter-tab" onclick="filterProjects('web',this)">Web Full-Stack</button>
+      <button class="filter-tab" onclick="filterProjects('auto',this)">Automatisation</button>
     </div>
     <div class="projects-grid" id="projectsGrid"></div>
   </div>
@@ -514,33 +537,33 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <section id="experience" class="experience-bg">
   <div class="container">
     <div class="reveal" style="margin-bottom:45px">
-      <div class="section-label">Journey</div>
-      <h2 class="section-title">Education & <span>Experience</span></h2>
+      <div class="section-label">Parcours</div>
+      <h2 class="section-title">Formation &amp; <span>Expérience</span></h2>
     </div>
     <div class="timeline">
       <div class="timeline-item reveal">
-        <div class="timeline-date">2024 — Present</div>
-        <div class="timeline-title">Bachelor in Data Science (SD)</div>
-        <div class="timeline-company">EST Kelaâ des Sraghna · Université Cadi Ayyad, Morocco</div>
-        <div class="timeline-desc">Advanced studies in data science methodologies, machine learning algorithms, big data engineering, and statistical modeling.</div>
+        <div class="timeline-date">2026 — 2027</div>
+        <div class="timeline-title">Licence / Bachelor en Science des Données (SD)</div>
+        <div class="timeline-company">EST Kelaâ des Sraghna · Université Cadi Ayyad, Maroc</div>
+        <div class="timeline-desc">Études approfondies en méthodologies Data Science, algorithmes de Machine Learning, ingénierie Big Data et modélisation statistique.</div>
       </div>
       <div class="timeline-item reveal">
-        <div class="timeline-date">Summer 2024</div>
-        <div class="timeline-title">Data & Web Developer Intern</div>
-        <div class="timeline-company">Ménara Holding · Marrakech, Morocco</div>
+        <div class="timeline-date">Stage · Ménara Holding</div>
+        <div class="timeline-title">Stagiaire Data &amp; Développeuse Web</div>
+        <div class="timeline-company">Ménara Holding · Marrakech, Maroc</div>
         <div class="timeline-desc">
           <ul>
-            <li>Designed and built a full-stack real estate web application (Ménara Holding)</li>
-            <li>Integrated interactive analytics dashboards for business intelligence reporting</li>
-            <li>Optimized SQL database queries, reducing load time by 40%</li>
+            <li>Conception et développement d'une application web immobilière Full-Stack (Ménara Holding)</li>
+            <li>Intégration de tableaux de bord analytiques interactifs pour le reporting décisionnel (BI)</li>
+            <li>Optimisation des requêtes SQL, réduisant le temps de chargement de 40%</li>
           </ul>
         </div>
       </div>
       <div class="timeline-item reveal">
-        <div class="timeline-date">2022 — 2024</div>
-        <div class="timeline-title">DUT in Data Engineering</div>
-        <div class="timeline-company">EST Kelaâ des Sraghna · Université Cadi Ayyad, Morocco</div>
-        <div class="timeline-desc">Foundational studies in databases, software engineering, algorithms, networks, and data systems.</div>
+        <div class="timeline-date">2024 — 2026</div>
+        <div class="timeline-title">DUT en Ingénierie des Données</div>
+        <div class="timeline-company">EST Kelaâ des Sraghna · Université Cadi Ayyad, Maroc</div>
+        <div class="timeline-desc">Formation fondamentale en bases de données, génie logiciel, algorithmique, réseaux et systèmes d'information.</div>
       </div>
     </div>
   </div>
@@ -550,34 +573,34 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <section id="datalab">
   <div class="container">
     <div style="text-align:center;margin-bottom:45px" class="reveal">
-      <div class="section-label">Interactive Sandbox</div>
-      <h2 class="section-title">Data Lab & <span>Live ML Simulator</span></h2>
+      <div class="section-label">Laboratoire Interactif</div>
+      <h2 class="section-title">Data Lab &amp; <span>Simulateur ML en Direct</span></h2>
     </div>
 
     <!-- LIVE PREDICTOR -->
     <div class="simulator-card reveal">
       <div class="sim-grid">
         <div>
-          <h3 style="font-size:1.25rem;margin-bottom:8px">🎯 Live Student Grade Predictor</h3>
-          <p style="color:var(--muted);font-size:.86rem;margin-bottom:22px">Move the sliders to simulate how study habits affect predicted final grade (inspired by my UCI Student Performance project):</p>
+          <h3 style="font-size:1.25rem;margin-bottom:8px">Prédicteur de Note Finale en Direct</h3>
+          <p style="color:var(--muted);font-size:.86rem;margin-bottom:22px">Déplacez les curseurs pour simuler l'impact des habitudes d'étude sur la note finale prédite (inspiré de mon projet UCI Student Performance) :</p>
           <div class="slider-group">
-            <div class="slider-head"><span>📚 Weekly Study Hours</span><span class="slider-val" id="valStudy">6h / week</span></div>
+            <div class="slider-head"><span>Heures d'étude / semaine</span><span class="slider-val" id="valStudy">6h / sem.</span></div>
             <input type="range" min="1" max="15" value="6" id="slStudy" oninput="updateSim()"/>
           </div>
           <div class="slider-group">
-            <div class="slider-head"><span>📝 Prior Grade (G1)</span><span class="slider-val" id="valG1">14 / 20</span></div>
+            <div class="slider-head"><span>Note précédente (G1)</span><span class="slider-val" id="valG1">14 / 20</span></div>
             <input type="range" min="4" max="20" value="14" id="slG1" oninput="updateSim()"/>
           </div>
           <div class="slider-group">
-            <div class="slider-head"><span>🏫 Absences</span><span class="slider-val" id="valAbs">2 days</span></div>
+            <div class="slider-head"><span>Absences</span><span class="slider-val" id="valAbs">2 jours</span></div>
             <input type="range" min="0" max="20" value="2" id="slAbs" oninput="updateSim()"/>
           </div>
         </div>
         <div class="sim-output">
-          <div style="font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px">Predicted Final Score</div>
+          <div style="font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px">Score Final Prédit</div>
           <div class="sim-score" id="simScore">15.1</div>
-          <div style="color:var(--muted);font-size:.85rem">out of 20.0</div>
-          <div class="sim-grade-badge" id="simBadge">Grade B · Strong Performance</div>
+          <div style="color:var(--muted);font-size:.85rem">sur 20.0</div>
+          <div class="sim-grade-badge" id="simBadge">Mention B · Très Bon Niveau</div>
         </div>
       </div>
     </div>
@@ -585,24 +608,24 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
     <div class="charts-grid reveal">
       <div class="chart-card">
         <div class="chart-header">
-          <div class="chart-title">📊 Grade Distribution</div>
-          <button class="chart-toggle" onclick="toggleDataset()">Switch Cohort ↻</button>
+          <div class="chart-title">Distribution des Notes</div>
+          <button class="chart-toggle" onclick="toggleDataset()">Changer de Cohorte ↻</button>
         </div>
         <canvas id="chart1" height="210"></canvas>
       </div>
       <div class="chart-card">
         <div class="chart-header">
-          <div class="chart-title">🤖 ML Models — Accuracy %</div>
-          <span style="font-size:.74rem;color:var(--green);font-family:'JetBrains Mono',monospace">Best: RF (89%)</span>
+          <div class="chart-title">Modèles ML — Précision %</div>
+          <span style="font-size:.74rem;color:var(--green);font-family:'JetBrains Mono',monospace">Meilleur : RF (89%)</span>
         </div>
         <canvas id="chart2" height="210"></canvas>
       </div>
       <div class="chart-card">
-        <div class="chart-header"><div class="chart-title">📈 Skills Proficiency Radar</div></div>
+        <div class="chart-header"><div class="chart-title">Radar de Compétences</div></div>
         <canvas id="chart3" height="210"></canvas>
       </div>
       <div class="chart-card">
-        <div class="chart-header"><div class="chart-title">📅 Study Hours vs Predicted Trajectory</div></div>
+        <div class="chart-header"><div class="chart-title">Heures d'Étude vs Trajectoire Prédite</div></div>
         <canvas id="chart4" height="210"></canvas>
       </div>
     </div>
@@ -613,53 +636,52 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <section id="contact" class="contact-bg">
   <div class="container">
     <div style="text-align:center;margin-bottom:50px" class="reveal">
-      <div class="section-label">Get In Touch</div>
-      <h2 class="section-title">Let's <span>Collaborate</span></h2>
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Travaillons <span>Ensemble</span></h2>
     </div>
     <div class="contact-wrapper">
       <div class="reveal">
-        <h3 style="font-size:1.45rem;margin-bottom:14px">Open to Opportunities</h3>
-        <p style="color:var(--muted);line-height:1.8;font-size:.93rem">Whether you want to collaborate on a Data Science / ML project, discuss an internship, or connect — send a message anytime!</p>
+        <h3 style="font-size:1.45rem;margin-bottom:14px">Ouverte aux Opportunités</h3>
+        <p style="color:var(--muted);line-height:1.8;font-size:.93rem">Que ce soit pour collaborer sur un projet Data Science / ML, discuter d'un stage ou échanger — n'hésitez pas à m'écrire !</p>
         <div class="contact-links">
-          <a href="mailto:ikramelkarkadi@gmail.com" class="contact-link-item"><div class="contact-link-icon">📧</div><span>ikramelkarkadi@gmail.com</span></a>
-          <a href="https://linkedin.com/in/ikram-elkarkadi/" target="_blank" class="contact-link-item"><div class="contact-link-icon">💼</div><span>linkedin.com/in/ikram-elkarkadi</span></a>
-          <a href="https://github.com/Ikram-Elkarkadi" target="_blank" class="contact-link-item"><div class="contact-link-icon">⬡</div><span>github.com/Ikram-Elkarkadi</span></a>
+          <a href="mailto:ikramelkarkadi@gmail.com" class="contact-link-item"><div class="contact-link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><span>ikramelkarkadi@gmail.com</span></a>
+          <a href="https://linkedin.com/in/ikram-elkarkadi/" target="_blank" class="contact-link-item"><div class="contact-link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div><span>linkedin.com/in/ikram-elkarkadi</span></a>
+          <a href="https://github.com/Ikram-Elkarkadi" target="_blank" class="contact-link-item"><div class="contact-link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></div><span>github.com/Ikram-Elkarkadi</span></a>
         </div>
       </div>
       <div class="reveal">
-        <div class="contact-form">
+        <form class="contact-form" onsubmit="event.preventDefault();sendMessage()">
           <div class="form-row">
-            <div class="form-group"><label>Your Name</label><input type="text" id="fname" placeholder="Name Surname"/></div>
-            <div class="form-group"><label>Email</label><input type="email" id="femail" placeholder="you@example.com"/></div>
+            <div class="form-group"><label for="fname">Votre Nom</label><input type="text" id="fname" placeholder="Nom Prénom"/></div>
+            <div class="form-group"><label for="femail">Email</label><input type="email" id="femail" placeholder="vous@exemple.com"/></div>
           </div>
           <div class="form-group">
-            <label>Subject</label>
+            <label for="fsubject">Objet</label>
             <select id="fsubject">
-              <option value="Collaboration">Collaboration on a Project</option>
-              <option value="Internship">Internship / Job Opportunity</option>
-              <option value="Research">Research Partnership</option>
-              <option value="General">General Inquiry</option>
+              <option value="Collaboration">Collaboration sur un Projet</option>
+              <option value="Stage / Emploi">Opportunité de Stage / Emploi</option>
+              <option value="Recherche">Partenariat de Recherche</option>
+              <option value="Général">Demande Générale</option>
             </select>
           </div>
-          <div class="form-group"><label>Message</label><textarea id="fmessage" placeholder="Tell me about your project or opportunity..."></textarea></div>
-          <button class="btn-submit" onclick="sendMessage()">Send Message →</button>
-        </div>
+          <div class="form-group"><label for="fmessage">Message</label><textarea id="fmessage" placeholder="Parlez-moi de votre projet ou opportunité..."></textarea></div>
+          <button type="submit" class="btn-submit">Envoyer le Message →</button>
+        </form>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="footer-logo">IK.</div>
   <div class="footer-socials">
-    <a href="https://github.com/Ikram-Elkarkadi" target="_blank" class="footer-social">⬡</a>
-    <a href="https://linkedin.com/in/ikram-elkarkadi/" target="_blank" class="footer-social">💼</a>
-    <a href="mailto:ikramelkarkadi@gmail.com" class="footer-social">📧</a>
+    <a href="https://github.com/Ikram-Elkarkadi" target="_blank" class="footer-social" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+    <a href="https://linkedin.com/in/ikram-elkarkadi/" target="_blank" class="footer-social" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+    <a href="mailto:ikramelkarkadi@gmail.com" class="footer-social" aria-label="Email"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
   </div>
-  <div class="footer-copy">© 2024 <span>Ikram Elkarkadi</span> · Turning Data Into Intelligence · Morocco 🇲🇦</div>
+  <div class="footer-copy">© 2026 <span>Ikram Elkarkadi</span> · Transformer les Données en Intelligence · Maroc</div>
 </footer>
-
-<a href="admin.html" class="admin-btn" title="Admin Dashboard">⚙️</a>
 
 <!-- PROJECT DETAILS MODAL -->
 <div class="modal-overlay" id="projectModal" onclick="if(event.target===this)closeModal('projectModal')">
@@ -673,15 +695,16 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <div class="modal-overlay" id="cmdModal" onclick="if(event.target===this)closeModal('cmdModal')">
   <div class="modal-box" style="max-width:480px">
     <button class="modal-close" onclick="closeModal('cmdModal')">✕</button>
-    <h3 style="margin-bottom:12px">⌘ Quick Navigation</h3>
+    <h3 style="margin-bottom:12px">Navigation Rapide</h3>
     <div class="cmd-list">
-      <div class="cmd-item" onclick="jumpTo('#about')"><span>👩‍💻 About Ikram</span><span class="cmd-kbd">#about</span></div>
-      <div class="cmd-item" onclick="jumpTo('#skills')"><span>⚡ Interactive Skills Matrix</span><span class="cmd-kbd">#skills</span></div>
-      <div class="cmd-item" onclick="jumpTo('#projects')"><span>🚀 Featured Projects</span><span class="cmd-kbd">#projects</span></div>
-      <div class="cmd-item" onclick="jumpTo('#datalab')"><span>🎯 Live ML Grade Simulator</span><span class="cmd-kbd">#datalab</span></div>
-      <div class="cmd-item" onclick="jumpTo('#contact')"><span>📧 Contact & Collaboration</span><span class="cmd-kbd">#contact</span></div>
-      <div class="cmd-item" onclick="copyText('ikramelkarkadi@gmail.com','Email copied!');closeModal('cmdModal')"><span>📋 Copy Email Address</span><span class="cmd-kbd">copy</span></div>
-      <div class="cmd-item" onclick="window.open('https://github.com/Ikram-Elkarkadi','_blank')"><span>⬡ Open GitHub Profile</span><span class="cmd-kbd">↗</span></div>
+      <div class="cmd-item" onclick="jumpTo('#about')"><span>À propos d'Ikram</span><span class="cmd-kbd">#about</span></div>
+      <div class="cmd-item" onclick="jumpTo('#skills')"><span>Matrice de Compétences</span><span class="cmd-kbd">#skills</span></div>
+      <div class="cmd-item" onclick="jumpTo('#projects')"><span>Projets Phares</span><span class="cmd-kbd">#projects</span></div>
+      <div class="cmd-item" onclick="jumpTo('#experience')"><span>Formation &amp; Expérience</span><span class="cmd-kbd">#experience</span></div>
+      <div class="cmd-item" onclick="jumpTo('#datalab')"><span>Simulateur ML en Direct</span><span class="cmd-kbd">#datalab</span></div>
+      <div class="cmd-item" onclick="jumpTo('#contact')"><span>Contact &amp; Collaboration</span><span class="cmd-kbd">#contact</span></div>
+      <div class="cmd-item" onclick="copyText('ikramelkarkadi@gmail.com','Email copié !');closeModal('cmdModal')"><span>Copier l'adresse Email</span><span class="cmd-kbd">copier</span></div>
+      <div class="cmd-item" onclick="window.open('https://github.com/Ikram-Elkarkadi','_blank')"><span>Ouvrir le profil GitHub</span><span class="cmd-kbd">↗</span></div>
     </div>
   </div>
 </div>
@@ -699,7 +722,7 @@ function toast(msg){
   toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
 }
 function copyText(txt,msg){
-  navigator.clipboard.writeText(txt).then(()=>toast('✅ '+msg)).catch(()=>toast(txt));
+  navigator.clipboard.writeText(txt).then(()=>toast(msg)).catch(()=>toast(txt));
 }
 
 // CURSOR
@@ -751,7 +774,7 @@ function drawParticles(){
 drawParticles();
 
 // TYPEWRITER
-const phrases=["Turning Data Into Intelligence.","Interactive ML & Analytics.","From Raw Data to Real Impact.","Python · SQL · Scikit-learn · BI."];
+const phrases=["Transformer les Données en Intelligence.","Machine Learning & Analytique Interactive.","De la Donnée Brute à l'Impact Réel.","Python · SQL · Scikit-learn · BI."];
 let pi=0,ci=0,del=false;
 function type(){
   const t=phrases[pi];
@@ -765,23 +788,23 @@ type();
 
 // INTERACTIVE TERMINAL
 const termResponses={
-  help:'Data Commands: <b>dataset</b>, <b>eda</b>, <b>models</b>, <b>pipeline</b> | Info: <b>whoami</b>, <b>skills</b>, <b>projects</b>, <b>clear</b>',
-  dataset:'df.shape = (649, 33) | Target: Final Grade G3 (0–20) | Missing Values: 0 | Top Features: G1, G2, studytime, absences.',
-  eda:'[EDA Insights] r(G1, G3)=0.83 | Study > 5h/wk boosts pass rate by +24% | High absences (>10) correlate with -3.2 pts.',
-  models:'Benchmark -> Random Forest: 89% | SVM: 86% | Decision Tree: 82% | KNN: 80% | Logistic Reg: 78%.',
-  pipeline:'01. SQL/CSV Ingestion -> 02. Pandas EDA -> 03. Feature Scaling -> 04. Scikit-learn ML -> 05. Chart.js / Power BI.',
-  whoami:'Ikram Elkarkadi — Data Science Student (Bachelor SD) @ EST Kelaâ des Sraghna, Morocco. Ex-Intern @ Ménara Holding.',
+  help:'Commandes Data : <b>dataset</b>, <b>eda</b>, <b>models</b>, <b>pipeline</b> | Infos : <b>whoami</b>, <b>education</b>, <b>skills</b>, <b>projects</b>, <b>clear</b>',
+  dataset:'df.shape = (649, 33) | Cible : Note Finale G3 (0–20) | Valeurs manquantes : 0 | Variables clés : G1, G2, studytime, absences.',
+  eda:'[Analyse EDA] r(G1, G3)=0.83 | Étudier > 5h/sem. augmente le taux de réussite de +24% | Absences > 10 corrélées à -3.2 pts.',
+  models:'Benchmark -> Random Forest : 89% | SVM : 86% | Arbre de Décision : 82% | KNN : 80% | Régression Logistique : 78%.',
+  pipeline:'01. Ingestion SQL/CSV -> 02. EDA Pandas -> 03. Feature Scaling -> 04. ML Scikit-learn -> 05. Chart.js / Power BI.',
+  whoami:'Ikram Elkarkadi — Étudiante en Licence Science des Données (SD) 2026–2027 @ EST Kelaâ des Sraghna, Université Cadi Ayyad | DUT Ingénierie des Données (2024–2026) | Ex-Stagiaire @ Ménara Holding.',
   skills:'Python (90%), Pandas/NumPy (92%), Scikit-learn (88%), SQL (85%), Power BI/Tableau (75%), PHP/Laravel (75%).',
-  projects:'1) Student Performance Analysis (UCI + ML 89%) | 2) Ménara Holding (Full-stack BI) | 3) Attendance System.',
-  education:'Bachelor Data Science (2024–Present) & DUT Data Engineering (2022–2024) — Université Cadi Ayyad.',
-  contact:'Email: ikramelkarkadi@gmail.com | GitHub: @Ikram-Elkarkadi'
+  projects:'1) Analyse Performance Étudiants (UCI + ML 89%) | 2) Ménara Holding (BI Full-Stack) | 3) Système de Gestion des Absences.',
+  education:'Licence Science des Données (2026–2027) & DUT Ingénierie des Données (2024–2026) — EST Kelaâ des Sraghna, Université Cadi Ayyad.',
+  contact:'Email : ikramelkarkadi@gmail.com | GitHub : @Ikram-Elkarkadi'
 };
 function runTerm(raw){
   const cmd=(raw||'').trim().toLowerCase();
   if(!cmd)return;
   const body=document.getElementById('termBody');
   if(cmd==='clear'){body.innerHTML='';return;}
-  const out=termResponses[cmd]||`Command not found: "${cmd}". Try <b>help</b>.`;
+  const out=termResponses[cmd]||`Commande introuvable : "${cmd}". Tapez <b>help</b>.`;
   body.innerHTML+=`<div class="terminal-line"><span class="term-prompt">ikram@ai:~$</span> <span class="term-cmd">${cmd}</span></div><div class="term-out">${out}</div>`;
   body.scrollTop=body.scrollHeight;
 }
@@ -794,13 +817,13 @@ const obs=new IntersectionObserver(entries=>{
       e.target.querySelectorAll('.skill-fill').forEach(f=>f.classList.add('animated'));
       e.target.querySelectorAll('.stat-num[data-target]').forEach(el=>{
         if(el.dataset.done)return;el.dataset.done=1;
-        const target=+el.dataset.target;let cur=0;
+        const target=+el.dataset.target;const suffix=el.dataset.suffix!==undefined?el.dataset.suffix:'';let cur=0;
         const step=Math.max(1,Math.ceil(target/25));
-        const iv=setInterval(()=>{cur=Math.min(target,cur+step);el.textContent=cur+(target===89?'%':'+');if(cur>=target)clearInterval(iv);},35);
+        const iv=setInterval(()=>{cur=Math.min(target,cur+step);el.textContent=cur+suffix;if(cur>=target)clearInterval(iv);},35);
       });
     }
   });
-},{threshold:.15});
+},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
 // FILTERS
@@ -828,63 +851,57 @@ function makeCoverSvg(label,metric,c1,c2){
 }
 const defaultProjects=[
   {
-    title:'Student Performance Analysis',
-    sub:'Data Science & Machine Learning · Public Repo',
+    title:'Analyse de Performance des Étudiants',
+    sub:'Data Science & Machine Learning · Dépôt Public',
     type:'ml',
-    image:makeCoverSvg('ML · UCI DATASET','89% Accuracy','#00D4FF','#7C3AED'),
-    shortDesc:'EDA and predictive modeling on the UCI Student Performance dataset using Decision Tree & Random Forest (89% accuracy). Click for details →',
-    desc:'End-to-end exploratory data analysis and supervised learning pipeline on the UCI Student Performance dataset. Evaluated Logistic Regression, Decision Trees, KNN, SVM, and Random Forest.',
-    highlights:['89% prediction accuracy with Random Forest Classifier','Correlation analysis of study time, absences, and prior grades','Clean Seaborn & Matplotlib visual storytelling'],
+    image:makeCoverSvg('ML · DATASET UCI','89% Précision','#00D4FF','#7C3AED'),
+    shortDesc:'Analyse exploratoire (EDA) et modélisation prédictive sur le dataset UCI avec Decision Tree & Random Forest (89% de précision). Voir détails →',
+    desc:'Pipeline complet d\'analyse exploratoire et d\'apprentissage supervisé sur le dataset UCI Student Performance. Évaluation comparative de Logistic Regression, Decision Trees, KNN, SVM et Random Forest.',
+    highlights:['89% de précision avec le classificateur Random Forest','Étude de corrélation entre temps d\'étude, absences et notes','Visualisations statistiques claires avec Seaborn & Matplotlib'],
     tags:['Python','Scikit-learn','Pandas','Seaborn'],
     link:'https://github.com/Ikram-Elkarkadi/python-data-analysis',
     featured:true
   },
   {
     title:'Ménara Holding',
-    sub:'Internship @ Ménara Holding · Marrakech',
+    sub:'Stage @ Ménara Holding · Marrakech',
     type:'web',
-    image:makeCoverSvg('FULL-STACK BI','-40% SQL Latency','#7C3AED','#F72585'),
-    shortDesc:'Full-stack real estate intelligence web app built during internship at Ménara Holding, Marrakech with BI dashboards. Click for details →',
-    desc:'Full-stack real estate intelligence web platform combining property operations with interactive analytics dashboards for management.',
-    highlights:['Built end-to-end with PHP, Laravel, MySQL & Chart.js','Optimized complex SQL queries (-40% page load time)','Interactive KPIs and real-time property filtering'],
+    image:makeCoverSvg('BI FULL-STACK','-40% Latence SQL','#7C3AED','#F72585'),
+    shortDesc:'Application web immobilière Full-Stack réalisée en stage chez Ménara Holding à Marrakech avec tableaux de bord BI. Voir détails →',
+    desc:'Plateforme web immobilière Full-Stack combinant la gestion des opérations et des tableaux de bord analytiques interactifs pour le pilotage décisionnel.',
+    highlights:['Développement de bout en bout avec PHP, Laravel, MySQL & Chart.js','Optimisation des requêtes SQL complexes (-40% de temps de chargement)','Indicateurs KPI interactifs et filtrage immobilier en temps réel'],
     tags:['PHP','Laravel','MySQL','Chart.js'],
     link:'',
     featured:false
   },
   {
-    title:'Attendance Management System',
-    sub:'Automation & Reporting',
+    title:'Système de Gestion des Absences',
+    sub:'Automatisation & Reporting',
     type:'auto',
-    image:makeCoverSvg('AUTOMATION','Real-Time PDF','#00FF88','#00D4FF'),
-    shortDesc:'Automated student attendance tracking system with real-time analytics, absence alerts, and PDF reporting. Click for details →',
-    desc:'Automated attendance tracking application designed for academic environments with instant reporting and absence monitoring.',
-    highlights:['Real-time attendance analytics dashboard','Automated absence alert triggers','One-click PDF summary report generation'],
-    tags:['Python','SQL','Automation','Reporting'],
+    image:makeCoverSvg('AUTOMATISATION','PDF Temps Réel','#00FF88','#00D4FF'),
+    shortDesc:'Système automatisé de suivi des présences étudiantes avec analytique en temps réel, alertes d\'absence et export PDF. Voir détails →',
+    desc:'Application automatisée de suivi des présences conçue pour le milieu académique avec génération instantanée de rapports et détection des absences.',
+    highlights:['Tableau de bord analytique des présences en temps réel','Déclenchement automatique d\'alertes d\'absence','Génération de rapports récapitulatifs PDF en un clic'],
+    tags:['Python','SQL','Automatisation','Reporting'],
     link:'',
     featured:false
   }
 ];
 function getProjects(){
-  try{
-    const saved=JSON.parse(localStorage.getItem('ikram_projects')||'null');
-    if(Array.isArray(saved)&&saved.length)return saved;
-  }catch{}
   return defaultProjects;
 }
 function renderProjectsGrid(){
   const list=getProjects();
   const grid=document.getElementById('projectsGrid');
-  const typeLabels={ml:'DATA SCIENCE & ML',web:'FULL-STACK WEB',auto:'AUTOMATION'};
   grid.innerHTML=list.map((p,i)=>`
     <div class="project-card tilt-card" data-type="${p.type||'ml'}" onclick="openProject(${i})">
       <div class="project-cover">
-        <img src="${p.image||makeCoverSvg('PROJECT',p.title.slice(0,18),'#00D4FF','#7C3AED')}" alt="${p.title}"/>
-        <span class="project-cover-badge">${typeLabels[p.type]||'PROJECT'}</span>
+        <img src="${p.image||makeCoverSvg('PROJET',p.title.slice(0,18),'#00D4FF','#7C3AED')}" alt="${p.title}"/>
       </div>
       <div class="project-header">
         <div class="project-name" style="margin:0">${p.title}</div>
         <div class="project-links" onclick="event.stopPropagation()">
-          ${p.link?`<a href="${p.link}" target="_blank" class="project-link">GitHub ↗</a>`:`<span class="project-link" onclick="openProject(${i})">Details →</span>`}
+          ${p.link?`<a href="${p.link}" target="_blank" class="project-link">GitHub ↗</a>`:`<span class="project-link" onclick="openProject(${i})">Détails →</span>`}
         </div>
       </div>
       <div class="project-body" style="padding-top:12px">
@@ -906,15 +923,15 @@ renderProjectsGrid();
 
 function openProject(i){
   const p=getProjects()[i];if(!p)return;
-  const imgSrc=p.image||makeCoverSvg('PROJECT',p.title.slice(0,18),'#00D4FF','#7C3AED');
+  const imgSrc=p.image||makeCoverSvg('PROJET',p.title.slice(0,18),'#00D4FF','#7C3AED');
   document.getElementById('modalContent').innerHTML=`
     <img src="${imgSrc}" alt="${p.title}" style="width:100%;height:220px;object-fit:cover;border-radius:14px;border:1px solid var(--border);margin-bottom:18px"/>
     <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan);margin-bottom:6px">${p.sub||''}</div>
     <h2 style="font-size:1.5rem;margin-bottom:12px">${p.title}</h2>
     <p style="color:var(--muted);line-height:1.75;margin-bottom:16px;font-size:.93rem">${p.desc||p.shortDesc||''}</p>
-    ${(p.highlights&&p.highlights.length)?`<div style="margin-bottom:18px"><strong style="font-size:.85rem;color:var(--text)">Key Highlights:</strong><ul style="margin-top:8px;padding-left:20px;color:var(--muted);font-size:.88rem;line-height:1.7">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul></div>`:''}
+    ${(p.highlights&&p.highlights.length)?`<div style="margin-bottom:18px"><strong style="font-size:.85rem;color:var(--text)">Points Clés :</strong><ul style="margin-top:8px;padding-left:20px;color:var(--muted);font-size:.88rem;line-height:1.7">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul></div>`:''}
     <div class="project-tags" style="margin-bottom:22px">${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-    ${p.link?`<a href="${p.link}" target="_blank" class="btn-primary" style="display:inline-block;padding:11px 24px;font-size:.86rem">Open Project Link ↗</a>`:`<span style="font-size:.82rem;color:var(--muted)">🔒 Private / Internal Enterprise Project</span>`}
+    ${p.link?`<a href="${p.link}" target="_blank" class="btn-primary" style="display:inline-block;padding:11px 24px;font-size:.86rem">Ouvrir le Projet ↗</a>`:`<span style="font-size:.82rem;color:var(--muted)">Projet d'Entreprise / Interne Privé</span>`}
   `;
   document.getElementById('projectModal').classList.add('open');
 }
@@ -925,22 +942,26 @@ function switchAbout(idx,btn){
 }
 function openCV(){
   document.getElementById('modalContent').innerHTML=`
-    <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan);margin-bottom:6px">CURRICULUM VITAE · SUMMARY</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan);margin-bottom:6px">CURRICULUM VITAE · RÉSUMÉ</div>
     <h2 style="font-size:1.5rem;margin-bottom:4px">Ikram Elkarkadi</h2>
-    <p style="color:var(--muted);font-size:.88rem;margin-bottom:16px">Data Science Student (Bachelor SD) · Kelaâ des Sraghna, Morocco · ikramelkarkadi@gmail.com</p>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:16px">Étudiante en Licence Science des Données (SD) · Kelaâ des Sraghna, Maroc · ikramelkarkadi@gmail.com</p>
     <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:14px">
-      <strong style="color:var(--cyan);font-size:.85rem">EDUCATION</strong>
-      <p style="color:var(--muted);font-size:.86rem;margin-top:6px">• <b>Bachelor in Data Science (SD)</b> — EST Kelaâ des Sraghna, Université Cadi Ayyad (2024–Present)<br/>• <b>DUT in Data Engineering</b> — EST Kelaâ des Sraghna, Université Cadi Ayyad (2022–2024)</p>
+      <strong style="color:var(--cyan);font-size:.85rem">FORMATION</strong>
+      <p style="color:var(--muted);font-size:.86rem;margin-top:6px">• <b>Licence / Bachelor en Science des Données (SD)</b> — EST Kelaâ des Sraghna, Université Cadi Ayyad (2026 – 2027)<br/>• <b>DUT en Ingénierie des Données</b> — EST Kelaâ des Sraghna, Université Cadi Ayyad (2024 – 2026)</p>
     </div>
     <div style="margin-bottom:14px">
-      <strong style="color:var(--cyan);font-size:.85rem">EXPERIENCE & PROJECTS</strong>
-      <p style="color:var(--muted);font-size:.86rem;margin-top:6px">• <b>Data & Web Developer Intern @ Ménara Holding</b> (Summer 2024) — Built Ménara Holding (-40% SQL latency)<br/>• <b>Student Performance ML Study</b> — 89% accuracy with Random Forest on UCI dataset<br/>• <b>Attendance Management System</b> — Automated tracking & PDF reporting</p>
+      <strong style="color:var(--cyan);font-size:.85rem">EXPÉRIENCE &amp; PROJETS</strong>
+      <p style="color:var(--muted);font-size:.86rem;margin-top:6px">• <b>Stagiaire Data &amp; Développeuse Web @ Ménara Holding</b> — Conception d'une plateforme web immobilière BI (-40% latence SQL)<br/>• <b>Analyse Prédictive Performance Étudiants</b> — 89% de précision avec Random Forest sur le dataset UCI<br/>• <b>Système de Gestion des Absences</b> — Suivi automatisé &amp; rapports PDF</p>
     </div>
-    <div style="margin-bottom:18px">
-      <strong style="color:var(--cyan);font-size:.85rem">CORE STACK</strong>
+    <div style="margin-bottom:14px">
+      <strong style="color:var(--cyan);font-size:.85rem">STACK TECHNIQUE</strong>
       <p style="color:var(--muted);font-size:.86rem;margin-top:6px">Python, SQL, R, Scikit-learn, Pandas, NumPy, TensorFlow, Power BI, MySQL, MongoDB, PHP/Laravel, Git</p>
     </div>
-    <button onclick="window.print()" class="btn-primary" style="padding:10px 22px;font-size:.85rem">Print / Save as PDF 🖨️</button>
+    <div style="margin-bottom:18px">
+      <strong style="color:var(--cyan);font-size:.85rem">LANGUES</strong>
+      <p style="color:var(--muted);font-size:.86rem;margin-top:6px">Arabe (Maternel) · Français (Courant) · Anglais (Professionnel)</p>
+    </div>
+    <button onclick="window.print()" class="btn-primary" style="padding:10px 22px;font-size:.85rem">Imprimer / Enregistrer en PDF</button>
   `;
   document.getElementById('projectModal').classList.add('open');
 }
@@ -950,16 +971,27 @@ function jumpTo(sel){closeModal('cmdModal');document.querySelector(sel).scrollIn
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd();}if(e.key==='Escape'){closeModal('cmdModal');closeModal('projectModal');}});
 
 // MENU & CONTACT
-function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
-document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+function toggleMenu(){
+  const nav=document.getElementById('navLinks');
+  const btn=document.getElementById('hamburger');
+  const open=nav.classList.toggle('open');
+  btn.classList.toggle('open',open);
+  btn.setAttribute('aria-expanded',open?'true':'false');
+}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.remove('open');
+  const btn=document.getElementById('hamburger');
+  btn.classList.remove('open');
+  btn.setAttribute('aria-expanded','false');
+}));
 function sendMessage(){
   const n=document.getElementById('fname').value.trim(),e=document.getElementById('femail').value.trim(),s=document.getElementById('fsubject').value,m=document.getElementById('fmessage').value.trim();
-  if(!n||!e||!m){toast('⚠️ Please fill in your name, email, and message.');return;}
-  const msgs=JSON.parse(localStorage.getItem('contact_messages')||'[]');
-  msgs.push({id:Date.now(),name:n,email:e,subject:s,message:m,date:new Date().toISOString(),read:false});
-  localStorage.setItem('contact_messages',JSON.stringify(msgs));
+  if(!n||!e||!m){toast('Veuillez renseigner votre nom, email et message.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){toast('Veuillez saisir une adresse email valide.');return;}
+  const mailto=`mailto:ikramelkarkadi@gmail.com?subject=${encodeURIComponent('['+s+'] Message de '+n)}&body=${encodeURIComponent('Nom: '+n+'\nEmail: '+e+'\n\n'+m)}`;
+  window.location.href=mailto;
   document.getElementById('fname').value='';document.getElementById('femail').value='';document.getElementById('fmessage').value='';
-  toast('✅ Message sent! Saved to Admin Dashboard.');
+  toast('Ouverture de votre messagerie pour envoyer le message...');
 }
 
 // CHARTS + LIVE ML SIMULATOR
@@ -968,40 +1000,41 @@ Chart.defaults.borderColor='rgba(255,255,255,.08)';
 const c1Ctx=document.getElementById('chart1').getContext('2d');
 const g1=c1Ctx.createLinearGradient(0,0,0,210);g1.addColorStop(0,'rgba(0,212,255,.85)');g1.addColorStop(1,'rgba(0,212,255,.1)');
 let cohortA=true;
-const chart1=new Chart(c1Ctx,{type:'bar',data:{labels:['F(0-9)','D(10-11)','C(12-13)','B(14-15)','A(16-20)'],datasets:[{label:'Students',data:[12,25,35,48,30],backgroundColor:g1,borderRadius:8,borderSkipped:false}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(255,255,255,.05)'}},x:{grid:{display:false}}}}});
+const chart1=new Chart(c1Ctx,{type:'bar',data:{labels:['F(0-9)','D(10-11)','C(12-13)','B(14-15)','A(16-20)'],datasets:[{label:'Étudiants',data:[12,25,35,48,30],backgroundColor:g1,borderRadius:8,borderSkipped:false}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(255,255,255,.05)'}},x:{grid:{display:false}}}}});
 function toggleDataset(){
   cohortA=!cohortA;
   chart1.data.datasets[0].data=cohortA?[12,25,35,48,30]:[8,18,40,52,38];
   chart1.update();
-  toast(cohortA?'📊 Showing Cohort 2024 (Math)':'📊 Showing Cohort 2024 (Portuguese)');
+  toast(cohortA?'Affichage Cohorte Maths':'Affichage Cohorte Portugais');
 }
 
-new Chart(document.getElementById('chart2'),{type:'bar',data:{labels:['Logistic','Decision Tree','Random Forest','SVM','KNN'],datasets:[{label:'Accuracy %',data:[78,82,89,86,80],backgroundColor:['rgba(0,212,255,.7)','rgba(124,58,237,.7)','rgba(0,255,136,.85)','rgba(247,37,133,.7)','rgba(0,212,255,.4)'],borderRadius:8,borderSkipped:false}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{min:60,max:100,grid:{color:'rgba(255,255,255,.05)'}},y:{grid:{display:false}}}}});
+new Chart(document.getElementById('chart2'),{type:'bar',data:{labels:['Logistique','Arbre Décision','Random Forest','SVM','KNN'],datasets:[{label:'Précision %',data:[78,82,89,86,80],backgroundColor:['rgba(0,212,255,.7)','rgba(124,58,237,.7)','rgba(0,255,136,.85)','rgba(247,37,133,.7)','rgba(0,212,255,.4)'],borderRadius:8,borderSkipped:false}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{min:60,max:100,grid:{color:'rgba(255,255,255,.05)'}},y:{grid:{display:false}}}}});
 
-new Chart(document.getElementById('chart3'),{type:'radar',data:{labels:['Python','ML/AI','SQL','Visualization','Big Data','Web Dev'],datasets:[{label:'Skill Level',data:[90,82,85,80,65,75],fill:true,backgroundColor:'rgba(0,212,255,.14)',borderColor:'rgba(0,212,255,.9)',pointBackgroundColor:'#00d4ff',pointRadius:5}]},options:{scales:{r:{grid:{color:'rgba(255,255,255,.08)'},angleLines:{color:'rgba(255,255,255,.08)'},pointLabels:{color:'rgba(255,255,255,.75)',font:{size:11}},ticks:{display:false}}},plugins:{legend:{display:false}}}});
+new Chart(document.getElementById('chart3'),{type:'radar',data:{labels:['Python','ML/IA','SQL','Visualisation','Big Data','Dev Web'],datasets:[{label:'Niveau',data:[90,82,85,80,65,75],fill:true,backgroundColor:'rgba(0,212,255,.14)',borderColor:'rgba(0,212,255,.9)',pointBackgroundColor:'#00d4ff',pointRadius:5}]},options:{scales:{r:{grid:{color:'rgba(255,255,255,.08)'},angleLines:{color:'rgba(255,255,255,.08)'},pointLabels:{color:'rgba(255,255,255,.75)',font:{size:11}},ticks:{display:false}}},plugins:{legend:{display:false}}}});
 
 const g4ctx=document.getElementById('chart4').getContext('2d');
 const g4=g4ctx.createLinearGradient(0,0,0,210);g4.addColorStop(0,'rgba(124,58,237,.45)');g4.addColorStop(1,'rgba(124,58,237,.0)');
-const chart4=new Chart(g4ctx,{type:'line',data:{labels:['1h','2h','4h','6h','8h','10h','12h','15h'],datasets:[{label:'Predicted Score',data:[9.5,11,13,15.1,16.5,17.5,18.4,19.2],fill:true,backgroundColor:g4,borderColor:'rgba(124,58,237,.95)',tension:.4,pointBackgroundColor:'#00d4ff',pointRadius:5}]},options:{plugins:{legend:{display:false}},scales:{y:{min:0,max:20,grid:{color:'rgba(255,255,255,.05)'}},x:{grid:{display:false}}}}});
+const chart4=new Chart(g4ctx,{type:'line',data:{labels:['1h','2h','4h','6h','8h','10h','12h','15h'],datasets:[{label:'Score Prédit',data:[9.5,11,13,15.1,16.5,17.5,18.4,19.2],fill:true,backgroundColor:g4,borderColor:'rgba(124,58,237,.95)',tension:.4,pointBackgroundColor:'#00d4ff',pointRadius:5}]},options:{plugins:{legend:{display:false}},scales:{y:{min:0,max:20,grid:{color:'rgba(255,255,255,.05)'}},x:{grid:{display:false}}}}});
 
 function updateSim(){
   const study=+document.getElementById('slStudy').value;
   const g1v=+document.getElementById('slG1').value;
   const abs=+document.getElementById('slAbs').value;
-  document.getElementById('valStudy').textContent=study+'h / week';
+  document.getElementById('valStudy').textContent=study+'h / sem.';
   document.getElementById('valG1').textContent=g1v+' / 20';
-  document.getElementById('valAbs').textContent=abs+' days';
+  document.getElementById('valAbs').textContent=abs+' jours';
   const pred=Math.max(0,Math.min(20,0.72*g1v+0.36*study-0.18*abs+2.9));
   document.getElementById('simScore').textContent=pred.toFixed(1);
   const badge=document.getElementById('simBadge');
-  if(pred>=16){badge.textContent='Grade A · Excellent';badge.style.color='#00ff88';}
-  else if(pred>=14){badge.textContent='Grade B · Strong Performance';badge.style.color='#00d4ff';}
-  else if(pred>=11){badge.textContent='Grade C · Solid Progress';badge.style.color='#f59e0b';}
-  else{badge.textContent='Needs Support · Increase Study Hours';badge.style.color='#f72585';}
+  if(pred>=16){badge.textContent='Mention A · Excellent';badge.style.color='#00ff88';}
+  else if(pred>=14){badge.textContent='Mention B · Très Bon Niveau';badge.style.color='#00d4ff';}
+  else if(pred>=11){badge.textContent='Mention C · En Progression';badge.style.color='#f59e0b';}
+  else{badge.textContent='À Renforcer · Augmenter les heures d\'étude';badge.style.color='#f72585';}
   chart4.data.datasets[0].data=[1,2,4,6,8,10,12,15].map(h=>+Math.max(0,Math.min(20,0.72*g1v+0.36*h-0.18*abs+2.9)).toFixed(1));
   chart4.update('none');
 }
 updateSim();
 </script>
+
 </body>
 </html>
