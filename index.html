@@ -69,7 +69,10 @@ nav.scrolled{background:rgba(2,8,23,0.88);backdrop-filter:blur(20px);border-bott
 /* HERO */
 .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;padding:110px 5% 60px}
 .hero-grid{max-width:1200px;width:100%;display:grid;grid-template-columns:1.15fr 0.85fr;gap:50px;align-items:center}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.25);border-radius:50px;font-size:.8rem;font-weight:500;color:var(--cyan);margin-bottom:24px;animation:fadeInDown .8s ease}
+.hero-top-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px;animation:fadeInDown .8s ease}
+.hero-avatar{width:58px;height:58px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));box-shadow:0 0 24px rgba(0,212,255,0.3);flex-shrink:0}
+.hero-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 14%;border:2px solid #020817;display:block;background:#fff}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.25);border-radius:50px;font-size:.8rem;font-weight:500;color:var(--cyan)}
 .hero-badge .dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
 h1.hero-title{font-size:clamp(2.8rem,6vw,5.2rem);font-weight:800;line-height:1.05;letter-spacing:-2.5px;margin-bottom:18px;animation:fadeInUp .9s ease .1s both}
 .hero-title span{background:linear-gradient(135deg,var(--cyan) 0%,var(--purple) 55%,var(--pink) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -77,6 +80,10 @@ h1.hero-title{font-size:clamp(2.8rem,6vw,5.2rem);font-weight:800;line-height:1.0
 .typewriter{font-size:clamp(1rem,2vw,1.25rem);color:var(--cyan);font-weight:500;min-height:1.8em;margin-bottom:32px;animation:fadeInUp .9s ease .3s both}
 .cursor-blink{animation:blink .7s infinite}
 .hero-buttons{display:flex;gap:14px;flex-wrap:wrap;animation:fadeInUp .9s ease .4s both}
+.hero-kpis{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;animation:fadeInUp .9s ease .5s both}
+.hero-kpi{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted)}
+.hero-kpi b{color:var(--cyan);font-weight:700}
+.hero-kpi.green b{color:var(--green)}
 .btn-primary{padding:14px 32px;background:linear-gradient(135deg,var(--cyan),var(--purple));border-radius:50px;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;letter-spacing:.3px;transition:all .3s;box-shadow:0 4px 30px rgba(0,212,255,0.25);border:none;cursor:pointer}
 .btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(0,212,255,0.45)}
 .btn-secondary{padding:14px 30px;background:rgba(255,255,255,0.03);border:1.5px solid var(--border);border-radius:50px;color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem;transition:all .3s;cursor:pointer}
@@ -461,14 +468,23 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <section class="hero" id="home">
   <div class="hero-grid">
     <div>
-      <div class="hero-badge"><div class="dot"></div>Disponible pour Collaborations &amp; Stages en Data Science</div>
+      <div class="hero-top-row">
+        <div class="hero-avatar"><img src="assets/ikram-profile.jpg" alt="Ikram Elkarkadi"/></div>
+        <div class="hero-badge"><div class="dot"></div>Disponible pour Collaborations &amp; Stages en Data Science</div>
+      </div>
       <h1 class="hero-title">Ikram<br/><span>Elkarkadi</span></h1>
       <p class="hero-subtitle">// Licence en Science des Données (SD) · Maroc</p>
       <div class="typewriter" id="typewriter"></div>
       <div class="hero-buttons">
         <a href="#projects" class="btn-primary">Explorer les Projets ↓</a>
+        <button type="button" onclick="openCV()" class="btn-secondary" style="border-color:rgba(0,255,136,0.45);color:var(--green)">CV (PDF)</button>
         <a href="presenter.html" class="btn-secondary" style="border-color:rgba(0,212,255,0.45);color:var(--cyan)">Studio Pitch Vocal</a>
         <a href="#datalab" class="btn-secondary">Simulateur ML</a>
+      </div>
+      <div class="hero-kpis">
+        <span class="hero-kpi green"><b>89%</b> Précision ML</span>
+        <span class="hero-kpi"><b>-40%</b> Latence SQL (Ménara)</span>
+        <span class="hero-kpi"><b>Licence SD</b> 2026–2027</span>
       </div>
     </div>
 
@@ -492,6 +508,8 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
         <button class="term-chip" onclick="runTerm('models')">models</button>
         <button class="term-chip" onclick="runTerm('pipeline')">pipeline</button>
         <button class="term-chip" onclick="runTerm('whoami')">whoami</button>
+        <button class="term-chip" onclick="runTerm('menara')">menara</button>
+        <button class="term-chip" onclick="runTerm('cv')">cv</button>
         <button class="term-chip" onclick="runTerm('clear')">clear</button>
       </div>
       <div class="terminal-input-row">
@@ -1042,12 +1060,14 @@ type();
 
 // INTERACTIVE TERMINAL
 const termResponses={
-  help:'Commandes Data : <b>dataset</b>, <b>eda</b>, <b>models</b>, <b>pipeline</b> | Infos : <b>whoami</b>, <b>education</b>, <b>skills</b>, <b>projects</b>, <b>clear</b>',
+  help:'Commandes Data : <b>dataset</b>, <b>eda</b>, <b>models</b>, <b>pipeline</b> | Infos : <b>whoami</b>, <b>menara</b>, <b>cv</b>, <b>education</b>, <b>skills</b>, <b>projects</b>, <b>clear</b>',
   dataset:'df.shape = (649, 33) | Cible : Note Finale G3 (0–20) | Valeurs manquantes : 0 | Variables clés : G1, G2, studytime, absences.',
   eda:'[Analyse EDA] r(G1, G3)=0.83 | Étudier > 5h/sem. augmente le taux de réussite de +24% | Absences > 10 corrélées à -3.2 pts.',
   models:'Benchmark -> Random Forest : 89% | SVM : 86% | Arbre de Décision : 82% | KNN : 80% | Régression Logistique : 78%.',
   pipeline:'01. Ingestion SQL/CSV -> 02. EDA Pandas -> 03. Feature Scaling -> 04. ML Scikit-learn -> 05. Chart.js / Power BI.',
   whoami:'Ikram Elkarkadi — Étudiante en Licence Science des Données (SD) 2026–2027 @ EST Kelaâ des Sraghna, Université Cadi Ayyad | DUT Ingénierie des Données (2024–2026) | Ex-Stagiaire @ Ménara Holding.',
+  menara:'Stage Juin 2026 @ Ménara Holding (Marrakech) : Plateforme BI immobilière Laravel MVC + MySQL + Chart.js + LIZA AI + Security Hub (-40% latence SQL).',
+  cv:'Ouverture du module Voir / Imprimer CV (PDF)...',
   skills:'Python (90%), Pandas/NumPy (92%), Scikit-learn (88%), SQL (85%), Power BI/Tableau (75%), PHP/Laravel (75%).',
   projects:'1) Analyse Performance Étudiants (UCI + ML 89%) | 2) Ménara Holding (BI Full-Stack) | 3) Système de Gestion des Absences.',
   education:'Licence Science des Données (2026–2027) & DUT Ingénierie des Données (2024–2026) — EST Kelaâ des Sraghna, Université Cadi Ayyad.',
@@ -1061,6 +1081,7 @@ function runTerm(raw){
   const out=termResponses[cmd]||`Commande introuvable : "${cmd}". Tapez <b>help</b>.`;
   body.innerHTML+=`<div class="terminal-line"><span class="term-prompt">ikram@ai:~$</span> <span class="term-cmd">${cmd}</span></div><div class="term-out">${out}</div>`;
   body.scrollTop=body.scrollHeight;
+  if(cmd==='cv')setTimeout(openCV,300);
 }
 
 // SCROLL REVEAL + ANIMATED COUNTERS
