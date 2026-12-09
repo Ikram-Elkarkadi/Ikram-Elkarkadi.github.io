@@ -11,6 +11,17 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020817'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%2300d4ff'%3EIK.%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<script>
+(function(){
+  try{
+    var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+    var isBack=nav&&nav.type==='back_forward';
+    var seen=sessionStorage.getItem('ik_splash_seen')==='1';
+    var hasHash=location.hash&&location.hash.length>1;
+    if(isBack||seen||hasHash)document.documentElement.classList.add('no-splash');
+  }catch(e){}
+})();
+</script>
 <style>
 :root{
   --bg:#020817;
@@ -33,6 +44,8 @@ html{scroll-behavior:smooth;overflow-x:hidden;scrollbar-width:thin;scrollbar-col
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cyan),var(--purple));border-radius:8px}
 body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
 body.splash-lock{overflow:hidden}
+html.no-splash #ikSplash{display:none!important}
+html.no-splash body.splash-lock{overflow:auto!important}
 
 /* WELCOME SPLASH GATE + RED CINEMA CURTAIN & CIRCULAR QUESTIONS */
 #ikSplash{position:fixed;inset:0;z-index:5000;background:radial-gradient(circle at 50% 48%,rgba(124,58,237,0.16),rgba(2,8,23,0.98) 70%);backdrop-filter:blur(22px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;transition:opacity .6s ease,transform .6s ease}
@@ -452,6 +465,10 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 .cv-page-num{text-align:center;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);margin-top:6px}
 .cv-iframe{width:100%;height:58vh;border:none;border-radius:10px;background:#fff;display:block}
 .cv-loading{padding:48px 20px;text-align:center;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.84rem}
+.vid-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#040914;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:14px 0}
+.vid-frame-wrap iframe,.vid-frame-wrap video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-url-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vid-url-row input{flex:1;min-width:220px}
 @media(max-width:600px){
   .modal-box.cv-wide{padding:20px 16px}
   .cv-dropzone{padding:32px 16px}
@@ -584,6 +601,7 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
       <div class="hero-buttons">
         <a href="#projects" class="btn-primary">Explorer les Projets ↓</a>
         <button type="button" onclick="openCV()" class="btn-secondary" style="border-color:rgba(0,255,136,0.45);color:var(--green)">CV (PDF)</button>
+        <button type="button" onclick="openVideoModal()" class="btn-secondary" style="border-color:rgba(247,37,133,0.45);color:#f9a8d4">▶ Voir la Vidéo</button>
         <a href="presenter.html" class="btn-secondary" style="border-color:rgba(0,212,255,0.45);color:var(--cyan)">Studio Pitch Vocal</a>
         <a href="#datalab" class="btn-secondary">Simulateur ML</a>
       </div>
@@ -718,6 +736,7 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
           <button onclick="openCV()" class="btn-primary" style="padding:11px 24px;font-size:.86rem">Voir / Imprimer CV (PDF)</button>
+          <button type="button" onclick="openVideoModal()" class="btn-secondary" style="padding:10px 22px;font-size:.85rem;border-color:rgba(247,37,133,0.45);color:#f9a8d4">▶ Voir la Vidéo</button>
           <a href="https://linkedin.com/in/ikram-elkarkadi/" target="_blank" class="btn-secondary" style="padding:10px 22px;font-size:.85rem">LinkedIn ↗</a>
           <a href="https://github.com/Ikram-Elkarkadi" target="_blank" class="btn-secondary" style="padding:10px 22px;font-size:.85rem">GitHub ↗</a>
         </div>
@@ -1616,10 +1635,71 @@ document.getElementById('cvPdfInput').addEventListener('change',e=>{
   e.target.value='';
   if(file)handleCvFile(file);
 });
+// VIDEO PRESENTATION MODAL (YOUTUBE / GOOGLE DRIVE)
+const DEFAULT_VIDEO_URL='';
+let videoModalActive=false;
+function getStoredVideoUrl(){
+  try{return localStorage.getItem('ikram_video_url')||DEFAULT_VIDEO_URL;}catch{return DEFAULT_VIDEO_URL;}
+}
+function parseVideoEmbed(raw){
+  const url=String(raw||'').trim();
+  if(!/^https?:\/\//i.test(url))return null;
+  const yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,15})/);
+  if(yt)return {kind:'iframe',src:`https://www.youtube.com/embed/${yt[1]}?rel=0`};
+  const gd=url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/)||url.match(/drive\.google\.com\/open\?id=([A-Za-z0-9_-]+)/);
+  if(gd)return {kind:'iframe',src:`https://drive.google.com/file/d/${gd[1]}/preview`};
+  if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url))return {kind:'video',src:url};
+  return null;
+}
+function renderVideoModal(){
+  const saved=getStoredVideoUrl();
+  const parsed=saved?parseVideoEmbed(saved):null;
+  const playerHtml=parsed
+    ?(parsed.kind==='video'
+      ?`<div class="vid-frame-wrap"><video controls autoplay playsinline src="${escHtml(parsed.src)}"></video></div>`
+      :`<div class="vid-frame-wrap"><iframe src="${escHtml(parsed.src)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vidéo de présentation Ikram Elkarkadi"></iframe></div>`)
+    :`<div class="cv-dropzone" style="cursor:default;padding:30px 20px;margin:14px 0">
+        <div class="cv-drop-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+        <h3 style="font-size:1.1rem;margin-bottom:6px;color:var(--text)">Aucune vidéo configurée pour le moment</h3>
+        <p style="color:var(--muted);font-size:.85rem;max-width:460px;margin:0 auto">Collez ci-dessous votre lien <b>YouTube</b> ou <b>Google Drive</b> pour afficher et lire la vidéo ici.</p>
+      </div>`;
+  document.getElementById('modalContent').innerHTML=`
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--cyan);margin-bottom:4px">VIDÉO DE PRÉSENTATION · YOUTUBE / GOOGLE DRIVE</div>
+    <h2 style="font-size:1.45rem;margin-bottom:4px">Présentation Vidéo d'Ikram</h2>
+    ${playerHtml}
+    <form class="vid-url-row" onsubmit="event.preventDefault();saveVideoUrl()">
+      <input type="url" id="ikVideoUrlInput" value="${escHtml(saved)}" placeholder="https://www.youtube.com/watch?v=... ou lien Google Drive"/>
+      <button type="submit" class="cv-btn-sm primary">Charger la Vidéo</button>
+      ${saved?`<button type="button" class="cv-btn-sm danger" onclick="clearVideoUrl()">Retirer</button>`:''}
+    </form>
+  `;
+}
+function saveVideoUrl(){
+  const val=(document.getElementById('ikVideoUrlInput')?.value||'').trim();
+  const parsed=parseVideoEmbed(val);
+  if(!parsed){toast('Lien invalide : utilisez un lien YouTube, Google Drive ou .mp4.');return;}
+  try{localStorage.setItem('ikram_video_url',val);}catch{}
+  renderVideoModal();
+  toast('Vidéo chargée avec succès !');
+}
+function clearVideoUrl(){
+  try{localStorage.removeItem('ikram_video_url');}catch{}
+  renderVideoModal();
+  toast('Vidéo retirée.');
+}
+function openVideoModal(){
+  cvModalActive=false;videoModalActive=true;
+  document.querySelector('#projectModal .modal-box').classList.add('cv-wide');
+  renderVideoModal();
+  document.getElementById('projectModal').classList.add('open');
+}
 function openCmd(){document.getElementById('cmdModal').classList.add('open');}
 function closeModal(id){
   document.getElementById(id).classList.remove('open');
-  if(id==='projectModal')cvModalActive=false;
+  if(id==='projectModal'){
+    cvModalActive=false;
+    if(videoModalActive){videoModalActive=false;document.getElementById('modalContent').innerHTML='';}
+  }
 }
 function jumpTo(sel){closeModal('cmdModal');document.querySelector(sel).scrollIntoView({behavior:'smooth'});}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd();}if(e.key==='Escape'){closeModal('cmdModal');closeModal('projectModal');toggleAssistant(false);}});
@@ -2215,6 +2295,7 @@ function enterPortfolio(withAudio){
   if(splashDismissed)return;
   splashDismissed=true;
   clearTimeout(splashAutoTimer);
+  try{sessionStorage.setItem('ik_splash_seen','1');}catch{}
   if(withAudio)playWelcomeAudio();
   const sp=document.getElementById('ikSplash');
   document.body.classList.remove('splash-lock');
@@ -2226,6 +2307,13 @@ function enterPortfolio(withAudio){
 (function initSplashSequence(){
   const sp=document.getElementById('ikSplash'),st=document.getElementById('ikSpStatus');
   if(!sp)return;
+  if(document.documentElement.classList.contains('no-splash')){
+    splashDismissed=true;
+    document.body.classList.remove('splash-lock');
+    sp.style.display='none';
+    return;
+  }
+  try{sessionStorage.setItem('ik_splash_seen','1');}catch{}
   setTimeout(()=>sp.classList.add('curtain-open'),400);
   setTimeout(()=>{document.getElementById('ikQa0')?.classList.add('show');if(st)st.textContent='Question 1 / 4...';},1300);
   setTimeout(()=>{document.getElementById('ikQa1')?.classList.add('show');if(st)st.textContent='Question 2 / 4...';},2000);
@@ -2233,6 +2321,15 @@ function enterPortfolio(withAudio){
   setTimeout(()=>{document.getElementById('ikQa3')?.classList.add('show');if(st)st.textContent='Question 4 / 4 · Entrée dans le portfolio...';},3400);
   splashAutoTimer=setTimeout(()=>enterPortfolio(false),6200);
 })();
+window.addEventListener('pageshow',e=>{
+  if(e.persisted){
+    splashDismissed=true;
+    document.documentElement.classList.add('no-splash');
+    document.body.classList.remove('splash-lock');
+    const sp=document.getElementById('ikSplash');
+    if(sp)sp.style.display='none';
+  }
+});
 document.addEventListener('keydown',e=>{
   if(!splashDismissed&&(e.key==='Enter'||e.key==='Escape')){
     if(document.activeElement&&document.activeElement.tagName==='INPUT')return;
