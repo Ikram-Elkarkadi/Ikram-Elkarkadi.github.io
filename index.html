@@ -287,6 +287,12 @@ input:not([type="range"]):focus,textarea:focus,select:focus{border-color:var(--c
 textarea{resize:vertical;min-height:115px}
 .btn-submit{width:100%;padding:15px;background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;border-radius:12px;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .3s}
 .btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,255,0.35)}
+.btn-submit:disabled{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none}
+.contact-status{display:none;margin-top:14px;padding:13px 16px;border-radius:12px;font-size:.85rem;line-height:1.55}
+.contact-status.ok{display:block;background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.35);color:#86efac}
+.contact-status.warn{display:block;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.35);color:var(--text)}
+.contact-status.err{display:block;background:rgba(247,37,133,0.1);border:1px solid rgba(247,37,133,0.35);color:#fda4af}
+.contact-fallback-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 
 /* MODAL & COMMAND PALETTE */
 .modal-overlay{position:fixed;inset:0;background:rgba(2,8,23,0.8);backdrop-filter:blur(10px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
@@ -858,22 +864,27 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
         </div>
       </div>
       <div class="reveal">
-        <form class="contact-form" onsubmit="event.preventDefault();sendMessage()">
+        <form class="contact-form" id="contactForm" onsubmit="event.preventDefault();sendMessage()" novalidate>
+          <input type="text" id="fhoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off"/>
           <div class="form-row">
             <div class="form-group"><label for="fname">Votre Nom</label><input type="text" id="fname" placeholder="Nom Prénom"/></div>
             <div class="form-group"><label for="femail">Email</label><input type="email" id="femail" placeholder="vous@exemple.com"/></div>
           </div>
-          <div class="form-group">
-            <label for="fsubject">Objet</label>
-            <select id="fsubject">
-              <option value="Collaboration">Collaboration sur un Projet</option>
-              <option value="Stage / Emploi">Opportunité de Stage / Emploi</option>
-              <option value="Recherche">Partenariat de Recherche</option>
-              <option value="Général">Demande Générale</option>
-            </select>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fsubject">Objet</label>
+              <select id="fsubject">
+                <option value="Collaboration">Collaboration sur un Projet</option>
+                <option value="Stage / Emploi">Opportunité de Stage / Emploi</option>
+                <option value="Recherche">Partenariat de Recherche</option>
+                <option value="Général">Demande Générale</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="forg">Organisation (optionnel)</label><input type="text" id="forg" placeholder="Entreprise / Université"/></div>
           </div>
           <div class="form-group"><label for="fmessage">Message</label><textarea id="fmessage" placeholder="Parlez-moi de votre projet ou opportunité..."></textarea></div>
-          <button type="submit" class="btn-submit">Envoyer le Message →</button>
+          <button type="submit" class="btn-submit" id="fsubmitBtn">Envoyer le Message →</button>
+          <div class="contact-status" id="contactStatus" role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>
@@ -1536,14 +1547,104 @@ document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',
   btn.classList.remove('open');
   btn.setAttribute('aria-expanded','false');
 }));
-function sendMessage(){
-  const n=document.getElementById('fname').value.trim(),e=document.getElementById('femail').value.trim(),s=document.getElementById('fsubject').value,m=document.getElementById('fmessage').value.trim();
-  if(!n||!e||!m){toast('Veuillez renseigner votre nom, email et message.');return;}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){toast('Veuillez saisir une adresse email valide.');return;}
-  const mailto=`mailto:ikramelkarkadi@gmail.com?subject=${encodeURIComponent('['+s+'] Message de '+n)}&body=${encodeURIComponent('Nom: '+n+'\nEmail: '+e+'\n\n'+m)}`;
-  window.location.href=mailto;
-  document.getElementById('fname').value='';document.getElementById('femail').value='';document.getElementById('fmessage').value='';
-  toast('Ouverture de votre messagerie pour envoyer le message...');
+let sendingContact=false;
+function setContactStatus(kind,text,mailtoUrl){
+  const box=document.getElementById('contactStatus');
+  if(!box)return;
+  box.className='contact-status'+(kind?' '+kind:'');
+  box.textContent='';
+  if(!kind){return;}
+  const p=document.createElement('div');
+  p.textContent=text;
+  box.appendChild(p);
+  if(mailtoUrl){
+    const row=document.createElement('div');
+    row.className='contact-fallback-row';
+    const a=document.createElement('a');
+    a.href=mailtoUrl;
+    a.className='cv-btn-sm primary';
+    a.textContent='Ouvrir votre messagerie ↗';
+    const cp=document.createElement('button');
+    cp.type='button';
+    cp.className='cv-btn-sm';
+    cp.textContent='Copier ikramelkarkadi@gmail.com';
+    cp.onclick=()=>copyText('ikramelkarkadi@gmail.com','Email copié !');
+    row.appendChild(a);
+    row.appendChild(cp);
+    box.appendChild(row);
+  }
+}
+function saveContactLocally(entry){
+  try{
+    const msgs=JSON.parse(localStorage.getItem('contact_messages')||'[]');
+    msgs.push({id:entry.id,name:entry.name,email:entry.email,org:entry.org,subject:entry.subject,message:entry.message,date:entry.date});
+    localStorage.setItem('contact_messages',JSON.stringify(msgs));
+    if(entry.subject==='Collaboration'||entry.subject==='Recherche'){
+      const cols=JSON.parse(localStorage.getItem('collab_requests')||'[]');
+      cols.push({id:entry.id,name:entry.name,email:entry.email,type:entry.subject,org:entry.org,message:entry.message,date:entry.date});
+      localStorage.setItem('collab_requests',JSON.stringify(cols));
+    }
+  }catch{}
+}
+async function sendMessage(){
+  if(sendingContact)return;
+  const nEl=document.getElementById('fname'),eEl=document.getElementById('femail'),oEl=document.getElementById('forg'),sEl=document.getElementById('fsubject'),mEl=document.getElementById('fmessage'),hEl=document.getElementById('fhoney'),btn=document.getElementById('fsubmitBtn');
+  if(hEl&&hEl.value.trim()){document.getElementById('contactForm').reset();return;}
+  const n=nEl.value.trim(),e=eEl.value.trim(),o=(oEl?oEl.value.trim():''),s=sEl.value,m=mEl.value.trim();
+  if(!n||!e||!m){
+    const msg='Veuillez renseigner votre nom, email et message.';
+    setContactStatus('err',msg);toast(msg);return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){
+    const msg='Veuillez saisir une adresse email valide.';
+    setContactStatus('err',msg);toast(msg);return;
+  }
+  const mailto=`mailto:ikramelkarkadi@gmail.com?subject=${encodeURIComponent('['+s+'] Message de '+n)}&body=${encodeURIComponent('Nom: '+n+'\nEmail: '+e+(o?'\nOrganisation: '+o:'')+'\n\n'+m)}`;
+  saveContactLocally({id:Date.now(),name:n,email:e,org:o,subject:s,message:m,date:new Date().toISOString()});
+  sendingContact=true;
+  if(btn){btn.disabled=true;btn.textContent='Envoi en cours...';}
+  setContactStatus('');
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),12000);
+  try{
+    const res=await fetch('https://formsubmit.co/ajax/ikramelkarkadi@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      signal:ctrl.signal,
+      body:JSON.stringify({
+        name:n,
+        email:e,
+        organisation:o||'Non précisée',
+        objet:s,
+        message:m,
+        _subject:`[Portfolio] ${s} — ${n}`,
+        _replyto:e,
+        _template:'table',
+        _captcha:'false',
+        _honey:''
+      })
+    });
+    const data=await res.json().catch(()=>({}));
+    const rawMsg=String(data.message||'').toLowerCase();
+    if(res.ok&&(data.success===true||data.success==='true')){
+      nEl.value='';eEl.value='';if(oEl)oEl.value='';mEl.value='';
+      setContactStatus('ok','Message envoyé avec succès ! Ikram a bien reçu votre demande et vous répondra rapidement par email.');
+      toast('Message envoyé avec succès !');
+    }else if(rawMsg.includes('activat')||rawMsg.includes('confirm')){
+      setContactStatus('warn','Première activation requise : Ikram doit valider le lien envoyé par FormSubmit sur ikramelkarkadi@gmail.com (vérifiez boîte de réception ou spam). En attendant, vous pouvez aussi envoyer directement :',mailto);
+      toast('Activation requise une seule fois sur ikramelkarkadi@gmail.com');
+    }else{
+      setContactStatus('warn','Envoi automatique indisponible pour le moment. Vous pouvez envoyer votre message directement via votre messagerie :',mailto);
+      toast('Utilisez le bouton ci-dessous pour envoyer par email.');
+    }
+  }catch{
+    setContactStatus('warn','Impossible de joindre le service d\'envoi depuis ce réseau (ou en mode fichier local). Envoyez votre message directement :',mailto);
+    toast('Envoi direct indisponible — option messagerie affichée.');
+  }finally{
+    clearTimeout(timer);
+    sendingContact=false;
+    if(btn){btn.disabled=false;btn.textContent='Envoyer le Message →';}
+  }
 }
 
 // CHARTS + LIVE ML SIMULATOR
