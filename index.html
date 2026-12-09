@@ -337,6 +337,45 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
   .cmd-btn,.nav-cta{display:none}
   .form-row{grid-template-columns:1fr}
 }
+
+/* CV PDF IMPORT, VIEWER & PRINT */
+.modal-box.cv-wide{max-width:920px}
+.cv-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding-right:36px}
+.cv-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cv-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);color:var(--green)}
+.cv-badge.empty{background:rgba(0,212,255,0.08);border-color:rgba(0,212,255,0.25);color:var(--cyan)}
+.cv-dropzone{border:2px dashed rgba(0,212,255,0.35);border-radius:18px;background:rgba(255,255,255,0.02);padding:34px 22px;text-align:center;cursor:pointer;transition:all .25s}
+.cv-dropzone:hover,.cv-dropzone.dragover{border-color:var(--cyan);background:rgba(0,212,255,0.07);box-shadow:0 0 30px rgba(0,212,255,0.12)}
+.cv-drop-icon{width:56px;height:56px;margin:0 auto 14px;border-radius:16px;background:linear-gradient(135deg,rgba(0,212,255,0.16),rgba(124,58,237,0.22));border:1px solid rgba(0,212,255,0.35);display:flex;align-items:center;justify-content:center;color:var(--cyan)}
+.cv-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;margin-bottom:14px}
+.cv-toolbar-group{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.cv-btn-sm{padding:8px 13px;border-radius:50px;font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);white-space:nowrap}
+.cv-btn-sm:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
+.cv-btn-sm.primary{background:linear-gradient(135deg,var(--cyan),var(--purple));border-color:transparent;color:#fff;box-shadow:0 4px 20px rgba(0,212,255,0.25)}
+.cv-btn-sm.primary:hover{box-shadow:0 6px 28px rgba(0,212,255,0.45);color:#fff}
+.cv-btn-sm.danger{border-color:rgba(247,37,133,0.3);color:#fda4af}
+.cv-btn-sm.danger:hover{border-color:var(--pink);background:rgba(247,37,133,0.12);color:#fff}
+.cv-viewer{background:#040914;border:1px solid var(--border);border-radius:16px;padding:16px;max-height:58vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(0,212,255,0.35) transparent}
+.cv-viewer.dragover{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,212,255,0.18)}
+.cv-pages{display:flex;flex-direction:column;gap:16px;align-items:center}
+.cv-page-wrap{width:100%;max-width:740px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+.cv-page-wrap img{display:block;width:100%;height:auto}
+.cv-page-num{text-align:center;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);margin-top:6px}
+.cv-iframe{width:100%;height:58vh;border:none;border-radius:10px;background:#fff;display:block}
+.cv-loading{padding:48px 20px;text-align:center;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.84rem}
+@media(max-width:600px){
+  .modal-box.cv-wide{padding:20px 16px}
+  .cv-dropzone{padding:32px 16px}
+}
+#cvPrintArea{display:none}
+@media print{
+  @page{margin:0;size:auto}
+  html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
+  body>*:not(#cvPrintArea){display:none!important}
+  #cvPrintArea{display:block!important;position:static!important;width:100%!important;margin:0!important;padding:0!important;background:#fff!important}
+  .cv-print-page{display:block!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:99.5vh!important;margin:0 auto!important;page-break-inside:avoid!important;break-inside:avoid!important;page-break-after:always!important;break-after:page!important}
+  .cv-print-page:last-child{page-break-after:auto!important;break-after:auto!important}
+}
 </style>
 </head>
 <body>
@@ -507,7 +546,7 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
           </div>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
-          <button onclick="openCV()" class="btn-primary" style="padding:11px 24px;font-size:.86rem">Voir / Imprimer CV</button>
+          <button onclick="openCV()" class="btn-primary" style="padding:11px 24px;font-size:.86rem">Voir / Imprimer CV (PDF)</button>
           <a href="https://linkedin.com/in/ikram-elkarkadi/" target="_blank" class="btn-secondary" style="padding:10px 22px;font-size:.85rem">LinkedIn ↗</a>
           <a href="https://github.com/Ikram-Elkarkadi" target="_blank" class="btn-secondary" style="padding:10px 22px;font-size:.85rem">GitHub ↗</a>
         </div>
@@ -827,6 +866,7 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
       <div class="cmd-item" onclick="jumpTo('#experience')"><span>Formation &amp; Expérience</span><span class="cmd-kbd">#experience</span></div>
       <div class="cmd-item" onclick="jumpTo('#datalab')"><span>Simulateur ML en Direct</span><span class="cmd-kbd">#datalab</span></div>
       <div class="cmd-item" onclick="jumpTo('#contact')"><span>Contact &amp; Collaboration</span><span class="cmd-kbd">#contact</span></div>
+      <div class="cmd-item" onclick="closeModal('cmdModal');openCV()"><span>Voir / Imprimer CV (PDF)</span><span class="cmd-kbd">PDF</span></div>
       <div class="cmd-item" onclick="copyText('ikramelkarkadi@gmail.com','Email copié !');closeModal('cmdModal')"><span>Copier l'adresse Email</span><span class="cmd-kbd">copier</span></div>
       <div class="cmd-item" onclick="window.open('https://github.com/Ikram-Elkarkadi','_blank')"><span>Ouvrir le profil GitHub</span><span class="cmd-kbd">↗</span></div>
     </div>
@@ -834,8 +874,11 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 </div>
 
 <div class="toast" id="toast"></div>
+<input type="file" id="cvPdfInput" accept="application/pdf,.pdf" style="display:none"/>
+<div id="cvPrintArea" aria-hidden="true"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script>
 // TOAST
 let toastTimer;
@@ -1000,7 +1043,7 @@ const defaultProjects=[
     title:'Ménara Holding · Actifs Immobiliers',
     sub:'Stage Technique Juin 2026 · Ménara Holding, Marrakech',
     type:'web',
-    image:'assets/menara/p26_fig1.jpeg',
+    image:'assets/p26_fig1.jpeg',
     shortDesc:'Écosystème décisionnel Full-Stack Laravel pour la gestion et l\'analyse des actifs immobiliers : Hub Analytique, AI Price Simulator, LIZA AI & Security Hub. Voir détails →',
     desc:'Application web décisionnelle conçue durant mon stage technique chez Ménara Holding à Marrakech. Elle centralise le patrimoine immobilier national, automatise le nettoyage des données (Data Cleaning) et intègre un moteur de simulation prédictive des prix ainsi qu\'un assistant IA conversationnel (LIZA AI).',
     highlights:[
@@ -1016,11 +1059,11 @@ const defaultProjects=[
       {h:'4 · Base MySQL & Security Hub',p:'4 tables relationnelles (USER, PROPERTY, SIMULATION_HISTORY, AUDIT_LOG) avec journalisation immuable.'}
     ],
     gallery:[
-      {label:'Hub Analytique KPI',src:'assets/menara/p26_fig1.jpeg'},
-      {label:'Comparatif Régional',src:'assets/menara/p26_fig2.png'},
-      {label:'AI Price Simulator',src:'assets/menara/p28_fig2.jpeg'},
-      {label:'Santé des Données',src:'assets/menara/p28_fig3.png'},
-      {label:'Architecture MVC',src:'assets/menara/p24_fig1.jpeg'}
+      {label:'Hub Analytique KPI',src:'assets/p26_fig1.jpeg'},
+      {label:'Comparatif Régional',src:'assets/p26_fig2.png'},
+      {label:'AI Price Simulator',src:'assets/p28_fig2.jpeg'},
+      {label:'Santé des Données',src:'assets/p28_fig3.png'},
+      {label:'Architecture MVC',src:'assets/p24_fig1.jpeg'}
     ],
     tags:['PHP','Laravel MVC','MySQL','Chart.js','Leaflet.js','LIZA AI'],
     link:'menara-holding.html',
@@ -1095,6 +1138,8 @@ function setGalleryImg(src,thumb){
   if(thumb)thumb.classList.add('active');
 }
 function openProject(i){
+  cvModalActive=false;
+  document.querySelector('#projectModal .modal-box').classList.remove('cv-wide');
   const p=getProjects()[i];if(!p)return;
   const imgSrc=p.image||makeCoverSvg('PROJET',p.title.slice(0,18),'#00D4FF','#7C3AED');
   const gal=(p.gallery&&p.gallery.length)?p.gallery:[{label:'Aperçu',src:imgSrc}];
@@ -1132,33 +1177,268 @@ function switchAbout(idx,btn){
   btn.classList.add('active');
   document.querySelectorAll('.about-panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
 }
-function openCV(){
-  document.getElementById('modalContent').innerHTML=`
-    <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan);margin-bottom:6px">CURRICULUM VITAE · RÉSUMÉ</div>
-    <h2 style="font-size:1.5rem;margin-bottom:4px">Ikram Elkarkadi</h2>
-    <p style="color:var(--muted);font-size:.88rem;margin-bottom:16px">Étudiante en Licence Science des Données (SD) · Kelaâ des Sraghna, Maroc · ikramelkarkadi@gmail.com</p>
-    <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:14px">
-      <strong style="color:var(--cyan);font-size:.85rem">FORMATION</strong>
-      <p style="color:var(--muted);font-size:.86rem;margin-top:6px">• <b>Licence / Bachelor en Science des Données (SD)</b> — EST Kelaâ des Sraghna, Université Cadi Ayyad (2026 – 2027)<br/>• <b>DUT en Ingénierie des Données</b> — EST Kelaâ des Sraghna, Université Cadi Ayyad (2024 – 2026)</p>
-    </div>
-    <div style="margin-bottom:14px">
-      <strong style="color:var(--cyan);font-size:.85rem">EXPÉRIENCE &amp; PROJETS</strong>
-      <p style="color:var(--muted);font-size:.86rem;margin-top:6px">• <b>Stagiaire Data &amp; Développeuse Web @ Ménara Holding</b> — Conception d'une plateforme web immobilière BI (-40% latence SQL)<br/>• <b>Analyse Prédictive Performance Étudiants</b> — 89% de précision avec Random Forest sur le dataset UCI<br/>• <b>Système de Gestion des Absences</b> — Suivi automatisé &amp; rapports PDF</p>
-    </div>
-    <div style="margin-bottom:14px">
-      <strong style="color:var(--cyan);font-size:.85rem">STACK TECHNIQUE</strong>
-      <p style="color:var(--muted);font-size:.86rem;margin-top:6px">Python, SQL, R, Scikit-learn, Pandas, NumPy, TensorFlow, Power BI, MySQL, MongoDB, PHP/Laravel, Git</p>
-    </div>
-    <div style="margin-bottom:18px">
-      <strong style="color:var(--cyan);font-size:.85rem">LANGUES</strong>
-      <p style="color:var(--muted);font-size:.86rem;margin-top:6px">Arabe (Maternel) · Français (Courant) · Anglais (Professionnel)</p>
-    </div>
-    <button onclick="window.print()" class="btn-primary" style="padding:10px 22px;font-size:.85rem">Imprimer / Enregistrer en PDF</button>
-  `;
-  document.getElementById('projectModal').classList.add('open');
+// CV PDF IMPORT, VIEWER & PRINT
+const CV_DB_NAME='ikram_portfolio_db',CV_STORE='cv_files',CV_KEY='active_cv';
+const PDF_WORKER_URL='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+let cvModalActive=false,cvDbChecked=false;
+let cvState={name:'',size:0,buffer:null,blobUrl:'',pageImages:[],numPages:0,loading:false,useFallbackIframe:false,renderId:0};
+
+function escHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function formatBytes(b){
+  if(!b||b<1024)return (b||0)+' o';
+  if(b<1024*1024)return (b/1024).toFixed(1)+' Ko';
+  return (b/(1024*1024)).toFixed(2)+' Mo';
 }
+function openCvDb(){
+  return new Promise(resolve=>{
+    try{
+      if(!window.indexedDB){resolve(null);return;}
+      const req=indexedDB.open(CV_DB_NAME,1);
+      req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(CV_STORE))req.result.createObjectStore(CV_STORE);};
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>resolve(null);
+    }catch{resolve(null);}
+  });
+}
+async function saveCvToDb(record){
+  const db=await openCvDb();if(!db)return;
+  return new Promise(resolve=>{
+    try{
+      const tx=db.transaction(CV_STORE,'readwrite');
+      tx.objectStore(CV_STORE).put(record,CV_KEY);
+      tx.oncomplete=()=>{db.close();resolve(true);};
+      tx.onerror=()=>{db.close();resolve(false);};
+    }catch{try{db.close();}catch{}resolve(false);}
+  });
+}
+async function loadCvFromDb(){
+  const db=await openCvDb();if(!db)return null;
+  return new Promise(resolve=>{
+    try{
+      const tx=db.transaction(CV_STORE,'readonly');
+      const req=tx.objectStore(CV_STORE).get(CV_KEY);
+      req.onsuccess=()=>{db.close();resolve(req.result||null);};
+      req.onerror=()=>{db.close();resolve(null);};
+    }catch{try{db.close();}catch{}resolve(null);}
+  });
+}
+async function deleteCvFromDb(){
+  const db=await openCvDb();if(!db)return;
+  return new Promise(resolve=>{
+    try{
+      const tx=db.transaction(CV_STORE,'readwrite');
+      tx.objectStore(CV_STORE).delete(CV_KEY);
+      tx.oncomplete=()=>{db.close();resolve(true);};
+      tx.onerror=()=>{db.close();resolve(false);};
+    }catch{try{db.close();}catch{}resolve(false);}
+  });
+}
+function syncPrintArea(){
+  const area=document.getElementById('cvPrintArea');
+  if(!area)return;
+  if(!cvState.pageImages.length){area.innerHTML='';return;}
+  area.innerHTML=cvState.pageImages.map((src,idx)=>`<img class="cv-print-page" src="${src}" alt="Page ${idx+1}"/>`).join('');
+}
+async function renderPdfPages(buffer,myRenderId){
+  if(!window.pdfjsLib)return null;
+  pdfjsLib.GlobalWorkerOptions.workerSrc=PDF_WORKER_URL;
+  const loadDoc=disableWorker=>pdfjsLib.getDocument({data:new Uint8Array(buffer.slice(0)),disableWorker}).promise;
+  let pdf;
+  try{
+    pdf=await loadDoc(location.protocol==='file:');
+  }catch{
+    pdf=await loadDoc(true);
+  }
+  const images=[];
+  for(let p=1;p<=pdf.numPages;p++){
+    if(myRenderId!==cvState.renderId)return null;
+    const page=await pdf.getPage(p);
+    const vp1=page.getViewport({scale:1});
+    const scale=Math.min(2.6,Math.max(1.8,1500/vp1.width));
+    const vp=page.getViewport({scale});
+    const c=document.createElement('canvas');
+    c.width=Math.round(vp.width);
+    c.height=Math.round(vp.height);
+    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    images.push(c.toDataURL('image/png'));
+    c.width=0;c.height=0;
+  }
+  return {images,numPages:pdf.numPages};
+}
+async function activateCvBuffer({name,size,buffer}){
+  const myRenderId=++cvState.renderId;
+  if(cvState.blobUrl)URL.revokeObjectURL(cvState.blobUrl);
+  const blobUrl=URL.createObjectURL(new Blob([buffer],{type:'application/pdf'}));
+  cvState={name,size,buffer,blobUrl,pageImages:[],numPages:0,loading:true,useFallbackIframe:false,renderId:myRenderId};
+  syncPrintArea();
+  if(cvModalActive)renderCVModal();
+  try{
+    const res=await renderPdfPages(buffer,myRenderId);
+    if(myRenderId!==cvState.renderId)return;
+    if(res&&res.images.length){
+      cvState.pageImages=res.images;
+      cvState.numPages=res.numPages;
+      cvState.useFallbackIframe=false;
+    }else{
+      cvState.useFallbackIframe=true;
+    }
+  }catch{
+    if(myRenderId!==cvState.renderId)return;
+    cvState.useFallbackIframe=true;
+  }
+  cvState.loading=false;
+  syncPrintArea();
+  if(cvModalActive)renderCVModal();
+}
+async function handleCvFile(file){
+  if(!file)return;
+  const isPdfType=file.type==='application/pdf'||/\.pdf$/i.test(file.name);
+  if(!isPdfType){toast('Veuillez sélectionner un fichier au format PDF (.pdf).');return;}
+  try{
+    const buffer=await file.arrayBuffer();
+    const head=new TextDecoder('latin1').decode(new Uint8Array(buffer,0,Math.min(1024,buffer.byteLength)));
+    if(!head.includes('%PDF-')){toast('Ce fichier ne semble pas être un PDF valide.');return;}
+    await saveCvToDb({name:file.name,size:file.size,buffer:buffer.slice(0)});
+    await activateCvBuffer({name:file.name,size:file.size,buffer});
+    toast('CV PDF importé avec succès !');
+  }catch{
+    toast('Impossible de lire ce fichier PDF.');
+  }
+}
+function triggerCvPicker(){
+  const inp=document.getElementById('cvPdfInput');
+  if(inp)inp.click();
+}
+function bindCvDropEvents(el){
+  if(!el)return;
+  el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('dragover');});
+  el.addEventListener('dragleave',()=>el.classList.remove('dragover'));
+  el.addEventListener('drop',e=>{
+    e.preventDefault();
+    el.classList.remove('dragover');
+    const file=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+    if(file)handleCvFile(file);
+  });
+}
+function downloadImportedCV(){
+  if(!cvState.blobUrl){toast('Veuillez d\'abord importer un CV en PDF.');return;}
+  const a=document.createElement('a');
+  a.href=cvState.blobUrl;
+  a.download=cvState.name||'CV_Ikram_Elkarkadi.pdf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+function openImportedCVTab(){
+  if(!cvState.blobUrl){toast('Veuillez d\'abord importer un CV en PDF.');return;}
+  window.open(cvState.blobUrl,'_blank','noopener');
+}
+function printImportedCV(){
+  if(!cvState.buffer){toast('Veuillez d\'abord importer un CV au format PDF.');return;}
+  if(cvState.loading){toast('Préparation du PDF pour l\'impression, veuillez patienter...');return;}
+  if(cvState.pageImages.length){
+    syncPrintArea();
+    window.print();
+    return;
+  }
+  const frame=document.getElementById('cvFallbackFrame');
+  if(frame&&frame.contentWindow){
+    try{frame.contentWindow.focus();frame.contentWindow.print();return;}catch{}
+  }
+  openImportedCVTab();
+  toast('Ouverture du PDF — utilisez Ctrl+P pour imprimer ou enregistrer en PDF.');
+}
+async function clearImportedCV(){
+  cvState.renderId++;
+  if(cvState.blobUrl)URL.revokeObjectURL(cvState.blobUrl);
+  cvState={name:'',size:0,buffer:null,blobUrl:'',pageImages:[],numPages:0,loading:false,useFallbackIframe:false,renderId:cvState.renderId};
+  syncPrintArea();
+  await deleteCvFromDb();
+  if(cvModalActive)renderCVModal();
+  toast('CV PDF retiré.');
+}
+function renderCVModal(){
+  const hasFile=Boolean(cvState.buffer);
+  const metaBadge=hasFile
+    ?`<span class="cv-badge">● PDF Importé · ${escHtml(cvState.name)} (${formatBytes(cvState.size)}${cvState.numPages?` · ${cvState.numPages} page${cvState.numPages>1?'s':''}`:''})</span>`
+    :`<span class="cv-badge empty">Aucun CV PDF importé</span>`;
+  let bodyHtml='';
+  if(!hasFile){
+    bodyHtml=`
+      <div class="cv-dropzone" id="cvDropZone" onclick="triggerCvPicker()">
+        <div class="cv-drop-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+        </div>
+        <h3 style="font-size:1.15rem;margin-bottom:8px;color:var(--text)">Importer votre CV sous forme de PDF</h3>
+        <p style="color:var(--muted);font-size:.88rem;max-width:460px;margin:0 auto 22px;line-height:1.6">Glissez-déposez votre fichier <b style="color:var(--cyan)">.pdf</b> ici ou cliquez pour le choisir depuis votre ordinateur afin de le visualiser et l'imprimer en PDF.</p>
+        <button type="button" class="btn-primary" style="padding:11px 24px;font-size:.88rem" onclick="event.stopPropagation();triggerCvPicker()">Importer un CV (PDF)</button>
+      </div>
+    `;
+  }else{
+    let viewerInner='';
+    if(cvState.loading){
+      viewerInner=`<div class="cv-loading">Chargement et rendu du CV PDF en cours...</div>`;
+    }else if(cvState.pageImages.length){
+      viewerInner=`<div class="cv-pages">${cvState.pageImages.map((src,idx)=>`<div class="cv-page-wrap"><img src="${src}" alt="Page ${idx+1} du CV"/></div>${cvState.numPages>1?`<div class="cv-page-num">Page ${idx+1} / ${cvState.numPages}</div>`:''}`).join('')}</div>`;
+    }else{
+      viewerInner=`<iframe id="cvFallbackFrame" class="cv-iframe" src="${cvState.blobUrl}" title="Aperçu du CV PDF"></iframe>`;
+    }
+    bodyHtml=`
+      <div class="cv-toolbar">
+        <div class="cv-toolbar-group">
+          <button type="button" class="cv-btn-sm primary" onclick="printImportedCV()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Imprimer / Enregistrer en PDF
+          </button>
+          <button type="button" class="cv-btn-sm" onclick="downloadImportedCV()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger PDF
+          </button>
+          <button type="button" class="cv-btn-sm" onclick="openImportedCVTab()">Ouvrir ↗</button>
+        </div>
+        <div class="cv-toolbar-group">
+          <button type="button" class="cv-btn-sm" onclick="triggerCvPicker()">Changer le PDF</button>
+          <button type="button" class="cv-btn-sm danger" onclick="clearImportedCV()">Retirer</button>
+        </div>
+      </div>
+      <div class="cv-viewer" id="cvViewerArea">${viewerInner}</div>
+    `;
+  }
+  document.getElementById('modalContent').innerHTML=`
+    <div class="cv-header">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--cyan);margin-bottom:4px">CURRICULUM VITAE · FORMAT PDF</div>
+        <h2 style="font-size:1.45rem;margin:0">Voir &amp; Imprimer le CV</h2>
+        <div class="cv-meta">${metaBadge}</div>
+      </div>
+    </div>
+    ${bodyHtml}
+  `;
+  bindCvDropEvents(document.getElementById('cvDropZone')||document.getElementById('cvViewerArea'));
+}
+async function openCV(){
+  cvModalActive=true;
+  document.querySelector('#projectModal .modal-box').classList.add('cv-wide');
+  renderCVModal();
+  document.getElementById('projectModal').classList.add('open');
+  if(!cvDbChecked&&!cvState.buffer){
+    cvDbChecked=true;
+    const saved=await loadCvFromDb();
+    if(saved&&saved.buffer&&!cvState.buffer){
+      await activateCvBuffer(saved);
+    }
+  }
+}
+document.getElementById('cvPdfInput').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0];
+  e.target.value='';
+  if(file)handleCvFile(file);
+});
 function openCmd(){document.getElementById('cmdModal').classList.add('open');}
-function closeModal(id){document.getElementById(id).classList.remove('open');}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  if(id==='projectModal')cvModalActive=false;
+}
 function jumpTo(sel){closeModal('cmdModal');document.querySelector(sel).scrollIntoView({behavior:'smooth'});}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd();}if(e.key==='Escape'){closeModal('cmdModal');closeModal('projectModal');}});
 
