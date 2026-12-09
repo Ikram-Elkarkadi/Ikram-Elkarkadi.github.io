@@ -198,27 +198,57 @@ section{scroll-margin-top:84px}
 .tag{padding:4px 11px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.18);border-radius:50px;font-size:.72rem;font-weight:600;color:var(--cyan);font-family:'JetBrains Mono',monospace}
 .featured-badge{padding:3px 10px;background:linear-gradient(135deg,var(--purple),var(--pink));border-radius:50px;font-size:.7rem;font-weight:700;color:#fff;letter-spacing:.5px}
 
-/* TIMELINE (MODERN GLASS CARDS) */
+/* TIMELINE STEPPER (HORIZONTAL INTERACTIVE) */
 .experience-bg{background:var(--bg2)}
-.timeline{position:relative;padding-left:34px;display:flex;flex-direction:column;gap:24px}
-.timeline::before{content:'';position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:linear-gradient(to bottom,var(--green),var(--cyan),var(--purple),transparent)}
-.timeline-item{position:relative;background:linear-gradient(145deg,rgba(15,23,42,0.82),rgba(10,15,30,0.92));border:1px solid var(--border);border-radius:20px;padding:24px 28px;transition:all .3s}
-.timeline-item:hover{border-color:rgba(0,212,255,0.4);transform:translateX(6px);box-shadow:0 14px 40px rgba(0,212,255,0.1)}
-.timeline-item::before{content:'';position:absolute;left:-34px;top:28px;width:14px;height:14px;background:var(--bg);border:3px solid var(--cyan);border-radius:50%;box-shadow:0 0 15px rgba(0,212,255,0.6)}
-.timeline-item.current::before{border-color:var(--green);box-shadow:0 0 16px var(--green)}
-.timeline-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
-.timeline-date{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--cyan);text-transform:uppercase;letter-spacing:1px}
-.timeline-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;letter-spacing:.5px}
+.exp-stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;margin-bottom:24px}
+.exp-stepper::before{content:'';position:absolute;left:14%;right:14%;top:28px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green));opacity:.35;z-index:0}
+.exp-step{position:relative;z-index:1;background:linear-gradient(145deg,rgba(15,23,42,0.85),rgba(10,15,30,0.94));border:1px solid var(--border);border-radius:20px;padding:18px 20px;text-align:left;cursor:pointer;transition:all .3s;font-family:inherit}
+.exp-step:hover{border-color:rgba(0,212,255,0.45);transform:translateY(-3px)}
+.exp-step.active{background:linear-gradient(135deg,rgba(0,212,255,0.14),rgba(124,58,237,0.18));border-color:var(--cyan);box-shadow:0 12px 36px rgba(0,212,255,0.16);transform:translateY(-3px)}
+.exp-step-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.exp-step-num{font-family:'JetBrains Mono',monospace;font-size:.73rem;color:var(--cyan);font-weight:700;letter-spacing:.5px}
+.exp-step-title{font-size:.98rem;font-weight:700;color:var(--text);margin-bottom:3px;line-height:1.3}
+.exp-step-sub{font-size:.78rem;color:var(--muted)}
+.timeline-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;letter-spacing:.5px}
 .timeline-badge.live{background:rgba(0,255,136,0.12);color:var(--green);border:1px solid rgba(0,255,136,0.35)}
 .timeline-badge.pro{background:rgba(124,58,237,0.18);color:#c4b5fd;border:1px solid rgba(124,58,237,0.4)}
 .timeline-badge.done{background:rgba(0,212,255,0.1);color:var(--cyan);border:1px solid rgba(0,212,255,0.3)}
 .timeline-badge .pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
-.timeline-title{font-size:1.15rem;font-weight:700;margin-bottom:4px;color:var(--text)}
-.timeline-company{color:var(--muted);font-size:.88rem;margin-bottom:12px}
-.timeline-desc{color:var(--muted);font-size:.88rem;line-height:1.75}
-.timeline-desc ul{padding-left:18px;margin-bottom:14px}
-.timeline-desc li{margin-bottom:5px}
-.timeline-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.exp-stage{background:linear-gradient(145deg,rgba(15,23,42,0.88),rgba(8,13,26,0.95));border:1px solid rgba(0,212,255,0.28);border-radius:24px;padding:28px;position:relative;overflow:hidden;box-shadow:0 20px 55px rgba(0,0,0,0.4)}
+.exp-stage::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green))}
+.exp-stage-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:28px;align-items:center}
+.exp-stage-title{font-size:1.35rem;font-weight:800;color:var(--text);margin-bottom:4px}
+.exp-stage-org{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);margin-bottom:12px}
+.exp-stage-lead{color:var(--muted);font-size:.9rem;line-height:1.65;margin-bottom:18px}
+.exp-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.exp-metric{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:12px 14px;transition:border-color .25s}
+.exp-metric:hover{border-color:rgba(0,212,255,0.35)}
+.exp-metric-val{font-size:1.05rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.exp-metric-lbl{font-size:.76rem;color:var(--muted);margin-top:2px}
+.exp-visual{background:rgba(2,8,23,0.75);border:1px solid rgba(0,212,255,0.22);border-radius:18px;overflow:hidden;position:relative}
+.exp-visual img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .35s}
+.exp-visual:hover img{transform:scale(1.04)}
+.exp-visual-cap{padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);background:rgba(10,15,30,0.9)}
+.exp-card-panel{padding:20px}
+.exp-bar-row{margin-bottom:12px}
+.exp-bar-row:last-child{margin-bottom:0}
+.exp-bar-top{display:flex;justify-content:space-between;font-size:.78rem;color:var(--text);margin-bottom:5px}
+.exp-bar-top span:last-child{font-family:'JetBrains Mono',monospace;color:var(--cyan)}
+.exp-bar-track{height:6px;border-radius:6px;background:rgba(255,255,255,0.08);overflow:hidden}
+.exp-bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--cyan),var(--purple))}
+.exp-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);gap:10px;flex-wrap:wrap}
+.exp-nav-btn{padding:8px 16px;border-radius:50px;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s}
+.exp-nav-btn:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+.exp-nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.timeline-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+@media(max-width:860px){
+  .exp-stepper{grid-template-columns:1fr}
+  .exp-stepper::before{display:none}
+  .exp-stage-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .exp-metrics{grid-template-columns:1fr}
+}
 
 /* PROJECT MODAL ENHANCED */
 .modal-box.wide{max-width:780px;max-height:90vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(0,212,255,0.3) transparent}
@@ -687,74 +717,42 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <!-- EXPERIENCE -->
 <section id="experience" class="experience-bg">
   <div class="container">
-    <div class="reveal" style="margin-bottom:45px">
+    <div class="reveal" style="margin-bottom:36px">
       <div class="section-label">Parcours</div>
-      <h2 class="section-title">Formation &amp; <span>Expérience</span></h2>
+      <h2 class="section-title" style="margin-bottom:10px">Formation &amp; <span>Expérience</span></h2>
+      <p style="color:var(--muted);font-size:.9rem">Cliquez sur une étape de la frise pour explorer les réalisations, chiffres clés et aperçus visuels :</p>
     </div>
-    <div class="timeline">
-      <div class="timeline-item current reveal">
-        <div class="timeline-top">
-          <div class="timeline-date">2026 — 2027</div>
+
+    <div class="exp-stepper reveal" id="expStepper">
+      <button type="button" class="exp-step" onclick="selectExp(0)">
+        <div class="exp-step-top">
+          <span class="exp-step-num">01 · 2024 – 2026</span>
+          <span class="timeline-badge done">DIPLÔME</span>
+        </div>
+        <div class="exp-step-title">DUT Ingénierie des Données</div>
+        <div class="exp-step-sub">EST Kelaâ des Sraghna · UCA</div>
+      </button>
+
+      <button type="button" class="exp-step" onclick="selectExp(1)">
+        <div class="exp-step-top">
+          <span class="exp-step-num">02 · JUIN 2026</span>
+          <span class="timeline-badge pro">STAGE PRO</span>
+        </div>
+        <div class="exp-step-title">Stagiaire Data &amp; Web BI</div>
+        <div class="exp-step-sub">Ménara Holding · Marrakech</div>
+      </button>
+
+      <button type="button" class="exp-step active" onclick="selectExp(2)">
+        <div class="exp-step-top">
+          <span class="exp-step-num">03 · 2026 – 2027</span>
           <span class="timeline-badge live"><span class="pulse-dot"></span>EN COURS</span>
         </div>
-        <div class="timeline-title">Licence / Bachelor en Science des Données (SD)</div>
-        <div class="timeline-company">EST Kelaâ des Sraghna · Université Cadi Ayyad, Maroc</div>
-        <div class="timeline-desc">
-          Études approfondies en méthodologies Data Science, algorithmes de Machine Learning, ingénierie Big Data et modélisation statistique.
-          <div class="timeline-tags">
-            <span class="tag">Machine Learning</span>
-            <span class="tag">Big Data</span>
-            <span class="tag">Python</span>
-            <span class="tag">Statistiques</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-top">
-          <div class="timeline-date">Juin 2026 · Stage Technique</div>
-          <span class="timeline-badge pro">EXPÉRIENCE PRO</span>
-        </div>
-        <div class="timeline-title"><a href="menara-holding.html" style="color:inherit;text-decoration:none;border-bottom:1.5px dashed rgba(0,212,255,0.5)">Stagiaire Data &amp; Développeuse Web — Actifs Immobiliers ↗</a></div>
-        <div class="timeline-company">Ménara Holding · Marrakech, Maroc</div>
-        <div class="timeline-desc">
-          <ul>
-            <li>Conception d'un écosystème décisionnel Full-Stack (<b>Laravel MVC</b>, <b>MySQL</b>, <b>Chart.js</b>, <b>Leaflet.js</b>) pour le pilotage du patrimoine immobilier</li>
-            <li>Intégration d'un moteur prédictif (<b>AI Price Simulator</b>), d'un assistant IA (<b>LIZA AI</b>) et d'un pipeline automatisé de <b>Data Cleaning</b> (100% intégrité)</li>
-            <li>Mise en place du <b>Security Hub</b> (Audit Logs) et optimisation SQL réduisant la latence de <b>40%</b></li>
-          </ul>
-          <div style="margin:12px 0 4px">
-            <a href="menara-holding.html" class="btn-primary" style="display:inline-block;padding:9px 20px;font-size:.82rem">Voir la Présentation Complète &amp; Photos Réelles ↗</a>
-          </div>
-          <div class="timeline-tags">
-            <span class="tag">-40% Latence SQL</span>
-            <span class="tag">Laravel MVC</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">Chart.js</span>
-            <span class="tag">LIZA AI</span>
-            <span class="tag">Security Hub</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-top">
-          <div class="timeline-date">2024 — 2026</div>
-          <span class="timeline-badge done">DIPLÔME OBTENU</span>
-        </div>
-        <div class="timeline-title">DUT en Ingénierie des Données</div>
-        <div class="timeline-company">EST Kelaâ des Sraghna · Université Cadi Ayyad, Maroc</div>
-        <div class="timeline-desc">
-          Formation fondamentale en bases de données relationnelles (MCD/MLD), génie logiciel, algorithmique, réseaux et systèmes d'information.
-          <div class="timeline-tags">
-            <span class="tag">SQL / MCD / MLD</span>
-            <span class="tag">Algorithmes</span>
-            <span class="tag">Génie Logiciel</span>
-            <span class="tag">UML</span>
-          </div>
-        </div>
-      </div>
+        <div class="exp-step-title">Licence Science des Données</div>
+        <div class="exp-step-sub">EST Kelaâ des Sraghna · UCA</div>
+      </button>
     </div>
+
+    <div class="exp-stage reveal" id="expStage"></div>
   </div>
 </section>
 
@@ -2007,6 +2005,102 @@ function toggleAssistant(force){
   }
 }
 renderAssistantChrome();
+
+// HORIZONTAL INTERACTIVE EXPERIENCE STEPPER
+const expData=[
+  {
+    badge:'DIPLÔME OBTENU · 2024–2026',
+    title:'DUT en Ingénierie des Données',
+    org:'EST Kelaâ des Sraghna · Université Cadi Ayyad, Maroc',
+    lead:'Socle technique complet en bases de données, génie logiciel, algorithmique et systèmes d\'information.',
+    metrics:[
+      {val:'SQL / MCD',lbl:'Modélisation & Requêtes'},
+      {val:'UML & GL',lbl:'Architecture Logicielle'},
+      {val:'Python & C',lbl:'Algorithmique & POO'},
+      {val:'Réseaux',lbl:'Systèmes & Sécurité'}
+    ],
+    tags:['SQL / MCD / MLD','Algorithmes','Génie Logiciel','UML'],
+    barsTitle:'Piliers du Diplôme DUT',
+    bars:[
+      {name:'Bases de Données & SQL',pct:90},
+      {name:'Algorithmique & Python',pct:88},
+      {name:'Génie Logiciel & UML',pct:85},
+      {name:'Réseaux & Systèmes',pct:80}
+    ]
+  },
+  {
+    badge:'EXPÉRIENCE PRO · JUIN 2026',
+    title:'Stagiaire Data & Développeuse Web — Actifs Immobiliers',
+    org:'Ménara Holding · Marrakech, Maroc',
+    lead:'Plateforme décisionnelle Full-Stack Laravel pour piloter le patrimoine immobilier, simuler les prix et sécuriser les flux.',
+    metrics:[
+      {val:'-40%',lbl:'Latence SQL optimisée'},
+      {val:'100%',lbl:'Intégrité Pipeline CSV'},
+      {val:'LIZA AI',lbl:'Assistant & Price Simulator'},
+      {val:'Security Hub',lbl:'Audit Logs Immuables'}
+    ],
+    tags:['Laravel MVC','MySQL','Chart.js','Leaflet.js','LIZA AI','Security Hub'],
+    cta:{label:'Voir la Présentation & Photos Réelles ↗',href:'menara-holding.html'},
+    photo:{src:'assets/p26_fig1.jpeg',cap:'Hub Analytique KPI · Ménara Holding',href:'menara-holding.html'}
+  },
+  {
+    badge:'EN COURS · 2026–2027',
+    title:'Licence / Bachelor en Science des Données (SD)',
+    org:'EST Kelaâ des Sraghna · Université Cadi Ayyad, Maroc',
+    lead:'Spécialisation avancée en Machine Learning, Big Data distribué, statistique inférentielle et analytique décisionnelle.',
+    metrics:[
+      {val:'ML & IA',lbl:'Random Forest · SVM · DL'},
+      {val:'Big Data',lbl:'Hadoop · Spark · NoSQL'},
+      {val:'89.0%',lbl:'Record Modèle ML (UCI)'},
+      {val:'BI & Viz',lbl:'Power BI · Seaborn · Chart.js'}
+    ],
+    tags:['Machine Learning','Big Data','Python','Statistiques'],
+    barsTitle:'Spécialisation Licence SD',
+    bars:[
+      {name:'Machine Learning & EDA',pct:90},
+      {name:'Statistiques & Modélisation',pct:86},
+      {name:'Big Data (Spark / MongoDB)',pct:75},
+      {name:'Business Intelligence',pct:84}
+    ]
+  }
+];
+let currentExp=2;
+function selectExp(idx){
+  currentExp=Math.max(0,Math.min(expData.length-1,idx));
+  document.querySelectorAll('#expStepper .exp-step').forEach((el,i)=>el.classList.toggle('active',i===currentExp));
+  const d=expData[currentExp];
+  const rightHtml=d.photo
+    ?`<a href="${d.photo.href}" style="text-decoration:none;display:block" class="exp-visual">
+        <img src="${d.photo.src}" alt="${d.photo.cap}"/>
+        <div class="exp-visual-cap"><span>${d.photo.cap}</span><span>Ouvrir ↗</span></div>
+      </a>`
+    :`<div class="exp-visual"><div class="exp-card-panel">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan);margin-bottom:14px;text-transform:uppercase">${d.barsTitle}</div>
+        ${d.bars.map(b=>`<div class="exp-bar-row"><div class="exp-bar-top"><span>${b.name}</span><span>${b.pct}%</span></div><div class="exp-bar-track"><div class="exp-bar-fill" style="width:${b.pct}%"></div></div></div>`).join('')}
+      </div></div>`;
+  document.getElementById('expStage').innerHTML=`
+    <div class="exp-stage-grid">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--green);margin-bottom:6px;letter-spacing:1px">${d.badge}</div>
+        <h3 class="exp-stage-title">${d.title}</h3>
+        <div class="exp-stage-org">${d.org}</div>
+        <p class="exp-stage-lead">${d.lead}</p>
+        <div class="exp-metrics">
+          ${d.metrics.map(m=>`<div class="exp-metric"><div class="exp-metric-val">${m.val}</div><div class="exp-metric-lbl">${m.lbl}</div></div>`).join('')}
+        </div>
+        ${d.cta?`<div style="margin-bottom:12px"><a href="${d.cta.href}" class="btn-primary" style="display:inline-block;padding:10px 22px;font-size:.82rem">${d.cta.label}</a></div>`:''}
+        <div class="timeline-tags">${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+      <div>${rightHtml}</div>
+    </div>
+    <div class="exp-nav">
+      <button type="button" class="exp-nav-btn" onclick="selectExp(${currentExp-1})" ${currentExp===0?'disabled':''}>← Étape précédente</button>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted)">Étape ${currentExp+1} / ${expData.length}</span>
+      <button type="button" class="exp-nav-btn" onclick="selectExp(${currentExp+1})" ${currentExp===expData.length-1?'disabled':''}>Étape suivante →</button>
+    </div>
+  `;
+}
+selectExp(2);
 </script>
 
 </body>
