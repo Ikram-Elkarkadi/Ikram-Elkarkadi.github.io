@@ -34,34 +34,45 @@ html{scroll-behavior:smooth;overflow-x:hidden;scrollbar-width:thin;scrollbar-col
 body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
 body.splash-lock{overflow:hidden}
 
-/* WELCOME SPLASH GATE + SPLIT REVEAL */
-#ikSplash{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px}
-.ik-curtain{position:fixed;left:0;right:0;height:50vh;background:radial-gradient(circle at 50% 50%,rgba(0,212,255,0.08),#020817 75%);backdrop-filter:blur(20px);transition:transform .85s cubic-bezier(.77,0,.175,1);pointer-events:none}
-.ik-curtain.top{top:0;border-bottom:1px solid rgba(0,212,255,0.18)}
-.ik-curtain.bot{bottom:0;border-top:1px solid rgba(124,58,237,0.18)}
-#ikSplash.leaving .ik-curtain.top{transform:translateY(-105%)}
-#ikSplash.leaving .ik-curtain.bot{transform:translateY(105%)}
-.ik-splash-card{position:relative;z-index:2;max-width:480px;width:100%;background:linear-gradient(145deg,rgba(15,23,42,0.92),rgba(7,11,25,0.96));border:1px solid rgba(0,212,255,0.35);border-radius:28px;padding:34px 28px 28px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,0.8),0 0 50px rgba(0,212,255,0.14);transition:opacity .45s ease,transform .45s ease}
-#ikSplash.leaving .ik-splash-card{opacity:0;transform:scale(1.06)}
-.ik-splash-card::before{content:'';position:absolute;top:0;left:24px;right:24px;height:2.5px;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green))}
-.ik-sp-ring{width:118px;height:118px;margin:0 auto 16px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));position:relative;box-shadow:0 0 36px rgba(0,212,255,0.35)}
-.ik-sp-ring::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1.5px dashed rgba(0,212,255,0.45);animation:ikSpin 12s linear infinite}
+/* WELCOME SPLASH GATE + CURTAIN & SEQUENTIAL Q&A */
+#ikSplash{position:fixed;inset:0;z-index:5000;background:radial-gradient(circle at 30% 40%,rgba(0,212,255,0.12),rgba(2,8,23,0.98) 68%);backdrop-filter:blur(22px);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .55s ease,transform .55s ease}
+#ikSplash.leaving{opacity:0;transform:scale(1.04);pointer-events:none}
+.ik-curtain{position:fixed;top:0;bottom:0;width:50vw;z-index:5002;background:linear-gradient(135deg,#04091a,#091228);transition:transform .9s cubic-bezier(.77,0,.175,1);pointer-events:none}
+.ik-curtain.left{left:0;border-right:1.5px solid rgba(0,212,255,0.45);box-shadow:8px 0 36px rgba(0,212,255,0.18)}
+.ik-curtain.right{right:0;border-left:1.5px solid rgba(124,58,237,0.45);box-shadow:-8px 0 36px rgba(124,58,237,0.18)}
+#ikSplash.curtain-open .ik-curtain.left{transform:translateX(-103%)}
+#ikSplash.curtain-open .ik-curtain.right{transform:translateX(103%)}
+.ik-splash-stage{position:relative;z-index:5001;max-width:860px;width:100%;background:linear-gradient(145deg,rgba(15,23,42,0.9),rgba(7,11,25,0.96));border:1px solid rgba(0,212,255,0.32);border-radius:28px;padding:34px;box-shadow:0 30px 90px rgba(0,0,0,0.82),0 0 50px rgba(0,212,255,0.12);opacity:0;transform:scale(.97);transition:opacity .5s ease .25s,transform .5s ease .25s}
+#ikSplash.curtain-open .ik-splash-stage{opacity:1;transform:scale(1)}
+.ik-splash-stage::before{content:'';position:absolute;top:0;left:28px;right:28px;height:2.5px;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green))}
+.ik-sp-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:30px;align-items:center}
+.ik-sp-profile{text-align:center}
+.ik-sp-ring{width:186px;height:186px;margin:0 auto 16px;border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));position:relative;box-shadow:0 0 40px rgba(0,212,255,0.32)}
+.ik-sp-ring::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1.5px dashed rgba(0,212,255,0.45);animation:ikSpin 14s linear infinite}
 @keyframes ikSpin{to{transform:rotate(360deg)}}
-.ik-sp-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 14%;border:3px solid #070b19;display:block;background:#fff}
-.ik-sp-term{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:50px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.22);font-family:'JetBrains Mono',monospace;font-size:.73rem;color:var(--cyan);margin-bottom:12px}
-.ik-sp-name{font-size:1.7rem;font-weight:800;letter-spacing:-0.8px;color:#fff;margin-bottom:4px}
-.ik-sp-role{font-size:.86rem;color:var(--muted);margin-bottom:16px}
-.ik-sp-pills{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-bottom:18px}
-.ik-sp-pill{padding:4px 10px;border-radius:50px;background:rgba(255,255,255,0.04);border:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text)}
-.ik-sp-pill b{color:var(--green)}
-.ik-sp-bar{height:4px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;margin-bottom:18px}
-.ik-sp-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green));animation:ikBootFill 1.1s ease forwards}
+.ik-sp-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 14%;border:4px solid #070b19;display:block;background:#fff}
+.ik-sp-name{font-size:1.55rem;font-weight:800;letter-spacing:-0.6px;color:#fff;margin-bottom:4px}
+.ik-sp-role{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan)}
+.ik-qa-list{display:flex;flex-direction:column;gap:12px}
+.ik-qa-item{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:13px 16px;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease,border-color .3s}
+.ik-qa-item.show{opacity:1;transform:translateY(0);border-color:rgba(0,212,255,0.32)}
+.ik-qa-q{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.ik-qa-a{font-size:.87rem;color:var(--text);line-height:1.5}
+.ik-qa-a b{color:var(--green)}
+.ik-sp-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ik-sp-bar-wrap{flex:1;min-width:160px}
+.ik-sp-status{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);margin-bottom:6px}
+.ik-sp-bar{height:4px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden}
+.ik-sp-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green));animation:ikBootFill 4.6s linear forwards}
 @keyframes ikBootFill{to{width:100%}}
-.ik-sp-actions{display:flex;flex-direction:column;align-items:center;gap:10px}
-.ik-sp-sound{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:50px;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.3);color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.72rem;cursor:pointer;transition:all .2s}
-.ik-sp-sound.muted{background:rgba(255,255,255,0.04);border-color:var(--border);color:var(--muted)}
-.ik-sp-skip{background:none;border:none;color:var(--muted);font-size:.78rem;cursor:pointer;text-decoration:underline;font-family:inherit}
+.ik-sp-btns{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ik-sp-skip{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;text-decoration:underline;font-family:inherit;padding:6px 8px}
 .ik-sp-skip:hover{color:var(--cyan)}
+@media(max-width:740px){
+  .ik-splash-stage{padding:22px 18px}
+  .ik-sp-grid{grid-template-columns:1fr;gap:18px}
+  .ik-sp-ring{width:128px;height:128px;margin-bottom:10px}
+}
 
 /* SCROLL PROGRESS */
 #progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));z-index:9999;transition:width .1s linear;box-shadow:0 0 10px var(--cyan)}
@@ -499,25 +510,41 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 </head>
 <body class="splash-lock">
 
-<!-- WELCOME SPLASH GATE + SPLIT REVEAL -->
+<!-- WELCOME SPLASH GATE + CURTAIN & SEQUENTIAL Q&A -->
 <div id="ikSplash" role="dialog" aria-modal="true" aria-label="Accueil Portfolio Ikram Elkarkadi">
-  <div class="ik-curtain top"></div>
-  <div class="ik-curtain bot"></div>
-  <div class="ik-splash-card">
-    <div class="ik-sp-ring"><img src="assets/ikram-profile.jpg" alt="Ikram Elkarkadi"/></div>
-    <div class="ik-sp-term">&gt; Initializing Ikram.DS ... <span style="color:var(--green)">Ready ✓</span></div>
-    <div class="ik-sp-name">Ikram Elkarkadi</div>
-    <div class="ik-sp-role">Science des Données · Machine Learning · Business Intelligence</div>
-    <div class="ik-sp-pills">
-      <span class="ik-sp-pill"><b>89%</b> Précision ML</span>
-      <span class="ik-sp-pill">Ménara Holding BI</span>
-      <span class="ik-sp-pill">Licence SD 2026–2027</span>
+  <div class="ik-curtain left"></div>
+  <div class="ik-curtain right"></div>
+  <div class="ik-splash-stage">
+    <div class="ik-sp-grid">
+      <div class="ik-sp-profile">
+        <div class="ik-sp-ring"><img src="assets/ikram-profile.jpg" alt="Ikram Elkarkadi"/></div>
+        <div class="ik-sp-name">Ikram Elkarkadi</div>
+        <div class="ik-sp-role">// Science des Données &amp; IA</div>
+      </div>
+      <div class="ik-qa-list">
+        <div class="ik-qa-item" id="ikQa0">
+          <div class="ik-qa-q"><span>01 ·</span><span>Qui suis-je ?</span></div>
+          <div class="ik-qa-a">Étudiante en <b>Licence Science des Données (SD)</b> à l'EST Kelaâ des Sraghna, Université Cadi Ayyad.</div>
+        </div>
+        <div class="ik-qa-item" id="ikQa1">
+          <div class="ik-qa-q"><span>02 ·</span><span>Mon parcours &amp; stage ?</span></div>
+          <div class="ik-qa-a"><b>DUT Ingénierie des Données</b> · Ex-Stagiaire BI chez <b>Ménara Holding</b> (Laravel, LIZA AI, -40% latence SQL).</div>
+        </div>
+        <div class="ik-qa-item" id="ikQa2">
+          <div class="ik-qa-q"><span>03 ·</span><span>Ma spécialité &amp; record ?</span></div>
+          <div class="ik-qa-a">Machine Learning, Analytics &amp; Business Intelligence — <b>89.0% de précision</b> (Random Forest).</div>
+        </div>
+      </div>
     </div>
-    <div class="ik-sp-bar"><div class="ik-sp-fill"></div></div>
-    <div class="ik-sp-actions">
-      <button type="button" class="ik-sp-sound" id="ikSpSoundBtn" onclick="toggleSplashSound()">🔊 Accueil Audio : Activé</button>
-      <button type="button" class="btn-primary" style="width:100%;padding:13px 24px;font-size:.94rem" onclick="enterPortfolio(true)">Découvrir le Portfolio →</button>
-      <button type="button" class="ik-sp-skip" onclick="enterPortfolio(false)">Passer sans son</button>
+    <div class="ik-sp-foot">
+      <div class="ik-sp-bar-wrap">
+        <div class="ik-sp-status" id="ikSpStatus">Ouverture du portfolio...</div>
+        <div class="ik-sp-bar"><div class="ik-sp-fill"></div></div>
+      </div>
+      <div class="ik-sp-btns">
+        <button type="button" class="btn-primary" style="padding:10px 20px;font-size:.84rem" onclick="enterPortfolio(true)">🔊 Voix + Entrer →</button>
+        <button type="button" class="ik-sp-skip" onclick="enterPortfolio(false)">Passer</button>
+      </div>
     </div>
   </div>
 </div>
@@ -2155,15 +2182,8 @@ function selectExp(idx){
 }
 selectExp(2);
 
-// WELCOME SPLASH GATE + AUDIO CHIME & VOICE
-let splashSoundOn=true,splashDismissed=false;
-function toggleSplashSound(){
-  splashSoundOn=!splashSoundOn;
-  const btn=document.getElementById('ikSpSoundBtn');
-  if(!btn)return;
-  btn.classList.toggle('muted',!splashSoundOn);
-  btn.textContent=splashSoundOn?'🔊 Accueil Audio : Activé':'🔇 Son Désactivé';
-}
+// WELCOME SPLASH GATE + CURTAIN, SEQUENTIAL Q&A & AUDIO
+let splashDismissed=false,splashAutoTimer=null;
 function playWelcomeAudio(){
   try{
     const AC=window.AudioContext||window.webkitAudioContext;
@@ -2198,14 +2218,24 @@ function playWelcomeAudio(){
 function enterPortfolio(withAudio){
   if(splashDismissed)return;
   splashDismissed=true;
-  if(withAudio&&splashSoundOn)playWelcomeAudio();
+  clearTimeout(splashAutoTimer);
+  if(withAudio)playWelcomeAudio();
   const sp=document.getElementById('ikSplash');
   document.body.classList.remove('splash-lock');
   if(sp){
     sp.classList.add('leaving');
-    setTimeout(()=>{sp.style.display='none';},850);
+    setTimeout(()=>{sp.style.display='none';},600);
   }
 }
+(function initSplashSequence(){
+  const sp=document.getElementById('ikSplash'),st=document.getElementById('ikSpStatus');
+  if(!sp)return;
+  setTimeout(()=>sp.classList.add('curtain-open'),100);
+  setTimeout(()=>{document.getElementById('ikQa0')?.classList.add('show');if(st)st.textContent='01 / 03 · Profil Data Science...';},650);
+  setTimeout(()=>{document.getElementById('ikQa1')?.classList.add('show');if(st)st.textContent='02 / 03 · Parcours & Stage Ménara...';},1550);
+  setTimeout(()=>{document.getElementById('ikQa2')?.classList.add('show');if(st)st.textContent='03 / 03 · Prêt — Entrée dans le portfolio...';},2450);
+  splashAutoTimer=setTimeout(()=>enterPortfolio(false),4700);
+})();
 document.addEventListener('keydown',e=>{
   if(!splashDismissed&&(e.key==='Enter'||e.key==='Escape')){
     if(document.activeElement&&document.activeElement.tagName==='INPUT')return;
