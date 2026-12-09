@@ -367,6 +367,51 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
   .modal-box.cv-wide{padding:20px 16px}
   .cv-dropzone{padding:32px 16px}
 }
+
+/* RECRUITER AI ASSISTANT */
+.ik-chat-fab{position:fixed;bottom:24px;right:24px;z-index:1500;display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:50px;background:linear-gradient(135deg,var(--cyan),var(--purple));border:1px solid rgba(255,255,255,0.22);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:.86rem;font-weight:700;cursor:pointer;box-shadow:0 10px 34px rgba(0,212,255,0.32),0 4px 16px rgba(124,58,237,0.35);transition:transform .25s,box-shadow .25s}
+.ik-chat-fab:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 42px rgba(0,212,255,0.48)}
+.ik-chat-fab .fab-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s infinite}
+.ik-chat-box{position:fixed;bottom:84px;right:24px;width:396px;max-width:calc(100vw - 24px);height:520px;max-height:calc(100vh - 110px);z-index:1501;background:rgba(10,15,30,0.96);backdrop-filter:blur(22px);border:1px solid rgba(0,212,255,0.35);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,0.75);display:none;flex-direction:column;overflow:hidden}
+.ik-chat-box.open{display:flex;animation:fadeIn .22s ease}
+.ik-chat-head{padding:14px 16px;background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(124,58,237,0.16));border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ik-chat-id{display:flex;align-items:center;gap:10px;min-width:0}
+.ik-chat-av{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.82rem;flex-shrink:0;position:relative}
+.ik-chat-av::after{content:'';position:absolute;bottom:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:var(--green);border:2px solid #0a0f1e}
+.ik-chat-title{font-size:.9rem;font-weight:700;color:var(--text);line-height:1.2}
+.ik-chat-sub{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--cyan);margin-top:2px}
+.ik-chat-ctrl{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ik-lang-pill{display:inline-flex;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:50px;padding:2px}
+.ik-lang-btn{border:none;background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;padding:3px 7px;border-radius:50px;cursor:pointer;transition:all .2s}
+.ik-lang-btn.active{background:var(--cyan);color:#020817}
+.ik-icon-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .2s}
+.ik-icon-btn:hover{border-color:var(--cyan);color:#fff}
+.ik-chat-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgba(0,212,255,0.3) transparent}
+.ik-msg{max-width:88%;padding:10px 13px;border-radius:15px;font-size:.83rem;line-height:1.55;word-wrap:break-word}
+.ik-msg.bot{align-self:flex-start;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-bottom-left-radius:4px;color:var(--text)}
+.ik-msg.user{align-self:flex-end;background:linear-gradient(135deg,rgba(0,212,255,0.24),rgba(124,58,237,0.32));border:1px solid rgba(0,212,255,0.35);border-bottom-right-radius:4px;color:#fff}
+.ik-msg b{color:var(--cyan)}
+.ik-msg-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ik-act-btn{padding:5px 10px;border-radius:50px;border:1px solid rgba(0,212,255,0.35);background:rgba(0,212,255,0.1);color:var(--cyan);font-family:'Space Grotesk',sans-serif;font-size:.73rem;font-weight:600;cursor:pointer;transition:all .2s}
+.ik-act-btn:hover{background:var(--cyan);color:#020817}
+.ik-typing{display:inline-flex;gap:4px;padding:4px 2px}
+.ik-typing span{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:ikBounce .9s infinite ease-in-out}
+.ik-typing span:nth-child(2){animation-delay:.15s}
+.ik-typing span:nth-child(3){animation-delay:.3s}
+@keyframes ikBounce{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.ik-chat-chips{padding:8px 12px;border-top:1px solid var(--border);background:rgba(255,255,255,0.02);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.ik-chat-chips::-webkit-scrollbar{display:none}
+.ik-chip{flex-shrink:0;padding:5px 11px;border-radius:50px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.24);color:var(--cyan);font-size:.74rem;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
+.ik-chip:hover{background:var(--cyan);color:#020817}
+.ik-chat-foot{padding:10px 12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px;background:rgba(2,8,23,0.7)}
+.ik-chat-input{flex:1;background:rgba(255,255,255,0.04)!important;border:1px solid var(--border)!important;border-radius:50px!important;padding:9px 14px!important;font-size:.82rem!important;color:var(--text)!important}
+.ik-chat-input:focus{border-color:var(--cyan)!important;box-shadow:0 0 0 3px rgba(0,212,255,0.1)!important}
+.ik-chat-send{width:36px;height:36px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s}
+.ik-chat-send:hover{transform:scale(1.06)}
+@media(max-width:520px){
+  .ik-chat-fab{bottom:16px;right:16px;padding:11px 15px;font-size:.8rem}
+  .ik-chat-box{left:12px;right:12px;bottom:74px;width:auto;height:460px}
+}
 #cvPrintArea{display:none}
 @media print{
   @page{margin:0;size:auto}
@@ -867,11 +912,46 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
       <div class="cmd-item" onclick="jumpTo('#datalab')"><span>Simulateur ML en Direct</span><span class="cmd-kbd">#datalab</span></div>
       <div class="cmd-item" onclick="jumpTo('#contact')"><span>Contact &amp; Collaboration</span><span class="cmd-kbd">#contact</span></div>
       <div class="cmd-item" onclick="closeModal('cmdModal');openCV()"><span>Voir / Imprimer CV (PDF)</span><span class="cmd-kbd">PDF</span></div>
+      <div class="cmd-item" onclick="closeModal('cmdModal');toggleAssistant(true)"><span>Assistant Recruteur (IA)</span><span class="cmd-kbd">AI</span></div>
       <div class="cmd-item" onclick="copyText('ikramelkarkadi@gmail.com','Email copié !');closeModal('cmdModal')"><span>Copier l'adresse Email</span><span class="cmd-kbd">copier</span></div>
       <div class="cmd-item" onclick="window.open('https://github.com/Ikram-Elkarkadi','_blank')"><span>Ouvrir le profil GitHub</span><span class="cmd-kbd">↗</span></div>
     </div>
   </div>
 </div>
+
+<!-- RECRUITER AI ASSISTANT WIDGET -->
+<button type="button" class="ik-chat-fab" id="ikChatFab" onclick="toggleAssistant()" aria-label="Ouvrir l'assistant recruteur IA" aria-expanded="false">
+  <span class="fab-dot"></span>
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <span>Assistant IA</span>
+</button>
+<aside class="ik-chat-box" id="ikChatBox" role="dialog" aria-label="Assistant Recruteur Ikram Elkarkadi">
+  <div class="ik-chat-head">
+    <div class="ik-chat-id">
+      <div class="ik-chat-av">IE</div>
+      <div>
+        <div class="ik-chat-title" id="ikChatTitle">Assistant Ikram · IA</div>
+        <div class="ik-chat-sub" id="ikChatSub">Réponses directes · Portfolio</div>
+      </div>
+    </div>
+    <div class="ik-chat-ctrl">
+      <div class="ik-lang-pill" role="group" aria-label="Langue de l'assistant">
+        <button type="button" class="ik-lang-btn active" id="ikLangFr" onclick="setAssistantLang('fr')">FR</button>
+        <button type="button" class="ik-lang-btn" id="ikLangEn" onclick="setAssistantLang('en')">EN</button>
+      </div>
+      <button type="button" class="ik-icon-btn" onclick="resetAssistant()" title="Nouvelle conversation" aria-label="Réinitialiser">↻</button>
+      <button type="button" class="ik-icon-btn" onclick="toggleAssistant(false)" title="Fermer" aria-label="Fermer">✕</button>
+    </div>
+  </div>
+  <div class="ik-chat-body" id="ikChatBody"></div>
+  <div class="ik-chat-chips" id="ikChatChips"></div>
+  <form class="ik-chat-foot" onsubmit="event.preventDefault();submitAssistantInput()">
+    <input type="text" class="ik-chat-input" id="ikChatInput" placeholder="Posez une question sur Ikram..." autocomplete="off"/>
+    <button type="submit" class="ik-chat-send" aria-label="Envoyer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </form>
+</aside>
 
 <div class="toast" id="toast"></div>
 <input type="file" id="cvPdfInput" accept="application/pdf,.pdf" style="display:none"/>
@@ -912,7 +992,7 @@ window.addEventListener('resize',()=>{W=canvas.width=window.innerWidth;H=canvas.
 const particles=[];
 for(let i=0;i<90;i++)particles.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.8+.6,o:Math.random()*.5+.2});
 window.addEventListener('click',e=>{
-  if(e.target.closest('button,a,input,select,textarea,.modal-box'))return;
+  if(e.target.closest('button,a,input,select,textarea,.modal-box,.ik-chat-box,.ik-chat-fab'))return;
   for(let i=0;i<6;i++)particles.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*2.5,vy:(Math.random()-.5)*2.5,r:2,o:.8});
   if(particles.length>130)particles.splice(0,particles.length-130);
 });
@@ -1440,7 +1520,7 @@ function closeModal(id){
   if(id==='projectModal')cvModalActive=false;
 }
 function jumpTo(sel){closeModal('cmdModal');document.querySelector(sel).scrollIntoView({behavior:'smooth'});}
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd();}if(e.key==='Escape'){closeModal('cmdModal');closeModal('projectModal');}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd();}if(e.key==='Escape'){closeModal('cmdModal');closeModal('projectModal');toggleAssistant(false);}});
 
 // MENU & CONTACT
 function toggleMenu(){
@@ -1576,6 +1656,239 @@ function playPipeline(){
   },1200);
 }
 selectPipe(0);
+
+// RECRUITER AI ASSISTANT
+const IK_BOT_UI={
+  fr:{
+    title:'Assistant Ikram · IA',
+    sub:'Réponses directes · Portfolio',
+    placeholder:'Posez une question sur Ikram...',
+    welcome:'Bonjour ! Je suis l\'assistant d\'<b>Ikram Elkarkadi</b>. Posez-moi une question sur sa formation, son stage chez <b>Ménara Holding</b>, ses projets ML/Data, ses compétences ou son CV.',
+    chips:[
+      {label:'Formation',q:'Quelle est sa formation ?'},
+      {label:'Stage Ménara',q:'Parle-moi du stage Ménara Holding'},
+      {label:'Projets ML',q:'Quels sont ses projets ML et Data ?'},
+      {label:'PFE Absences',q:'Détails sur le système de gestion des absences'},
+      {label:'Stack Tech',q:'Quelles compétences techniques maîtrise-t-elle ?'},
+      {label:'CV & Contact',q:'Comment voir son CV et la contacter ?'}
+    ]
+  },
+  en:{
+    title:'Ikram Assistant · AI',
+    sub:'Instant Q&A · Portfolio',
+    placeholder:'Ask anything about Ikram...',
+    welcome:'Hello! I\'m <b>Ikram Elkarkadi</b>\'s portfolio assistant. Ask me about her education, <b>Ménara Holding</b> internship, ML/Data projects, tech stack, or CV.',
+    chips:[
+      {label:'Education',q:'What is her education background?'},
+      {label:'Ménara Internship',q:'Tell me about the Ménara Holding internship'},
+      {label:'ML Projects',q:'What are her Machine Learning projects?'},
+      {label:'Attendance PFE',q:'Tell me about the attendance management system'},
+      {label:'Tech Stack',q:'What technical skills does she have?'},
+      {label:'CV & Contact',q:'How can I view her CV and contact her?'}
+    ]
+  }
+};
+const IK_BOT_ACTIONS={
+  open_cv:{fr:'Voir / Imprimer CV (PDF)',en:'View / Print CV (PDF)'},
+  open_menara:{fr:'Présentation Ménara ↗',en:'Ménara Showcase ↗'},
+  proj_ml:{fr:'Fiche Projet ML',en:'ML Project Details'},
+  proj_abs:{fr:'Fiche Gestion Absences',en:'Attendance Details'},
+  goto_projects:{fr:'Explorer Projets',en:'Explore Projects'},
+  goto_datalab:{fr:'Simulateur ML',en:'Live ML Simulator'},
+  goto_skills:{fr:'Matrice Compétences',en:'Skills Matrix'},
+  goto_contact:{fr:'Formulaire Contact',en:'Contact Form'},
+  copy_email:{fr:'Copier Email',en:'Copy Email'},
+  open_github:{fr:'GitHub ↗',en:'GitHub ↗'},
+  open_linkedin:{fr:'LinkedIn ↗',en:'LinkedIn ↗'}
+};
+const IK_BOT_RULES=[
+  {
+    id:'menara',
+    keys:[['menara',4],['marrakech',3],['immobil',3],['laravel',3],['liza',3],['price simulator',3],['security hub',3],['leaflet',2],['latence',2],['latency',2],['stage',2],['internship',2],['bi',1]],
+    fr:'Chez <b>Ménara Holding (Marrakech · Juin 2026)</b>, Ikram a conçu une plateforme web décisionnelle Full-Stack (<b>PHP / Laravel MVC</b>, <b>MySQL</b>, <b>Chart.js</b>, <b>Leaflet.js</b>) incluant un Hub Analytique, <b>AI Price Simulator</b>, l\'assistant <b>LIZA AI</b>, un pipeline de Data Cleaning (100% intégrité) et un Security Hub — réduisant la latence SQL de <b>40%</b>.',
+    en:'During her internship at <b>Ménara Holding (Marrakech · June 2026)</b>, Ikram built a full-stack BI real estate web platform (<b>PHP / Laravel MVC</b>, <b>MySQL</b>, <b>Chart.js</b>, <b>Leaflet.js</b>) featuring an Analytics Hub, <b>AI Price Simulator</b>, <b>LIZA AI</b> assistant, automated Data Cleaning, Security Hub, and <b>40% lower SQL latency</b>.',
+    acts:['open_menara','goto_projects']
+  },
+  {
+    id:'ml',
+    keys:[['random forest',4],['uci',4],['machine learning',3],['ml',2],['svm',3],['knn',3],['performance',3],['etudiant',2],['student',2],['simulateur',2],['simulator',2],['data lab',3],['eda',2],['projet',1],['project',1]],
+    fr:'Son projet phare <b>Analyse de Performance des Étudiants</b> (dataset UCI, 649 lignes, 33 colonnes) compare 5 algorithmes avec validation croisée 5-Fold : <b>Random Forest atteint 89.0% de précision (F1 : 0.88)</b> devant SVM (86%), Arbre de Décision (82%), KNN (80%) et Régression Logistique (78%). Vous pouvez même tester son Simulateur ML en direct sur cette page.',
+    en:'Her flagship <b>Student Performance Analysis</b> project (UCI dataset, 649 rows, 33 features) benchmarks 5 classifiers with 5-fold cross-validation: <b>Random Forest achieves 89.0% accuracy (F1: 0.88)</b> ahead of SVM (86%), Decision Tree (82%), KNN (80%), and Logistic Regression (78%). You can also test her live ML Simulator on this page.',
+    acts:['proj_ml','goto_datalab']
+  },
+  {
+    id:'attendance',
+    keys:[['absence',4],['presence',4],['attendance',4],['pfe',4],['automat',2],['alerte',2],['alert',2]],
+    fr:'Son <b>Système de Gestion des Absences</b> automatise le pointage par séance/module, stocke les données dans une base SQL relationnelle, déclenche des alertes d\'absence automatiques et génère des rapports récapitulatifs <b>PDF en un clic</b>.',
+    en:'Her <b>Attendance Management System</b> automates session/module attendance tracking in a relational SQL database, triggers automated absence alerts, and generates <b>one-click PDF summary reports</b>.',
+    acts:['proj_abs','goto_projects']
+  },
+  {
+    id:'formation',
+    keys:[['formation',4],['diplome',4],['diploma',4],['education',4],['licence',4],['bachelor',4],['dut',4],['cadi ayyad',3],['est',2],['kelaa',2],['etude',3],['study',2],['parcours',2]],
+    fr:'Ikram prépare actuellement une <b>Licence / Bachelor en Science des Données (SD)</b> (2026–2027) à l\'<b>EST Kelaâ des Sraghna · Université Cadi Ayyad</b>, après avoir obtenu son <b>DUT en Ingénierie des Données</b> (2024–2026) dans le même établissement.',
+    en:'Ikram is pursuing a <b>Bachelor in Data Science (SD)</b> (2026–2027) at <b>EST Kelaâ des Sraghna · Cadi Ayyad University</b>, following her <b>DUT in Data Engineering</b> (2024–2026) at the same institution.',
+    acts:['open_cv','goto_projects']
+  },
+  {
+    id:'skills',
+    keys:[['competence',4],['skill',4],['stack',4],['tech',3],['python',3],['pandas',3],['scikit',3],['sql',2],['power bi',3],['tableau',2],['spark',3],['hadoop',3],['mongodb',3],['tensorflow',3],['git',2],['html',2],['css',2],['javascript',2],['r',2],['outil',2],['tool',2]],
+    fr:'Sa stack principale : <b>Python (90%)</b>, <b>Pandas/NumPy (92%)</b>, <b>Scikit-learn (88%)</b>, <b>SQL / MySQL (85% / 82%)</b>, <b>Power BI / Tableau (75%)</b>, <b>Matplotlib/Seaborn (85%)</b>, <b>MongoDB (72%)</b>, <b>Hadoop/Spark (65%)</b>, <b>PHP/Laravel (75%)</b>, <b>R (70%)</b> et <b>Git/GitHub (85%)</b>.',
+    en:'Core stack: <b>Python (90%)</b>, <b>Pandas/NumPy (92%)</b>, <b>Scikit-learn (88%)</b>, <b>SQL / MySQL (85% / 82%)</b>, <b>Power BI / Tableau (75%)</b>, <b>Matplotlib/Seaborn (85%)</b>, <b>MongoDB (72%)</b>, <b>Hadoop/Spark (65%)</b>, <b>PHP/Laravel (75%)</b>, <b>R (70%)</b>, and <b>Git/GitHub (85%)</b>.',
+    acts:['goto_skills','goto_datalab']
+  },
+  {
+    id:'languages',
+    keys:[['langue',4],['language',4],['arabe',3],['arabic',3],['francais',3],['french',3],['anglais',3],['english',3]],
+    fr:'Ikram maîtrise 3 langues : <b>Arabe (Maternel)</b>, <b>Français (Courant)</b> et <b>Anglais (Professionnel)</b> pour la communication technique et la rédaction de rapports analytiques.',
+    en:'Ikram speaks 3 languages: <b>Arabic (Native)</b>, <b>French (Fluent)</b>, and <b>English (Professional)</b> for technical communication and analytical reporting.',
+    acts:['open_cv']
+  },
+  {
+    id:'cv',
+    keys:[['cv',4],['resume',4],['pdf',3],['imprim',3],['print',3],['telecharg',3],['download',3]],
+    fr:'Vous pouvez ouvrir la section <b>Voir / Imprimer CV (PDF)</b> pour importer un CV PDF, le visualiser page par page, le télécharger ou l\'imprimer proprement au format PDF.',
+    en:'You can open the <b>View / Print CV (PDF)</b> modal to load, preview page-by-page, download, or cleanly print a CV as PDF.',
+    acts:['open_cv']
+  },
+  {
+    id:'contact',
+    keys:[['contact',4],['email',4],['mail',4],['linkedin',4],['github',4],['disponible',3],['available',3],['joindre',3],['reach',3],['recrut',3],['hire',3],['opportunit',2],['bonjour',1],['salut',1],['hello',1],['hi',1]],
+    fr:'Ikram est <b>disponible pour des stages et collaborations en Data Science / ML / BI</b>. Email : <b>ikramelkarkadi@gmail.com</b> · Basée à Kelaâ des Sraghna, Maroc.',
+    en:'Ikram is <b>available for Data Science, ML & BI internships and collaborations</b>. Email: <b>ikramelkarkadi@gmail.com</b> · Based in Kelaâ des Sraghna, Morocco.',
+    acts:['copy_email','goto_contact','open_linkedin','open_github']
+  }
+];
+let ikBotOpen=false,ikBotLang='fr',ikBotInit=false;
+
+function ikNormText(s){
+  return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+function runAssistantAction(act){
+  if(act==='open_cv')openCV();
+  else if(act==='open_menara')window.open('menara-holding.html','_blank','noopener');
+  else if(act==='proj_ml')openProject(0);
+  else if(act==='proj_abs')openProject(2);
+  else if(act==='goto_projects')document.querySelector('#projects').scrollIntoView({behavior:'smooth'});
+  else if(act==='goto_datalab')document.querySelector('#datalab').scrollIntoView({behavior:'smooth'});
+  else if(act==='goto_skills')document.querySelector('#skills').scrollIntoView({behavior:'smooth'});
+  else if(act==='goto_contact')document.querySelector('#contact').scrollIntoView({behavior:'smooth'});
+  else if(act==='copy_email')copyText('ikramelkarkadi@gmail.com',ikBotLang==='en'?'Email copied!':'Email copié !');
+  else if(act==='open_github')window.open('https://github.com/Ikram-Elkarkadi','_blank','noopener');
+  else if(act==='open_linkedin')window.open('https://linkedin.com/in/ikram-elkarkadi/','_blank','noopener');
+}
+const IK_WORD_EXACT=new Set(['bi','ml','est','hi','cv','dut','uci','svm','knn','eda','pfe','sql','git','html','css','r']);
+function ikMatchKw(q,kw){
+  if(IK_WORD_EXACT.has(kw))return new RegExp('(^|[^a-z0-9])'+kw+'([^a-z0-9]|$)').test(q);
+  return q.includes(kw);
+}
+function getAssistantReply(raw){
+  const q=ikNormText(raw);
+  let best=null,bestScore=0;
+  for(const rule of IK_BOT_RULES){
+    let score=0;
+    for(const [kw,w] of rule.keys){
+      if(ikMatchKw(q,kw))score+=w;
+    }
+    if(score>bestScore){bestScore=score;best=rule;}
+  }
+  if(best&&bestScore>0){
+    return {html:best[ikBotLang],acts:best.acts};
+  }
+  return ikBotLang==='en'
+    ?{html:'I can tell you about Ikram\'s <b>education</b>, her <b>Ménara Holding internship (-40% SQL latency)</b>, her <b>ML projects (89% Random Forest)</b>, her <b>tech stack</b>, or her <b>CV & contact</b>.',acts:['open_cv','goto_projects','copy_email']}
+    :{html:'Je peux vous renseigner sur la <b>formation</b> d\'Ikram, son <b>stage chez Ménara Holding (-40% latence SQL)</b>, ses <b>projets ML (89% Random Forest)</b>, sa <b>stack technique</b> ou son <b>CV & contact</b>.',acts:['open_cv','goto_projects','copy_email']};
+}
+function appendAssistantMsg(role,content,acts){
+  const body=document.getElementById('ikChatBody');
+  const msg=document.createElement('div');
+  msg.className='ik-msg '+role;
+  if(role==='user'){
+    msg.textContent=content;
+  }else{
+    msg.innerHTML=content;
+    if(acts&&acts.length){
+      const row=document.createElement('div');
+      row.className='ik-msg-actions';
+      acts.forEach(a=>{
+        const def=IK_BOT_ACTIONS[a];if(!def)return;
+        const b=document.createElement('button');
+        b.type='button';
+        b.className='ik-act-btn';
+        b.textContent=def[ikBotLang];
+        b.onclick=()=>runAssistantAction(a);
+        row.appendChild(b);
+      });
+      msg.appendChild(row);
+    }
+  }
+  body.appendChild(msg);
+  body.scrollTop=body.scrollHeight;
+  return msg;
+}
+function renderAssistantChrome(){
+  const cfg=IK_BOT_UI[ikBotLang];
+  document.getElementById('ikChatTitle').textContent=cfg.title;
+  document.getElementById('ikChatSub').textContent=cfg.sub;
+  document.getElementById('ikChatInput').placeholder=cfg.placeholder;
+  document.getElementById('ikLangFr').classList.toggle('active',ikBotLang==='fr');
+  document.getElementById('ikLangEn').classList.toggle('active',ikBotLang==='en');
+  const chips=document.getElementById('ikChatChips');
+  chips.innerHTML='';
+  cfg.chips.forEach(c=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='ik-chip';
+    b.textContent=c.label;
+    b.onclick=()=>askAssistant(c.q);
+    chips.appendChild(b);
+  });
+}
+function resetAssistant(){
+  document.getElementById('ikChatBody').innerHTML='';
+  renderAssistantChrome();
+  appendAssistantMsg('bot',IK_BOT_UI[ikBotLang].welcome,['open_cv','goto_projects']);
+}
+function setAssistantLang(lang){
+  if(lang!=='fr'&&lang!=='en'||lang===ikBotLang)return;
+  ikBotLang=lang;
+  resetAssistant();
+}
+function askAssistant(text){
+  const q=String(text||'').trim();
+  if(!q)return;
+  if(!ikBotInit){ikBotInit=true;resetAssistant();}
+  appendAssistantMsg('user',q);
+  const body=document.getElementById('ikChatBody');
+  const typing=document.createElement('div');
+  typing.className='ik-msg bot';
+  typing.innerHTML='<span class="ik-typing"><span></span><span></span><span></span></span>';
+  body.appendChild(typing);
+  body.scrollTop=body.scrollHeight;
+  setTimeout(()=>{
+    typing.remove();
+    const res=getAssistantReply(q);
+    appendAssistantMsg('bot',res.html,res.acts);
+  },200);
+}
+function submitAssistantInput(){
+  const inp=document.getElementById('ikChatInput');
+  const val=inp.value.trim();
+  if(!val)return;
+  inp.value='';
+  askAssistant(val);
+}
+function toggleAssistant(force){
+  ikBotOpen=typeof force==='boolean'?force:!ikBotOpen;
+  const box=document.getElementById('ikChatBox'),fab=document.getElementById('ikChatFab');
+  box.classList.toggle('open',ikBotOpen);
+  fab.setAttribute('aria-expanded',ikBotOpen?'true':'false');
+  if(ikBotOpen){
+    if(!ikBotInit){ikBotInit=true;resetAssistant();}
+    setTimeout(()=>document.getElementById('ikChatInput').focus(),120);
+  }
+}
+renderAssistantChrome();
 </script>
 
 </body>
