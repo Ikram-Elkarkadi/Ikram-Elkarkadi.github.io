@@ -32,6 +32,36 @@ html{scroll-behavior:smooth;overflow-x:hidden;scrollbar-width:thin;scrollbar-col
 ::-webkit-scrollbar-track{background:#020817}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cyan),var(--purple));border-radius:8px}
 body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body.splash-lock{overflow:hidden}
+
+/* WELCOME SPLASH GATE + SPLIT REVEAL */
+#ikSplash{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px}
+.ik-curtain{position:fixed;left:0;right:0;height:50vh;background:radial-gradient(circle at 50% 50%,rgba(0,212,255,0.08),#020817 75%);backdrop-filter:blur(20px);transition:transform .85s cubic-bezier(.77,0,.175,1);pointer-events:none}
+.ik-curtain.top{top:0;border-bottom:1px solid rgba(0,212,255,0.18)}
+.ik-curtain.bot{bottom:0;border-top:1px solid rgba(124,58,237,0.18)}
+#ikSplash.leaving .ik-curtain.top{transform:translateY(-105%)}
+#ikSplash.leaving .ik-curtain.bot{transform:translateY(105%)}
+.ik-splash-card{position:relative;z-index:2;max-width:480px;width:100%;background:linear-gradient(145deg,rgba(15,23,42,0.92),rgba(7,11,25,0.96));border:1px solid rgba(0,212,255,0.35);border-radius:28px;padding:34px 28px 28px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,0.8),0 0 50px rgba(0,212,255,0.14);transition:opacity .45s ease,transform .45s ease}
+#ikSplash.leaving .ik-splash-card{opacity:0;transform:scale(1.06)}
+.ik-splash-card::before{content:'';position:absolute;top:0;left:24px;right:24px;height:2.5px;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green))}
+.ik-sp-ring{width:118px;height:118px;margin:0 auto 16px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));position:relative;box-shadow:0 0 36px rgba(0,212,255,0.35)}
+.ik-sp-ring::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1.5px dashed rgba(0,212,255,0.45);animation:ikSpin 12s linear infinite}
+@keyframes ikSpin{to{transform:rotate(360deg)}}
+.ik-sp-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 14%;border:3px solid #070b19;display:block;background:#fff}
+.ik-sp-term{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:50px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.22);font-family:'JetBrains Mono',monospace;font-size:.73rem;color:var(--cyan);margin-bottom:12px}
+.ik-sp-name{font-size:1.7rem;font-weight:800;letter-spacing:-0.8px;color:#fff;margin-bottom:4px}
+.ik-sp-role{font-size:.86rem;color:var(--muted);margin-bottom:16px}
+.ik-sp-pills{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.ik-sp-pill{padding:4px 10px;border-radius:50px;background:rgba(255,255,255,0.04);border:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text)}
+.ik-sp-pill b{color:var(--green)}
+.ik-sp-bar{height:4px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.ik-sp-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green));animation:ikBootFill 1.1s ease forwards}
+@keyframes ikBootFill{to{width:100%}}
+.ik-sp-actions{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ik-sp-sound{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:50px;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.3);color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.72rem;cursor:pointer;transition:all .2s}
+.ik-sp-sound.muted{background:rgba(255,255,255,0.04);border-color:var(--border);color:var(--muted)}
+.ik-sp-skip{background:none;border:none;color:var(--muted);font-size:.78rem;cursor:pointer;text-decoration:underline;font-family:inherit}
+.ik-sp-skip:hover{color:var(--cyan)}
 
 /* SCROLL PROGRESS */
 #progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));z-index:9999;transition:width .1s linear;box-shadow:0 0 10px var(--cyan)}
@@ -467,7 +497,30 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 }
 </style>
 </head>
-<body>
+<body class="splash-lock">
+
+<!-- WELCOME SPLASH GATE + SPLIT REVEAL -->
+<div id="ikSplash" role="dialog" aria-modal="true" aria-label="Accueil Portfolio Ikram Elkarkadi">
+  <div class="ik-curtain top"></div>
+  <div class="ik-curtain bot"></div>
+  <div class="ik-splash-card">
+    <div class="ik-sp-ring"><img src="assets/ikram-profile.jpg" alt="Ikram Elkarkadi"/></div>
+    <div class="ik-sp-term">&gt; Initializing Ikram.DS ... <span style="color:var(--green)">Ready ✓</span></div>
+    <div class="ik-sp-name">Ikram Elkarkadi</div>
+    <div class="ik-sp-role">Science des Données · Machine Learning · Business Intelligence</div>
+    <div class="ik-sp-pills">
+      <span class="ik-sp-pill"><b>89%</b> Précision ML</span>
+      <span class="ik-sp-pill">Ménara Holding BI</span>
+      <span class="ik-sp-pill">Licence SD 2026–2027</span>
+    </div>
+    <div class="ik-sp-bar"><div class="ik-sp-fill"></div></div>
+    <div class="ik-sp-actions">
+      <button type="button" class="ik-sp-sound" id="ikSpSoundBtn" onclick="toggleSplashSound()">🔊 Accueil Audio : Activé</button>
+      <button type="button" class="btn-primary" style="width:100%;padding:13px 24px;font-size:.94rem" onclick="enterPortfolio(true)">Découvrir le Portfolio →</button>
+      <button type="button" class="ik-sp-skip" onclick="enterPortfolio(false)">Passer sans son</button>
+    </div>
+  </div>
+</div>
 
 <div id="progress-bar"></div>
 <div class="cursor" id="cursor"></div>
@@ -2101,6 +2154,64 @@ function selectExp(idx){
   `;
 }
 selectExp(2);
+
+// WELCOME SPLASH GATE + AUDIO CHIME & VOICE
+let splashSoundOn=true,splashDismissed=false;
+function toggleSplashSound(){
+  splashSoundOn=!splashSoundOn;
+  const btn=document.getElementById('ikSpSoundBtn');
+  if(!btn)return;
+  btn.classList.toggle('muted',!splashSoundOn);
+  btn.textContent=splashSoundOn?'🔊 Accueil Audio : Activé':'🔇 Son Désactivé';
+}
+function playWelcomeAudio(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){
+      const ctx=new AC();
+      const notes=[523.25,659.25,783.99,987.77];
+      notes.forEach((freq,idx)=>{
+        const osc=ctx.createOscillator(),gain=ctx.createGain();
+        osc.type='sine';
+        osc.frequency.setValueAtTime(freq,ctx.currentTime+idx*0.09);
+        gain.gain.setValueAtTime(0.0001,ctx.currentTime+idx*0.09);
+        gain.gain.exponentialRampToValueAtTime(0.06,ctx.currentTime+idx*0.09+0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+idx*0.09+0.42);
+        osc.connect(gain);gain.connect(ctx.destination);
+        osc.start(ctx.currentTime+idx*0.09);
+        osc.stop(ctx.currentTime+idx*0.09+0.45);
+      });
+    }
+  }catch{}
+  try{
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance('Bienvenue sur le portfolio d\'Ikram Elkarkadi, spécialiste en Science des Données et Intelligence Artificielle.');
+      u.lang='fr-FR';u.rate=1.0;u.pitch=1.05;u.volume=0.85;
+      const voices=window.speechSynthesis.getVoices();
+      const fr=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('fr'));
+      if(fr)u.voice=fr;
+      setTimeout(()=>{try{window.speechSynthesis.speak(u);}catch{}},180);
+    }
+  }catch{}
+}
+function enterPortfolio(withAudio){
+  if(splashDismissed)return;
+  splashDismissed=true;
+  if(withAudio&&splashSoundOn)playWelcomeAudio();
+  const sp=document.getElementById('ikSplash');
+  document.body.classList.remove('splash-lock');
+  if(sp){
+    sp.classList.add('leaving');
+    setTimeout(()=>{sp.style.display='none';},850);
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(!splashDismissed&&(e.key==='Enter'||e.key==='Escape')){
+    if(document.activeElement&&document.activeElement.tagName==='INPUT')return;
+    enterPortfolio(e.key==='Enter');
+  }
+});
 </script>
 
 </body>
