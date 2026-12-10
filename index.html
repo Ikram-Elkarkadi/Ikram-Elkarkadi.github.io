@@ -1,27 +1,12 @@
 ﻿<!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Ikram Elkarkadi | Portfolio Interactif Data Science & IA</title>
-<meta name="description" content="Ikram Elkarkadi — Étudiante en Licence Science des Données (SD), spécialisée en Analytics, Big Data, Machine Learning et Business Intelligence."/>
-<meta property="og:title" content="Ikram Elkarkadi | Portfolio Data Science & IA"/>
-<meta property="og:description" content="Découvrez mes projets en Machine Learning, Analytics, Business Intelligence et mon simulateur ML interactif."/>
-<meta property="og:type" content="website"/>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020817'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%2300d4ff'%3EIK.%3C/text%3E%3C/svg%3E"/>
+<title>Ikram Elkarkadi | Interactive Data Science & AI Portfolio</title>
+<meta name="description" content="Ikram Elkarkadi — Data Science Student specializing in Analytics, Big Data and Machine Learning. Turning Data Into Intelligence."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
-<script>
-(function(){
-  try{
-    var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
-    var isBack=nav&&nav.type==='back_forward';
-    var seen=sessionStorage.getItem('ik_splash_seen')==='1';
-    var hasHash=location.hash&&location.hash.length>1;
-    if(isBack||seen||hasHash)document.documentElement.classList.add('no-splash');
-  }catch(e){}
-})();
-</script>
 <style>
 :root{
   --bg:#020817;
@@ -38,58 +23,8 @@
   --glow-purple:0 0 40px rgba(124,58,237,0.3);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(0,212,255,0.35) #020817}
-::-webkit-scrollbar{width:8px}
-::-webkit-scrollbar-track{background:#020817}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cyan),var(--purple));border-radius:8px}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
-body.splash-lock{overflow:hidden}
-html.no-splash #ikSplash{display:none!important}
-html.no-splash body.splash-lock{overflow:auto!important}
-
-/* WELCOME SPLASH GATE + RED CINEMA CURTAIN & CIRCULAR QUESTIONS */
-#ikSplash{position:fixed;inset:0;z-index:5000;background:radial-gradient(circle at 50% 48%,rgba(124,58,237,0.16),rgba(2,8,23,0.98) 70%);backdrop-filter:blur(22px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;transition:opacity .6s ease,transform .6s ease}
-#ikSplash.leaving{opacity:0;transform:scale(1.04);pointer-events:none}
-.ik-curtain{position:fixed;top:0;bottom:0;width:50.5vw;z-index:5002;transition:transform 1.35s cubic-bezier(.77,0,.175,1);pointer-events:none;overflow:hidden}
-.ik-curtain.left{left:0;background:repeating-linear-gradient(90deg,#0c1e4a 0px,#1d4ed8 20px,#1e3a8a 38px,#0284c7 52px,#091534 68px);border-right:3px solid #38bdf8;box-shadow:14px 0 60px rgba(56,189,248,0.5),inset -30px 0 50px rgba(0,0,0,0.5)}
-.ik-curtain.right{right:0;background:repeating-linear-gradient(90deg,#091534 0px,#0284c7 16px,#1e3a8a 32px,#1d4ed8 48px,#0c1e4a 68px);border-left:3px solid #38bdf8;box-shadow:-14px 0 60px rgba(56,189,248,0.5),inset 30px 0 50px rgba(0,0,0,0.5)}
-.ik-curtain::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,215,140,0.18),transparent 62%)}
-#ikSplash.curtain-open .ik-curtain.left{transform:translateX(-104%)}
-#ikSplash.curtain-open .ik-curtain.right{transform:translateX(104%)}
-.ik-splash-stage{position:relative;z-index:5001;width:100%;max-width:780px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:scale(.96);transition:opacity .55s ease .5s,transform .55s ease .5s}
-#ikSplash.curtain-open .ik-splash-stage{opacity:1;transform:scale(1)}
-.ik-orbit-wrap{position:relative;width:720px;max-width:94vw;height:430px;display:flex;align-items:center;justify-content:center}
-.ik-orbit-ring{position:absolute;width:360px;height:360px;border-radius:50%;border:1.5px dashed rgba(0,212,255,0.32);animation:ikSpin 22s linear infinite;pointer-events:none}
-.ik-orbit-ring.outer{width:460px;height:460px;border-color:rgba(168,85,247,0.22);animation-direction:reverse;animation-duration:30s}
-@keyframes ikSpin{to{transform:rotate(360deg)}}
-.ik-center-profile{position:relative;z-index:3;text-align:center}
-.ik-sp-ring{width:196px;height:196px;margin:0 auto 12px;border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));position:relative;box-shadow:0 0 50px rgba(0,212,255,0.42),0 0 24px rgba(247,37,133,0.28)}
-.ik-sp-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 14%;border:4px solid #070b19;display:block;background:#fff}
-.ik-sp-name{font-size:1.55rem;font-weight:800;letter-spacing:-0.6px;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,0.8)}
-.ik-sp-role{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan);margin-top:2px}
-.ik-q-node{position:absolute;z-index:4;max-width:245px;background:linear-gradient(145deg,rgba(15,23,42,0.92),rgba(7,11,25,0.96));border:1px solid rgba(0,212,255,0.35);border-radius:50px;padding:11px 18px;font-size:.83rem;font-weight:600;color:var(--text);box-shadow:0 12px 32px rgba(0,0,0,0.55);opacity:0;transform:scale(.85);transition:opacity .48s ease,transform .48s cubic-bezier(.22,1,.36,1),border-color .3s;display:flex;align-items:center;gap:8px;backdrop-filter:blur(12px)}
-.ik-q-node.show{opacity:1;transform:scale(1)}
-.ik-q-node:hover{border-color:var(--cyan)}
-.ik-q-num{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:800;color:var(--bg);background:linear-gradient(135deg,var(--cyan),var(--green));width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.ik-q-node.q0{top:26px;left:18px}
-.ik-q-node.q1{top:26px;right:18px}
-.ik-q-node.q2{bottom:26px;right:18px}
-.ik-q-node.q3{bottom:26px;left:18px}
-.ik-sp-foot{width:100%;max-width:620px;margin-top:14px;padding:14px 18px;background:rgba(15,23,42,0.72);border:1px solid var(--border);border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.ik-sp-bar-wrap{flex:1;min-width:160px}
-.ik-sp-status{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);margin-bottom:6px}
-.ik-sp-bar{height:4px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden}
-.ik-sp-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green));animation:ikBootFill 6.2s linear forwards}
-@keyframes ikBootFill{to{width:100%}}
-.ik-sp-btns{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.ik-sp-skip{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;text-decoration:underline;font-family:inherit;padding:6px 8px}
-.ik-sp-skip:hover{color:var(--cyan)}
-@media(max-width:740px){
-  .ik-orbit-wrap{width:100%;height:auto;flex-direction:column;gap:10px;padding:8px 0}
-  .ik-orbit-ring{display:none}
-  .ik-sp-ring{width:136px;height:136px}
-  .ik-q-node{position:static;max-width:100%;width:100%;border-radius:14px}
-}
 
 /* SCROLL PROGRESS */
 #progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));z-index:9999;transition:width .1s linear;box-shadow:0 0 10px var(--cyan)}
@@ -97,7 +32,7 @@ html.no-splash body.splash-lock{overflow:auto!important}
 /* CURSOR */
 .cursor{position:fixed;width:10px;height:10px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9998;transition:transform .12s;mix-blend-mode:difference}
 .cursor-follower{position:fixed;width:38px;height:38px;border:1.5px solid rgba(0,212,255,0.4);border-radius:50%;pointer-events:none;z-index:9997;transition:transform .15s ease,border-color .2s}
-@media(hover:none),(pointer:coarse){.cursor,.cursor-follower{display:none!important}}
+@media(hover:none){.cursor,.cursor-follower{display:none}}
 
 /* NAVBAR */
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
@@ -114,12 +49,8 @@ nav.scrolled{background:rgba(2,8,23,0.88);backdrop-filter:blur(20px);border-bott
 .cmd-kbd{padding:2px 6px;background:rgba(255,255,255,0.08);border-radius:4px;font-size:.7rem}
 .nav-cta{padding:9px 22px;background:linear-gradient(135deg,var(--cyan),var(--purple));border-radius:50px;color:#fff;text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.5px;transition:transform .3s,box-shadow .3s}
 .nav-cta:hover{transform:translateY(-2px);box-shadow:var(--glow-cyan)}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001;background:transparent;border:none;padding:6px}
-.hamburger span{width:24px;height:2px;background:var(--text);transition:all .3s;display:block}
-.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.hamburger.open span:nth-child(2){opacity:0}
-.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.mobile-cta-li{display:none}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{width:24px;height:2px;background:var(--text);transition:all .3s}
 
 /* CANVAS BG */
 #canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -127,10 +58,7 @@ nav.scrolled{background:rgba(2,8,23,0.88);backdrop-filter:blur(20px);border-bott
 /* HERO */
 .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;padding:110px 5% 60px}
 .hero-grid{max-width:1200px;width:100%;display:grid;grid-template-columns:1.15fr 0.85fr;gap:50px;align-items:center}
-.hero-top-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px;animation:fadeInDown .8s ease}
-.hero-avatar{width:58px;height:58px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));box-shadow:0 0 24px rgba(0,212,255,0.3);flex-shrink:0}
-.hero-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 14%;border:2px solid #020817;display:block;background:#fff}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.25);border-radius:50px;font-size:.8rem;font-weight:500;color:var(--cyan)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.25);border-radius:50px;font-size:.8rem;font-weight:500;color:var(--cyan);margin-bottom:24px;animation:fadeInDown .8s ease}
 .hero-badge .dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
 h1.hero-title{font-size:clamp(2.8rem,6vw,5.2rem);font-weight:800;line-height:1.05;letter-spacing:-2.5px;margin-bottom:18px;animation:fadeInUp .9s ease .1s both}
 .hero-title span{background:linear-gradient(135deg,var(--cyan) 0%,var(--purple) 55%,var(--pink) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -138,10 +66,6 @@ h1.hero-title{font-size:clamp(2.8rem,6vw,5.2rem);font-weight:800;line-height:1.0
 .typewriter{font-size:clamp(1rem,2vw,1.25rem);color:var(--cyan);font-weight:500;min-height:1.8em;margin-bottom:32px;animation:fadeInUp .9s ease .3s both}
 .cursor-blink{animation:blink .7s infinite}
 .hero-buttons{display:flex;gap:14px;flex-wrap:wrap;animation:fadeInUp .9s ease .4s both}
-.hero-kpis{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;animation:fadeInUp .9s ease .5s both}
-.hero-kpi{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted)}
-.hero-kpi b{color:var(--cyan);font-weight:700}
-.hero-kpi.green b{color:var(--green)}
 .btn-primary{padding:14px 32px;background:linear-gradient(135deg,var(--cyan),var(--purple));border-radius:50px;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;letter-spacing:.3px;transition:all .3s;box-shadow:0 4px 30px rgba(0,212,255,0.25);border:none;cursor:pointer}
 .btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(0,212,255,0.45)}
 .btn-secondary{padding:14px 30px;background:rgba(255,255,255,0.03);border:1.5px solid var(--border);border-radius:50px;color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem;transition:all .3s;cursor:pointer}
@@ -177,9 +101,8 @@ section{position:relative;z-index:1;padding:95px 5%}
 .about-card{background:linear-gradient(145deg,rgba(15,23,42,0.8),rgba(10,15,30,0.9));border:1px solid rgba(0,212,255,0.2);border-radius:24px;padding:36px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;box-shadow:0 20px 50px rgba(0,0,0,0.4)}
 .about-card:hover{transform:translateY(-4px);box-shadow:0 25px 60px rgba(0,212,255,0.12)}
 .about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink))}
-.avatar-ring{width:144px;height:144px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));padding:4px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;position:relative;animation:float 5s ease-in-out infinite;box-shadow:0 0 38px rgba(0,212,255,0.28)}
-.avatar-photo{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 14%;border:3px solid #0a0f1e;display:block;background:#fff}
-.avatar-status{position:absolute;bottom:8px;right:8px;width:16px;height:16px;background:var(--green);border:3px solid #0a0f1e;border-radius:50%;box-shadow:0 0 12px var(--green)}
+.avatar-ring{width:124px;height:124px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(0,212,255,0.22),rgba(124,58,237,0.28));border:2px solid rgba(0,212,255,0.45);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;position:relative;animation:float 5s ease-in-out infinite;box-shadow:0 0 35px rgba(0,212,255,0.22)}
+.avatar-status{position:absolute;bottom:6px;right:6px;width:16px;height:16px;background:var(--green);border:3px solid #0a0f1e;border-radius:50%;box-shadow:0 0 12px var(--green)}
 .about-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .about-tab{padding:8px 16px;border-radius:50px;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .25s}
 .about-tab:hover{border-color:var(--cyan);color:var(--text)}
@@ -217,10 +140,8 @@ section{position:relative;z-index:1;padding:95px 5%}
 .filter-tab.active{background:linear-gradient(135deg,var(--cyan),var(--purple));border-color:transparent;color:#fff;box-shadow:0 4px 20px rgba(0,212,255,0.25)}
 
 /* SKILLS */
-section{scroll-margin-top:84px}
 .skills-bg{background:var(--bg2)}
-.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:24px}
-@media(max-width:700px){.skills-grid{grid-template-columns:1fr}}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
 .skill-category{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;transition:all .35s}
 .skill-category:hover{border-color:var(--purple);transform:translateY(-4px);box-shadow:var(--glow-purple)}
 .skill-category.hidden{display:none}
@@ -247,7 +168,7 @@ section{scroll-margin-top:84px}
 .project-header{padding:18px 24px 0;display:flex;justify-content:space-between;align-items:center}
 .project-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
 .project-links{display:flex;gap:8px;align-items:center}
-.project-link{padding:6px 12px;background:rgba(255,255,255,0.06);border-radius:10px;display:inline-flex;align-items:center;gap:5px;color:var(--text);text-decoration:none;font-size:.78rem;font-weight:600;white-space:nowrap;transition:all .3s}
+.project-link{padding:6px 12px;background:rgba(255,255,255,0.06);border-radius:10px;display:flex;align-items:center;gap:5px;color:var(--text);text-decoration:none;font-size:.78rem;font-weight:600;transition:all .3s}
 .project-link:hover{background:var(--cyan);color:#000}
 .project-body{padding:18px 26px 26px}
 .project-name{font-size:1.15rem;font-weight:700;margin-bottom:10px}
@@ -256,74 +177,18 @@ section{scroll-margin-top:84px}
 .tag{padding:4px 11px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.18);border-radius:50px;font-size:.72rem;font-weight:600;color:var(--cyan);font-family:'JetBrains Mono',monospace}
 .featured-badge{padding:3px 10px;background:linear-gradient(135deg,var(--purple),var(--pink));border-radius:50px;font-size:.7rem;font-weight:700;color:#fff;letter-spacing:.5px}
 
-/* TIMELINE STEPPER (HORIZONTAL INTERACTIVE) */
+/* TIMELINE */
 .experience-bg{background:var(--bg2)}
-.exp-stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;margin-bottom:24px}
-.exp-stepper::before{content:'';position:absolute;left:14%;right:14%;top:28px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green));opacity:.35;z-index:0}
-.exp-step{position:relative;z-index:1;background:linear-gradient(145deg,rgba(15,23,42,0.85),rgba(10,15,30,0.94));border:1px solid var(--border);border-radius:20px;padding:18px 20px;text-align:left;cursor:pointer;transition:all .3s;font-family:inherit}
-.exp-step:hover{border-color:rgba(0,212,255,0.45);transform:translateY(-3px)}
-.exp-step.active{background:linear-gradient(135deg,rgba(0,212,255,0.14),rgba(124,58,237,0.18));border-color:var(--cyan);box-shadow:0 12px 36px rgba(0,212,255,0.16);transform:translateY(-3px)}
-.exp-step-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.exp-step-num{font-family:'JetBrains Mono',monospace;font-size:.73rem;color:var(--cyan);font-weight:700;letter-spacing:.5px}
-.exp-step-title{font-size:.98rem;font-weight:700;color:var(--text);margin-bottom:3px;line-height:1.3}
-.exp-step-sub{font-size:.78rem;color:var(--muted)}
-.timeline-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;letter-spacing:.5px}
-.timeline-badge.live{background:rgba(0,255,136,0.12);color:var(--green);border:1px solid rgba(0,255,136,0.35)}
-.timeline-badge.pro{background:rgba(124,58,237,0.18);color:#c4b5fd;border:1px solid rgba(124,58,237,0.4)}
-.timeline-badge.done{background:rgba(0,212,255,0.1);color:var(--cyan);border:1px solid rgba(0,212,255,0.3)}
-.timeline-badge .pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
-.exp-stage{background:linear-gradient(145deg,rgba(15,23,42,0.88),rgba(8,13,26,0.95));border:1px solid rgba(0,212,255,0.28);border-radius:24px;padding:28px;position:relative;overflow:hidden;box-shadow:0 20px 55px rgba(0,0,0,0.4)}
-.exp-stage::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green))}
-.exp-stage-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:28px;align-items:center}
-.exp-stage-title{font-size:1.35rem;font-weight:800;color:var(--text);margin-bottom:4px}
-.exp-stage-org{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);margin-bottom:12px}
-.exp-stage-lead{color:var(--muted);font-size:.9rem;line-height:1.65;margin-bottom:18px}
-.exp-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
-.exp-metric{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:12px 14px;transition:border-color .25s}
-.exp-metric:hover{border-color:rgba(0,212,255,0.35)}
-.exp-metric-val{font-size:1.05rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.exp-metric-lbl{font-size:.76rem;color:var(--muted);margin-top:2px}
-.exp-visual{background:rgba(2,8,23,0.75);border:1px solid rgba(0,212,255,0.22);border-radius:18px;overflow:hidden;position:relative}
-.exp-visual img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .35s}
-.exp-visual:hover img{transform:scale(1.04)}
-.exp-visual-cap{padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);background:rgba(10,15,30,0.9)}
-.exp-card-panel{padding:20px}
-.exp-bar-row{margin-bottom:12px}
-.exp-bar-row:last-child{margin-bottom:0}
-.exp-bar-top{display:flex;justify-content:space-between;font-size:.78rem;color:var(--text);margin-bottom:5px}
-.exp-bar-top span:last-child{font-family:'JetBrains Mono',monospace;color:var(--cyan)}
-.exp-bar-track{height:6px;border-radius:6px;background:rgba(255,255,255,0.08);overflow:hidden}
-.exp-bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--cyan),var(--purple))}
-.exp-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);gap:10px;flex-wrap:wrap}
-.exp-nav-btn{padding:8px 16px;border-radius:50px;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s}
-.exp-nav-btn:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
-.exp-nav-btn:disabled{opacity:.35;cursor:not-allowed}
-.timeline-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-@media(max-width:860px){
-  .exp-stepper{grid-template-columns:1fr}
-  .exp-stepper::before{display:none}
-  .exp-stage-grid{grid-template-columns:1fr}
-}
-@media(max-width:520px){
-  .exp-metrics{grid-template-columns:1fr}
-}
-
-/* PROJECT MODAL ENHANCED */
-.modal-box.wide{max-width:780px;max-height:90vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(0,212,255,0.3) transparent}
-.pmodal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:1px solid var(--border);padding-bottom:12px}
-.pmodal-tab{padding:7px 15px;border-radius:50px;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--muted);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .25s}
-.pmodal-tab.active{background:linear-gradient(135deg,rgba(0,212,255,0.22),rgba(124,58,237,0.28));border-color:var(--cyan);color:#fff}
-.pmodal-pane{display:none;animation:fadeIn .25s ease}
-.pmodal-pane.active{display:block}
-.arch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
-@media(max-width:600px){.arch-grid{grid-template-columns:1fr}}
-.arch-box{background:rgba(2,8,23,0.75);border:1px solid rgba(0,212,255,0.2);border-radius:14px;padding:14px}
-.arch-box h5{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan);text-transform:uppercase;margin-bottom:6px}
-.arch-box p{font-size:.82rem;color:var(--muted);line-height:1.55;margin:0}
-.gallery-main{width:100%;height:260px;object-fit:cover;border-radius:14px;border:1px solid var(--border);background:#040914}
-.gallery-thumbs{display:flex;gap:10px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
-.gallery-thumb{width:96px;height:60px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.65;transition:all .2s;flex-shrink:0}
-.gallery-thumb.active,.gallery-thumb:hover{opacity:1;border-color:var(--cyan)}
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1.5px;background:linear-gradient(to bottom,var(--cyan),var(--purple),transparent)}
+.timeline-item{position:relative;padding:0 0 42px 36px}
+.timeline-item::before{content:'';position:absolute;left:-6px;top:8px;width:13px;height:13px;background:var(--bg);border:2.5px solid var(--cyan);border-radius:50%;box-shadow:0 0 15px rgba(0,212,255,0.5)}
+.timeline-date{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--cyan);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.timeline-title{font-size:1.08rem;font-weight:700;margin-bottom:4px}
+.timeline-company{color:var(--muted);font-size:.88rem;margin-bottom:12px}
+.timeline-desc{color:var(--muted);font-size:.88rem;line-height:1.75}
+.timeline-desc ul{padding-left:18px}
+.timeline-desc li{margin-bottom:5px}
 
 /* DATA LAB + LIVE ML SIMULATOR */
 .simulator-card{background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(124,58,237,0.06));border:1px solid rgba(0,212,255,0.25);border-radius:24px;padding:32px;margin-bottom:32px}
@@ -336,34 +201,11 @@ input[type="range"]{width:100%;accent-color:var(--cyan);cursor:pointer;padding:0
 .sim-score{font-size:3.5rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
 .sim-grade-badge{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:50px;font-size:.8rem;font-weight:700;background:rgba(0,255,136,0.12);color:var(--green);border:1px solid rgba(0,255,136,0.3)}
 .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.charts-grid > *{min-width:0}
-.chart-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;overflow:hidden;min-width:0}
-.chart-card canvas{max-width:100%!important}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px}
 .chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
 .chart-title{font-size:.9rem;font-weight:600;color:var(--text)}
 .chart-toggle{padding:4px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:50px;color:var(--cyan);font-size:.72rem;cursor:pointer;font-family:'JetBrains Mono',monospace}
 .chart-toggle:hover{background:var(--cyan);color:#000}
-
-/* ML PIPELINE VISUALIZER */
-.pipeline-card{background:linear-gradient(135deg,rgba(15,23,42,0.85),rgba(10,15,30,0.92));border:1px solid rgba(124,58,237,0.3);border-radius:24px;padding:30px;margin-bottom:32px;position:relative;overflow:hidden}
-.pipeline-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green))}
-.pipeline-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
-.pipeline-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px;position:relative}
-.pipe-step{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:16px 14px;cursor:pointer;transition:all .3s;text-align:left;position:relative}
-.pipe-step:hover{border-color:rgba(0,212,255,0.45);transform:translateY(-3px)}
-.pipe-step.active{background:linear-gradient(135deg,rgba(0,212,255,0.14),rgba(124,58,237,0.18));border-color:var(--cyan);box-shadow:0 8px 28px rgba(0,212,255,0.16)}
-.pipe-step.done{border-color:rgba(0,255,136,0.45)}
-.pipe-num{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-.pipe-step.done .pipe-num{color:var(--green)}
-.pipe-name{font-size:.88rem;font-weight:700;color:var(--text);line-height:1.3}
-.pipe-sub{font-size:.74rem;color:var(--muted);margin-top:4px}
-.pipe-detail{background:rgba(2,8,23,0.72);border:1px solid var(--border);border-radius:18px;padding:22px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:22px;align-items:center}
-.pipe-code{background:#040914;border:1px solid rgba(0,212,255,0.2);border-radius:12px;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:.76rem;line-height:1.65;color:#cbd5e1;overflow-x:auto;white-space:pre}
-.pipe-metrics{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
-.pipe-pill{padding:6px 12px;border-radius:50px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.22);font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan)}
-.pipe-pill.green{background:rgba(0,255,136,0.1);border-color:rgba(0,255,136,0.3);color:var(--green)}
-@media(max-width:960px){.pipeline-steps{grid-template-columns:repeat(2,1fr)}.pipe-detail{grid-template-columns:1fr}}
-@media(max-width:560px){.pipeline-steps{grid-template-columns:1fr}}
 
 /* CONTACT */
 .contact-bg{background:var(--bg2)}
@@ -383,12 +225,6 @@ input:not([type="range"]):focus,textarea:focus,select:focus{border-color:var(--c
 textarea{resize:vertical;min-height:115px}
 .btn-submit{width:100%;padding:15px;background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;border-radius:12px;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .3s}
 .btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,255,0.35)}
-.btn-submit:disabled{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none}
-.contact-status{display:none;margin-top:14px;padding:13px 16px;border-radius:12px;font-size:.85rem;line-height:1.55}
-.contact-status.ok{display:block;background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.35);color:#86efac}
-.contact-status.warn{display:block;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.35);color:var(--text)}
-.contact-status.err{display:block;background:rgba(247,37,133,0.1);border:1px solid rgba(247,37,133,0.35);color:#fda4af}
-.contact-fallback-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 
 /* MODAL & COMMAND PALETTE */
 .modal-overlay{position:fixed;inset:0;background:rgba(2,8,23,0.8);backdrop-filter:blur(10px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
@@ -396,10 +232,7 @@ textarea{resize:vertical;min-height:115px}
 .modal-box{background:#0b1124;border:1px solid rgba(0,212,255,0.3);border-radius:24px;max-width:620px;width:100%;padding:32px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.7)}
 .modal-close{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.06);border:none;color:var(--text);cursor:pointer;font-size:1.1rem}
 .modal-close:hover{background:var(--pink);color:#fff}
-.cmd-list{margin-top:16px;display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(0,212,255,0.3) transparent}
-.cmd-list::-webkit-scrollbar{width:6px}
-.cmd-list::-webkit-scrollbar-thumb{background:rgba(0,212,255,0.3);border-radius:6px}
-.ico-svg{width:16px;height:16px;flex-shrink:0;color:var(--cyan);vertical-align:middle}
+.cmd-list{margin-top:16px;display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto}
 .cmd-item{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s}
 .cmd-item:hover{border-color:var(--cyan);background:rgba(0,212,255,0.08)}
 
@@ -432,135 +265,15 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
   .projects-grid{grid-template-columns:1fr}
 }
 @media(max-width:768px){
-  .nav-links{display:none;position:fixed;inset:0;background:rgba(2,8,23,0.96);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:26px;z-index:999}
+  .nav-links{display:none;position:fixed;inset:0;background:rgba(2,8,23,.97);flex-direction:column;align-items:center;justify-content:center;gap:28px;z-index:999}
   .nav-links.open{display:flex}
-  .mobile-cta-li{display:block;margin-top:8px}
   .hamburger{display:flex}
   .cmd-btn,.nav-cta{display:none}
   .form-row{grid-template-columns:1fr}
 }
-
-/* CV PDF IMPORT, VIEWER & PRINT */
-.modal-box.cv-wide{max-width:920px}
-.cv-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding-right:36px}
-.cv-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
-.cv-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);color:var(--green)}
-.cv-badge.empty{background:rgba(0,212,255,0.08);border-color:rgba(0,212,255,0.25);color:var(--cyan)}
-.cv-dropzone{border:2px dashed rgba(0,212,255,0.35);border-radius:18px;background:rgba(255,255,255,0.02);padding:34px 22px;text-align:center;cursor:pointer;transition:all .25s}
-.cv-dropzone:hover,.cv-dropzone.dragover{border-color:var(--cyan);background:rgba(0,212,255,0.07);box-shadow:0 0 30px rgba(0,212,255,0.12)}
-.cv-drop-icon{width:56px;height:56px;margin:0 auto 14px;border-radius:16px;background:linear-gradient(135deg,rgba(0,212,255,0.16),rgba(124,58,237,0.22));border:1px solid rgba(0,212,255,0.35);display:flex;align-items:center;justify-content:center;color:var(--cyan)}
-.cv-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;margin-bottom:14px}
-.cv-toolbar-group{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-.cv-btn-sm{padding:8px 13px;border-radius:50px;font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);white-space:nowrap}
-.cv-btn-sm:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
-.cv-btn-sm.primary{background:linear-gradient(135deg,var(--cyan),var(--purple));border-color:transparent;color:#fff;box-shadow:0 4px 20px rgba(0,212,255,0.25)}
-.cv-btn-sm.primary:hover{box-shadow:0 6px 28px rgba(0,212,255,0.45);color:#fff}
-.cv-btn-sm.danger{border-color:rgba(247,37,133,0.3);color:#fda4af}
-.cv-btn-sm.danger:hover{border-color:var(--pink);background:rgba(247,37,133,0.12);color:#fff}
-.cv-viewer{background:#040914;border:1px solid var(--border);border-radius:16px;padding:16px;max-height:58vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(0,212,255,0.35) transparent}
-.cv-viewer.dragover{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,212,255,0.18)}
-.cv-pages{display:flex;flex-direction:column;gap:16px;align-items:center}
-.cv-page-wrap{width:100%;max-width:740px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
-.cv-page-wrap img{display:block;width:100%;height:auto}
-.cv-page-num{text-align:center;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);margin-top:6px}
-.cv-iframe{width:100%;height:58vh;border:none;border-radius:10px;background:#fff;display:block}
-.cv-loading{padding:48px 20px;text-align:center;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.84rem}
-.vid-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#040914;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:14px 0}
-.vid-frame-wrap iframe,.vid-frame-wrap video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid-url-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.vid-url-row input{flex:1;min-width:220px}
-@media(max-width:600px){
-  .modal-box.cv-wide{padding:20px 16px}
-  .cv-dropzone{padding:32px 16px}
-}
-
-/* RECRUITER AI ASSISTANT */
-.ik-chat-fab{position:fixed;bottom:24px;right:24px;z-index:1500;display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:50px;background:linear-gradient(135deg,var(--cyan),var(--purple));border:1px solid rgba(255,255,255,0.22);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:.86rem;font-weight:700;cursor:pointer;box-shadow:0 10px 34px rgba(0,212,255,0.32),0 4px 16px rgba(124,58,237,0.35);transition:transform .25s,box-shadow .25s}
-.ik-chat-fab:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 42px rgba(0,212,255,0.48)}
-.ik-chat-fab .fab-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s infinite}
-.ik-chat-box{position:fixed;bottom:84px;right:24px;width:396px;max-width:calc(100vw - 24px);height:520px;max-height:calc(100vh - 110px);z-index:1501;background:rgba(10,15,30,0.96);backdrop-filter:blur(22px);border:1px solid rgba(0,212,255,0.35);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,0.75);display:none;flex-direction:column;overflow:hidden}
-.ik-chat-box.open{display:flex;animation:fadeIn .22s ease}
-.ik-chat-head{padding:14px 16px;background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(124,58,237,0.16));border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ik-chat-id{display:flex;align-items:center;gap:10px;min-width:0}
-.ik-chat-av{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.82rem;flex-shrink:0;position:relative}
-.ik-chat-av::after{content:'';position:absolute;bottom:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:var(--green);border:2px solid #0a0f1e}
-.ik-chat-title{font-size:.9rem;font-weight:700;color:var(--text);line-height:1.2}
-.ik-chat-sub{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--cyan);margin-top:2px}
-.ik-chat-ctrl{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.ik-lang-pill{display:inline-flex;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:50px;padding:2px}
-.ik-lang-btn{border:none;background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;padding:3px 7px;border-radius:50px;cursor:pointer;transition:all .2s}
-.ik-lang-btn.active{background:var(--cyan);color:#020817}
-.ik-icon-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .2s}
-.ik-icon-btn:hover{border-color:var(--cyan);color:#fff}
-.ik-chat-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgba(0,212,255,0.3) transparent}
-.ik-msg{max-width:88%;padding:10px 13px;border-radius:15px;font-size:.83rem;line-height:1.55;word-wrap:break-word}
-.ik-msg.bot{align-self:flex-start;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-bottom-left-radius:4px;color:var(--text)}
-.ik-msg.user{align-self:flex-end;background:linear-gradient(135deg,rgba(0,212,255,0.24),rgba(124,58,237,0.32));border:1px solid rgba(0,212,255,0.35);border-bottom-right-radius:4px;color:#fff}
-.ik-msg b{color:var(--cyan)}
-.ik-msg-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.ik-act-btn{padding:5px 10px;border-radius:50px;border:1px solid rgba(0,212,255,0.35);background:rgba(0,212,255,0.1);color:var(--cyan);font-family:'Space Grotesk',sans-serif;font-size:.73rem;font-weight:600;cursor:pointer;transition:all .2s}
-.ik-act-btn:hover{background:var(--cyan);color:#020817}
-.ik-typing{display:inline-flex;gap:4px;padding:4px 2px}
-.ik-typing span{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:ikBounce .9s infinite ease-in-out}
-.ik-typing span:nth-child(2){animation-delay:.15s}
-.ik-typing span:nth-child(3){animation-delay:.3s}
-@keyframes ikBounce{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
-.ik-chat-chips{padding:8px 12px;border-top:1px solid var(--border);background:rgba(255,255,255,0.02);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.ik-chat-chips::-webkit-scrollbar{display:none}
-.ik-chip{flex-shrink:0;padding:5px 11px;border-radius:50px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.24);color:var(--cyan);font-size:.74rem;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
-.ik-chip:hover{background:var(--cyan);color:#020817}
-.ik-chat-foot{padding:10px 12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px;background:rgba(2,8,23,0.7)}
-.ik-chat-input{flex:1;background:rgba(255,255,255,0.04)!important;border:1px solid var(--border)!important;border-radius:50px!important;padding:9px 14px!important;font-size:.82rem!important;color:var(--text)!important}
-.ik-chat-input:focus{border-color:var(--cyan)!important;box-shadow:0 0 0 3px rgba(0,212,255,0.1)!important}
-.ik-chat-send{width:36px;height:36px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s}
-.ik-chat-send:hover{transform:scale(1.06)}
-@media(max-width:520px){
-  .ik-chat-fab{bottom:16px;right:16px;padding:11px 15px;font-size:.8rem}
-  .ik-chat-box{left:12px;right:12px;bottom:74px;width:auto;height:460px}
-}
-#cvPrintArea{display:none}
-@media print{
-  @page{margin:0;size:auto}
-  html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
-  body>*:not(#cvPrintArea){display:none!important}
-  #cvPrintArea{display:block!important;position:static!important;width:100%!important;margin:0!important;padding:0!important;background:#fff!important}
-  .cv-print-page{display:block!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:99.5vh!important;margin:0 auto!important;page-break-inside:avoid!important;break-inside:avoid!important;page-break-after:always!important;break-after:page!important}
-  .cv-print-page:last-child{page-break-after:auto!important;break-after:auto!important}
-}
 </style>
 </head>
-<body class="splash-lock">
-
-<!-- WELCOME SPLASH GATE + RED CINEMA CURTAIN & CIRCULAR QUESTIONS -->
-<div id="ikSplash" role="dialog" aria-modal="true" aria-label="Accueil Portfolio Ikram Elkarkadi">
-  <div class="ik-curtain left"></div>
-  <div class="ik-curtain right"></div>
-  <div class="ik-splash-stage">
-    <div class="ik-orbit-wrap">
-      <div class="ik-orbit-ring"></div>
-      <div class="ik-orbit-ring outer"></div>
-      <div class="ik-center-profile">
-        <div class="ik-sp-ring"><img src="assets/ikram-profile.jpg" alt="Ikram Elkarkadi"/></div>
-        <div class="ik-sp-name">Ikram Elkarkadi</div>
-        <div class="ik-sp-role">// Science des Données &amp; IA</div>
-      </div>
-      <div class="ik-q-node q0" id="ikQa0"><span class="ik-q-num">?</span><span>Qui est Ikram Elkarkadi ?</span></div>
-      <div class="ik-q-node q1" id="ikQa1"><span class="ik-q-num">?</span><span>Quel est son parcours ?</span></div>
-      <div class="ik-q-node q2" id="ikQa2"><span class="ik-q-num">?</span><span>Son stage Ménara Holding ?</span></div>
-      <div class="ik-q-node q3" id="ikQa3"><span class="ik-q-num">?</span><span>Ses projets IA &amp; ML ?</span></div>
-    </div>
-    <div class="ik-sp-foot">
-      <div class="ik-sp-bar-wrap">
-        <div class="ik-sp-status" id="ikSpStatus">Ouverture du rideau...</div>
-        <div class="ik-sp-bar"><div class="ik-sp-fill"></div></div>
-      </div>
-      <div class="ik-sp-btns">
-        <button type="button" class="btn-primary" style="padding:10px 20px;font-size:.84rem" onclick="enterPortfolio(true)">🔊 Voix + Entrer →</button>
-        <button type="button" class="ik-sp-skip" onclick="enterPortfolio(false)">Passer</button>
-      </div>
-    </div>
-  </div>
-</div>
+<body>
 
 <div id="progress-bar"></div>
 <div class="cursor" id="cursor"></div>
@@ -571,44 +284,32 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <nav id="navbar">
   <a href="#home" class="logo">IK.</a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#about">À propos</a></li>
-    <li><a href="#skills">Compétences</a></li>
-    <li><a href="#projects">Projets</a></li>
-    <li><a href="#experience">Parcours</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#datalab">Data Lab</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li class="mobile-cta-li"><a href="#contact" class="nav-cta" style="display:inline-block">Me Contacter</a></li>
   </ul>
   <div class="nav-actions">
-    <button class="cmd-btn" onclick="openCmd()">⌘ Menu Rapide <span class="cmd-kbd">Ctrl+K</span></button>
-    <a href="#contact" class="nav-cta">Me Contacter</a>
+    <button class="cmd-btn" onclick="openCmd()">⌘ Quick Menu <span class="cmd-kbd">Ctrl+K</span></button>
+    <a href="#contact" class="nav-cta">Hire Me</a>
   </div>
-  <button type="button" class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
 </nav>
 
-<main>
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-grid">
     <div>
-      <div class="hero-top-row">
-        <div class="hero-avatar"><img src="assets/ikram-profile.jpg" alt="Ikram Elkarkadi"/></div>
-        <div class="hero-badge"><div class="dot"></div>Disponible pour Collaborations &amp; Stages en Data Science</div>
-      </div>
+      <div class="hero-badge"><div class="dot"></div>Available for Data Science Collaborations & Internships</div>
       <h1 class="hero-title">Ikram<br/><span>Elkarkadi</span></h1>
-      <p class="hero-subtitle">// Licence en Science des Données (SD) · Maroc</p>
+      <p class="hero-subtitle">// Bachelor in Data Science · Morocco 🇲🇦</p>
       <div class="typewriter" id="typewriter"></div>
       <div class="hero-buttons">
-        <a href="#projects" class="btn-primary">Explorer les Projets ↓</a>
-        <button type="button" onclick="openCV()" class="btn-secondary" style="border-color:rgba(0,255,136,0.45);color:var(--green)">CV (PDF)</button>
-        <button type="button" onclick="openVideoModal()" class="btn-secondary" style="border-color:rgba(247,37,133,0.45);color:#f9a8d4">▶ Voir la Vidéo</button>
-        <a href="presenter.html" class="btn-secondary" style="border-color:rgba(0,212,255,0.45);color:var(--cyan)">Studio Pitch Vocal</a>
-        <a href="#datalab" class="btn-secondary">Simulateur ML</a>
-      </div>
-      <div class="hero-kpis">
-        <span class="hero-kpi green"><b>89%</b> Précision ML</span>
-        <span class="hero-kpi"><b>-40%</b> Latence SQL (Ménara)</span>
-        <span class="hero-kpi"><b>Licence SD</b> 2026–2027</span>
+        <a href="#projects" class="btn-primary">Explore Projects ↓</a>
+        <a href="presenter.html" class="btn-secondary" style="border-color:rgba(0,212,255,0.45);color:var(--cyan)">🎙️ Voice Pitch Studio</a>
+        <a href="#datalab" class="btn-secondary">Try ML Simulator ⚡</a>
       </div>
     </div>
 
@@ -624,7 +325,7 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
       </div>
       <div class="terminal-body" id="termBody">
         <div class="terminal-line"><span class="term-prompt">ikram@data:~$</span> <span class="term-cmd">python train_model.py</span></div>
-        <div class="term-out">[EDA] Dataset Étudiants UCI chargé (649 lignes, 33 colonnes)<br/>[ML] Précision RandomForest : <b style="color:var(--green)">89.0%</b> | F1 : 0.88<br/>Cliquez sur une commande ci-dessous ou tapez <b>help</b>.</div>
+        <div class="term-out">[EDA] UCI Student Dataset loaded (649 rows, 33 cols)<br/>[ML] RandomForest Accuracy: <b style="color:var(--green)">89.0%</b> | F1: 0.88<br/>Click a data command below or type <b>help</b>.</div>
       </div>
       <div class="terminal-chips">
         <button class="term-chip" onclick="runTerm('dataset')">dataset</button>
@@ -632,13 +333,11 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
         <button class="term-chip" onclick="runTerm('models')">models</button>
         <button class="term-chip" onclick="runTerm('pipeline')">pipeline</button>
         <button class="term-chip" onclick="runTerm('whoami')">whoami</button>
-        <button class="term-chip" onclick="runTerm('menara')">menara</button>
-        <button class="term-chip" onclick="runTerm('cv')">cv</button>
         <button class="term-chip" onclick="runTerm('clear')">clear</button>
       </div>
       <div class="terminal-input-row">
         <span class="term-prompt" style="font-family:'JetBrains Mono',monospace;font-size:.82rem">$</span>
-        <input class="terminal-input" id="termInput" placeholder="Essayez : dataset, eda, models, whoami..." onkeydown="if(event.key==='Enter'){runTerm(this.value);this.value=''}"/>
+        <input class="terminal-input" id="termInput" placeholder="Try: dataset, eda, models, pipeline..." onkeydown="if(event.key==='Enter'){runTerm(this.value);this.value=''}"/>
       </div>
     </div>
   </div>
@@ -651,92 +350,91 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
       <div class="reveal">
         <div class="about-card">
           <div class="avatar-ring">
-            <img src="assets/ikram-profile.jpg" alt="Ikram Elkarkadi" class="avatar-photo"/>
-            <div class="avatar-status" title="Disponible pour des collaborations en Data Science"></div>
+            <svg width="82" height="82" viewBox="0 0 82 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="41" cy="41" r="37" stroke="url(#avGrad)" stroke-width="2" stroke-dasharray="6 4"/>
+              <circle cx="41" cy="41" r="29" fill="#070B19" stroke="#38BDF8" stroke-opacity="0.35"/>
+              <text x="41" y="48" text-anchor="middle" fill="url(#avGrad)" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="800" letter-spacing="-1">IE</text>
+              <defs><linearGradient id="avGrad" x1="0" y1="0" x2="82" y2="82"><stop offset="0%" stop-color="#00D4FF"/><stop offset="100%" stop-color="#A855F7"/></linearGradient></defs>
+            </svg>
+            <div class="avatar-status" title="Available for Data Science Collaborations"></div>
           </div>
           <div class="about-name">Ikram Elkarkadi</div>
-          <div class="about-role">// Data Science &amp; Ingénierie IA</div>
-          <div class="info-item"><div class="info-left"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Kelaâ des Sraghna, Maroc</span></div></div>
-          <div class="info-item"><div class="info-left"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>EST · Université Cadi Ayyad</span></div></div>
-          <div class="info-item"><div class="info-left"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Ex-Stagiaire @ Ménara Holding</span></div></div>
+          <div class="about-role">// Data Science &amp; AI Engineer</div>
+          <div class="info-item"><div class="info-left"><span>📍</span><span>Kelaâ des Sraghna, Morocco</span></div></div>
+          <div class="info-item"><div class="info-left"><span>🎓</span><span>EST · Université Cadi Ayyad</span></div></div>
+          <div class="info-item"><div class="info-left"><span>💼</span><span>Ex-Intern @ Ménara Holding</span></div></div>
           <div class="info-item">
-            <div class="info-left"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>ikramelkarkadi@gmail.com</span></div>
-            <button class="copy-mini" onclick="copyText('ikramelkarkadi@gmail.com','Email copié !')">Copier</button>
+            <div class="info-left"><span>📧</span><span>ikramelkarkadi@gmail.com</span></div>
+            <button class="copy-mini" onclick="copyText('ikramelkarkadi@gmail.com','Email copied!')">Copy</button>
           </div>
         </div>
         <div class="stats-row">
-          <div class="stat-box"><div class="stat-num" data-target="3" data-suffix="+">0</div><div class="stat-label">Projets Clés</div></div>
-          <div class="stat-box"><div class="stat-num" data-target="2" data-suffix="">0</div><div class="stat-label">Diplômes</div></div>
-          <div class="stat-box"><div class="stat-num" data-target="89" data-suffix="%">0</div><div class="stat-label">Précision ML Max</div></div>
+          <div class="stat-box"><div class="stat-num" data-target="3">0</div><div class="stat-label">Core Projects</div></div>
+          <div class="stat-box"><div class="stat-num" data-target="2">0</div><div class="stat-label">Degrees</div></div>
+          <div class="stat-box"><div class="stat-num" data-target="89">0</div><div class="stat-label">Best ML Acc %</div></div>
         </div>
       </div>
       <div class="about-text reveal">
-        <div class="section-label">À propos</div>
-        <h2 class="section-title" style="margin-bottom:24px">Transformer les Données Brutes en <span>Décisions Stratégiques</span></h2>
+        <div class="section-label">About Me</div>
+        <h2 class="section-title" style="margin-bottom:24px">Turning Raw Data into <span>Actionable Insights</span></h2>
         <div class="about-tabs">
-          <button class="about-tab active" onclick="switchAbout(0,this)">Vue d'ensemble</button>
-          <button class="about-tab" onclick="switchAbout(1,this)">ML &amp; Recherche</button>
-          <button class="about-tab" onclick="switchAbout(2,this)">Ingénierie &amp; BI</button>
+          <button class="about-tab active" onclick="switchAbout(0,this)">🎯 Overview</button>
+          <button class="about-tab" onclick="switchAbout(1,this)">🤖 ML &amp; Research</button>
+          <button class="about-tab" onclick="switchAbout(2,this)">⚡ Engineering &amp; BI</button>
         </div>
         <div class="about-panel active" id="aboutP0">
           <div class="bento-grid">
             <div class="bento-card">
-              <div class="bento-tag">Diplôme en cours</div>
-              <div class="bento-title">Licence / Bachelor en Science des Données (SD)</div>
-              <p class="bento-desc">EST Kelaâ des Sraghna · Université Cadi Ayyad (2026 – 2027)</p>
+              <div class="bento-tag">🎓 Current Degree</div>
+              <div class="bento-title">Bachelor in Data Science (SD)</div>
+              <p class="bento-desc">EST Kelaâ des Sraghna · Université Cadi Ayyad (2024–Present)</p>
             </div>
             <div class="bento-card">
-              <div class="bento-tag">Diplôme obtenu</div>
-              <div class="bento-title">DUT en Ingénierie des Données</div>
-              <p class="bento-desc">EST Kelaâ des Sraghna · Bases de données, Algorithmes, Systèmes &amp; Génie Logiciel (2024 – 2026)</p>
+              <div class="bento-tag">🏛️ Foundation</div>
+              <div class="bento-title">DUT in Data Engineering</div>
+              <p class="bento-desc">Databases, Algorithms, Software &amp; Data Systems (2022–2024)</p>
             </div>
             <div class="bento-card full">
-              <div class="bento-tag">Valeur Ajoutée</div>
-              <div class="bento-title">Allier Data Analytics, Machine Learning &amp; Business Intelligence Full-Stack</div>
-              <p class="bento-desc">Transformer des jeux de données bruts en modèles prédictifs fiables et en tableaux de bord interactifs pour guider la prise de décision.</p>
-            </div>
-            <div class="bento-card full">
-              <div class="bento-tag">Langues</div>
-              <div class="bento-title">Arabe (Maternel) · Français (Courant) · Anglais (Professionnel)</div>
-              <p class="bento-desc">Communication technique et rédaction de rapports analytiques dans un environnement multilingue.</p>
+              <div class="bento-tag">⚡ Value Proposition</div>
+              <div class="bento-title">Bridging Data Analytics, Machine Learning &amp; Full-Stack BI</div>
+              <p class="bento-desc">Transforming raw datasets into predictive models and real-time interactive dashboards that drive strategic decisions.</p>
             </div>
           </div>
         </div>
         <div class="about-panel" id="aboutP1">
           <div class="bento-grid">
             <div class="bento-card">
-              <div class="bento-tag">Meilleur Modèle</div>
-              <div class="bento-title">Random Forest Classifier</div>
-              <p class="bento-desc">Modélisation prédictive &amp; EDA sur le dataset UCI Student Performance</p>
-              <div class="bento-metric">89.0% Précision</div>
+              <div class="bento-tag">🤖 Best Classifier</div>
+              <div class="bento-title">Random Forest Model</div>
+              <p class="bento-desc">UCI Student Performance predictive modeling &amp; EDA</p>
+              <div class="bento-metric">89.0% Accuracy</div>
             </div>
             <div class="bento-card">
-              <div class="bento-tag">Outils Principaux</div>
+              <div class="bento-tag">📊 Core Toolkit</div>
               <div class="bento-title">Python · Scikit-learn · Pandas</div>
-              <p class="bento-desc">Feature engineering, validation croisée &amp; visualisation Seaborn</p>
-              <div class="bento-metric">5 Modèles ML</div>
+              <p class="bento-desc">Feature engineering, cross-validation &amp; Seaborn visualization</p>
+              <div class="bento-metric">5 ML Models</div>
             </div>
           </div>
         </div>
         <div class="about-panel" id="aboutP2">
           <div class="bento-grid">
             <div class="bento-card">
-              <div class="bento-tag">Stage en Entreprise</div>
+              <div class="bento-tag">🏢 Industry Internship</div>
               <div class="bento-title">Ménara Holding · Marrakech</div>
-              <p class="bento-desc">Conception et développement d'une plateforme web immobilière BI</p>
-              <div class="bento-metric">-40% Latence SQL</div>
+              <p class="bento-desc">Engineered Ménara Holding real estate BI web platform</p>
+              <div class="bento-metric">-40% SQL Latency</div>
             </div>
             <div class="bento-card">
-              <div class="bento-tag">BI Full-Stack</div>
+              <div class="bento-tag">🌐 Full-Stack BI</div>
               <div class="bento-title">Laravel · MySQL · Chart.js</div>
-              <p class="bento-desc">Connexion de bases relationnelles à des tableaux de bord KPI en temps réel</p>
-              <div class="bento-metric">KPIs Temps Réel</div>
+              <p class="bento-desc">Connected relational databases to live executive KPI dashboards</p>
+              <div class="bento-metric">Real-Time KPIs</div>
             </div>
           </div>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
-          <button onclick="openCV()" class="btn-primary" style="padding:11px 24px;font-size:.86rem">Voir / Imprimer CV (PDF)</button>
-          <button type="button" onclick="openVideoModal()" class="btn-secondary" style="padding:10px 22px;font-size:.85rem;border-color:rgba(247,37,133,0.45);color:#f9a8d4">▶ Voir la Vidéo</button>
+          <button onclick="openCV()" class="btn-primary" style="padding:11px 24px;font-size:.86rem">View / Print CV 📄</button>
           <a href="https://linkedin.com/in/ikram-elkarkadi/" target="_blank" class="btn-secondary" style="padding:10px 22px;font-size:.85rem">LinkedIn ↗</a>
           <a href="https://github.com/Ikram-Elkarkadi" target="_blank" class="btn-secondary" style="padding:10px 22px;font-size:.85rem">GitHub ↗</a>
         </div>
@@ -749,44 +447,44 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <section id="skills" class="skills-bg">
   <div class="container">
     <div style="text-align:center;margin-bottom:30px" class="reveal">
-      <div class="section-label">Stack Technique</div>
-      <h2 class="section-title" style="margin-bottom:20px">Matrice de <span>Compétences</span></h2>
+      <div class="section-label">Tech Stack</div>
+      <h2 class="section-title" style="margin-bottom:20px">Interactive <span>Skills Matrix</span></h2>
     </div>
     <div class="filter-tabs">
-      <button class="filter-tab active" onclick="filterSkills('all',this)">Tout</button>
-      <button class="filter-tab" onclick="filterSkills('lang',this)">Langages</button>
+      <button class="filter-tab active" onclick="filterSkills('all',this)">All Stack</button>
+      <button class="filter-tab" onclick="filterSkills('lang',this)">Languages</button>
       <button class="filter-tab" onclick="filterSkills('ml',this)">Machine Learning</button>
-      <button class="filter-tab" onclick="filterSkills('data',this)">Big Data &amp; BDD</button>
-      <button class="filter-tab" onclick="filterSkills('web',this)">Web &amp; Outils</button>
+      <button class="filter-tab" onclick="filterSkills('data',this)">Big Data & BI</button>
+      <button class="filter-tab" onclick="filterSkills('web',this)">Web & Dev</button>
     </div>
     <div class="skills-grid">
       <div class="skill-category reveal" data-cat="lang">
-        <div class="skill-cat-title"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Langages</div>
-        <div class="skill-item" onclick="toast('Python : Utilisé dans l\'analyse prédictive ML & l\'automatisation')"><div class="skill-info"><span>Python</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-item" onclick="toast('SQL : Requêtes optimisées chez Ménara Holding (-40% temps de chargement)')"><div class="skill-info"><span>SQL</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
-        <div class="skill-item" onclick="toast('R : Modélisation statistique et analyse exploratoire')"><div class="skill-info"><span>R</span><span>70%</span></div><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
-        <div class="skill-item" onclick="toast('JavaScript : Graphiques interactifs et interfaces web')"><div class="skill-info"><span>JavaScript</span><span>65%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+        <div class="skill-cat-title"><span>🐍</span>Languages</div>
+        <div class="skill-item" onclick="toast('Python: Used in Student Performance ML & Automation')"><div class="skill-info"><span>Python</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item" onclick="toast('SQL: Optimized queries at Ménara Holding (-40% load time)')"><div class="skill-info"><span>SQL</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item" onclick="toast('R: Statistical modeling & exploratory analysis')"><div class="skill-info"><span>R</span><span>70%</span></div><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+        <div class="skill-item" onclick="toast('JavaScript: Interactive charts & web apps')"><div class="skill-info"><span>JavaScript</span><span>65%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
       </div>
       <div class="skill-category reveal" data-cat="ml">
-        <div class="skill-cat-title"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>Machine Learning</div>
-        <div class="skill-item" onclick="toast('Scikit-learn : Random Forest, SVM, Arbres de décision')"><div class="skill-info"><span>Scikit-learn</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
-        <div class="skill-item" onclick="toast('Pandas & NumPy : Nettoyage de données & feature engineering')"><div class="skill-info"><span>Pandas / NumPy</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
-        <div class="skill-item" onclick="toast('Matplotlib & Seaborn : EDA & graphiques statistiques')"><div class="skill-info"><span>Matplotlib / Seaborn</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
-        <div class="skill-item" onclick="toast('TensorFlow : Fondamentaux des réseaux de neurones')"><div class="skill-info"><span>TensorFlow</span><span>60%</span></div><div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div></div>
+        <div class="skill-cat-title"><span>🤖</span>Machine Learning</div>
+        <div class="skill-item" onclick="toast('Scikit-learn: Random Forest, SVM, Decision Trees')"><div class="skill-info"><span>Scikit-learn</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item" onclick="toast('Pandas & NumPy: Data cleaning & feature engineering')"><div class="skill-info"><span>Pandas / NumPy</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+        <div class="skill-item" onclick="toast('Matplotlib & Seaborn: EDA & statistical plots')"><div class="skill-info"><span>Matplotlib / Seaborn</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item" onclick="toast('TensorFlow: Neural network foundations')"><div class="skill-info"><span>TensorFlow</span><span>60%</span></div><div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div></div>
       </div>
       <div class="skill-category reveal" data-cat="data">
-        <div class="skill-cat-title"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>Big Data &amp; Bases de Données</div>
-        <div class="skill-item" onclick="toast('MySQL / PostgreSQL : Conception relationnelle & optimisation')"><div class="skill-info"><span>MySQL / PostgreSQL</span><span>82%</span></div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
-        <div class="skill-item" onclick="toast('MongoDB : Pipelines NoSQL orientés documents')"><div class="skill-info"><span>MongoDB</span><span>72%</span></div><div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div></div>
-        <div class="skill-item" onclick="toast('Hadoop / Spark : Traitement distribué de données massives')"><div class="skill-info"><span>Hadoop / Spark</span><span>65%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
-        <div class="skill-item" onclick="toast('Power BI / Tableau : Tableaux de bord décisionnels')"><div class="skill-info"><span>Power BI / Tableau</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+        <div class="skill-cat-title"><span>🗄️</span>Big Data & Databases</div>
+        <div class="skill-item" onclick="toast('MySQL / PostgreSQL: Relational schema design & tuning')"><div class="skill-info"><span>MySQL / PostgreSQL</span><span>82%</span></div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+        <div class="skill-item" onclick="toast('MongoDB: Document-oriented NoSQL pipelines')"><div class="skill-info"><span>MongoDB</span><span>72%</span></div><div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div></div>
+        <div class="skill-item" onclick="toast('Hadoop / Spark: Distributed big data processing')"><div class="skill-info"><span>Hadoop / Spark</span><span>65%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+        <div class="skill-item" onclick="toast('Power BI / Tableau: Executive BI dashboards')"><div class="skill-info"><span>Power BI / Tableau</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
       </div>
       <div class="skill-category reveal" data-cat="web">
-        <div class="skill-cat-title"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Web &amp; Outils</div>
-        <div class="skill-item" onclick="toast('PHP / Laravel : Développement backend chez Ménara Holding')"><div class="skill-info"><span>PHP / Laravel</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
-        <div class="skill-item" onclick="toast('HTML / CSS : Interfaces modernes et responsives')"><div class="skill-info"><span>HTML / CSS</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
-        <div class="skill-item" onclick="toast('Git / GitHub : Gestion de versions & collaboration')"><div class="skill-info"><span>Git / GitHub</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
-        <div class="skill-item" onclick="toast('Jupyter / VS Code : Prototypage rapide en Data Science')"><div class="skill-info"><span>Jupyter / VS Code</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-cat-title"><span>🌐</span>Web & Tools</div>
+        <div class="skill-item" onclick="toast('PHP / Laravel: Built Ménara Holding backend')"><div class="skill-info"><span>PHP / Laravel</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+        <div class="skill-item" onclick="toast('HTML / CSS: Responsive UI & modern interfaces')"><div class="skill-info"><span>HTML / CSS</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+        <div class="skill-item" onclick="toast('Git / GitHub: Version control & collaboration')"><div class="skill-info"><span>Git / GitHub</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item" onclick="toast('Jupyter / VS Code: Rapid data prototyping')"><div class="skill-info"><span>Jupyter / VS Code</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
       </div>
     </div>
   </div>
@@ -797,13 +495,16 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
   <div class="container">
     <div style="text-align:center;margin-bottom:30px" class="reveal">
       <div class="section-label">Portfolio</div>
-      <h2 class="section-title" style="margin-bottom:20px">Projets <span>Phares</span></h2>
+      <h2 class="section-title" style="margin-bottom:20px">Featured <span>Projects</span></h2>
     </div>
-    <div class="filter-tabs" style="margin-bottom:34px">
-      <button class="filter-tab active" onclick="filterProjects('all',this)">Tous les Projets</button>
-      <button class="filter-tab" onclick="filterProjects('ml',this)">Data Science &amp; ML</button>
-      <button class="filter-tab" onclick="filterProjects('web',this)">Web Full-Stack</button>
-      <button class="filter-tab" onclick="filterProjects('auto',this)">Automatisation</button>
+    <div class="filter-tabs" style="margin-bottom:20px">
+      <button class="filter-tab active" onclick="filterProjects('all',this)">All Projects</button>
+      <button class="filter-tab" onclick="filterProjects('ml',this)">Data Science & ML</button>
+      <button class="filter-tab" onclick="filterProjects('web',this)">Full-Stack Web</button>
+      <button class="filter-tab" onclick="filterProjects('auto',this)">Automation</button>
+    </div>
+    <div style="text-align:center;margin-bottom:34px">
+      <a href="admin.html#projects" class="copy-mini" style="text-decoration:none;padding:7px 16px;font-size:.78rem;display:inline-flex;align-items:center;gap:6px">📸 Manage Project Photos &amp; Info →</a>
     </div>
     <div class="projects-grid" id="projectsGrid"></div>
   </div>
@@ -812,42 +513,36 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <!-- EXPERIENCE -->
 <section id="experience" class="experience-bg">
   <div class="container">
-    <div class="reveal" style="margin-bottom:36px">
-      <div class="section-label">Parcours</div>
-      <h2 class="section-title" style="margin-bottom:10px">Formation &amp; <span>Expérience</span></h2>
-      <p style="color:var(--muted);font-size:.9rem">Cliquez sur une étape de la frise pour explorer les réalisations, chiffres clés et aperçus visuels :</p>
+    <div class="reveal" style="margin-bottom:45px">
+      <div class="section-label">Journey</div>
+      <h2 class="section-title">Education & <span>Experience</span></h2>
     </div>
-
-    <div class="exp-stepper reveal" id="expStepper">
-      <button type="button" class="exp-step" onclick="selectExp(0)">
-        <div class="exp-step-top">
-          <span class="exp-step-num">01 · 2024 – 2026</span>
-          <span class="timeline-badge done">DIPLÔME</span>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2024 — Present</div>
+        <div class="timeline-title">Bachelor in Data Science (SD)</div>
+        <div class="timeline-company">EST Kelaâ des Sraghna · Université Cadi Ayyad, Morocco</div>
+        <div class="timeline-desc">Advanced studies in data science methodologies, machine learning algorithms, big data engineering, and statistical modeling.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">Summer 2024</div>
+        <div class="timeline-title">Data & Web Developer Intern</div>
+        <div class="timeline-company">Ménara Holding · Marrakech, Morocco</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Designed and built a full-stack real estate web application (Ménara Holding)</li>
+            <li>Integrated interactive analytics dashboards for business intelligence reporting</li>
+            <li>Optimized SQL database queries, reducing load time by 40%</li>
+          </ul>
         </div>
-        <div class="exp-step-title">DUT Ingénierie des Données</div>
-        <div class="exp-step-sub">EST Kelaâ des Sraghna · UCA</div>
-      </button>
-
-      <button type="button" class="exp-step" onclick="selectExp(1)">
-        <div class="exp-step-top">
-          <span class="exp-step-num">02 · JUIN 2026</span>
-          <span class="timeline-badge pro">STAGE PRO</span>
-        </div>
-        <div class="exp-step-title">Stagiaire Data &amp; Web BI</div>
-        <div class="exp-step-sub">Ménara Holding · Marrakech</div>
-      </button>
-
-      <button type="button" class="exp-step active" onclick="selectExp(2)">
-        <div class="exp-step-top">
-          <span class="exp-step-num">03 · 2026 – 2027</span>
-          <span class="timeline-badge live"><span class="pulse-dot"></span>EN COURS</span>
-        </div>
-        <div class="exp-step-title">Licence Science des Données</div>
-        <div class="exp-step-sub">EST Kelaâ des Sraghna · UCA</div>
-      </button>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2022 — 2024</div>
+        <div class="timeline-title">DUT in Data Engineering</div>
+        <div class="timeline-company">EST Kelaâ des Sraghna · Université Cadi Ayyad, Morocco</div>
+        <div class="timeline-desc">Foundational studies in databases, software engineering, algorithms, networks, and data systems.</div>
+      </div>
     </div>
-
-    <div class="exp-stage reveal" id="expStage"></div>
   </div>
 </section>
 
@@ -855,98 +550,84 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <section id="datalab">
   <div class="container">
     <div style="text-align:center;margin-bottom:45px" class="reveal">
-      <div class="section-label">Laboratoire Interactif</div>
-      <h2 class="section-title">Data Lab &amp; <span>Simulateur ML en Direct</span></h2>
+      <div class="section-label">Interactive Sandbox</div>
+      <h2 class="section-title">Data Lab & <span>Live ML Simulator</span></h2>
     </div>
 
     <!-- LIVE PREDICTOR -->
     <div class="simulator-card reveal">
       <div class="sim-grid">
         <div>
-          <h3 style="font-size:1.25rem;margin-bottom:8px">Prédicteur de Note Finale en Direct</h3>
-          <p style="color:var(--muted);font-size:.86rem;margin-bottom:22px">Déplacez les curseurs pour simuler l'impact des habitudes d'étude sur la note finale prédite (inspiré de mon projet UCI Student Performance) :</p>
+          <h3 style="font-size:1.25rem;margin-bottom:8px">🎯 Live Student Grade Predictor</h3>
+          <p style="color:var(--muted);font-size:.86rem;margin-bottom:22px">Move the sliders to simulate how study habits affect predicted final grade (inspired by my UCI Student Performance project):</p>
           <div class="slider-group">
-            <div class="slider-head"><span>Heures d'étude / semaine</span><span class="slider-val" id="valStudy">6h / sem.</span></div>
+            <div class="slider-head"><span>📚 Weekly Study Hours</span><span class="slider-val" id="valStudy">6h / week</span></div>
             <input type="range" min="1" max="15" value="6" id="slStudy" oninput="updateSim()"/>
           </div>
           <div class="slider-group">
-            <div class="slider-head"><span>Note précédente (G1)</span><span class="slider-val" id="valG1">14 / 20</span></div>
+            <div class="slider-head"><span>📝 Prior Grade (G1)</span><span class="slider-val" id="valG1">14 / 20</span></div>
             <input type="range" min="4" max="20" value="14" id="slG1" oninput="updateSim()"/>
           </div>
           <div class="slider-group">
-            <div class="slider-head"><span>Absences</span><span class="slider-val" id="valAbs">2 jours</span></div>
+            <div class="slider-head"><span>🏫 Absences</span><span class="slider-val" id="valAbs">2 days</span></div>
             <input type="range" min="0" max="20" value="2" id="slAbs" oninput="updateSim()"/>
           </div>
         </div>
         <div class="sim-output">
-          <div style="font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px">Score Final Prédit</div>
+          <div style="font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px">Predicted Final Score</div>
           <div class="sim-score" id="simScore">15.1</div>
-          <div style="color:var(--muted);font-size:.85rem">sur 20.0</div>
-          <div class="sim-grade-badge" id="simBadge">Mention B · Très Bon Niveau</div>
+          <div style="color:var(--muted);font-size:.85rem">out of 20.0</div>
+          <div class="sim-grade-badge" id="simBadge">Grade B · Strong Performance</div>
         </div>
       </div>
     </div>
 
-    <!-- INTERACTIVE ML PIPELINE VISUALIZER -->
-    <div class="pipeline-card reveal">
-      <div class="pipeline-top">
+    <!-- LIVE CSV DATA EXPLORER -->
+    <div class="simulator-card reveal" style="border-color:rgba(124,58,237,0.3)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
         <div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px">Architecture ML · Zéro Donnée Exposée</div>
-          <h3 style="font-size:1.25rem;margin:0">Pipeline d'Entraînement Random Forest <span style="color:var(--green)">(89% Précision)</span></h3>
+          <h3 style="font-size:1.2rem;margin-bottom:4px">📂 Live CSV Data Explorer (In-Browser EDA)</h3>
+          <p style="color:var(--muted);font-size:.84rem">Upload any <code>.csv</code> file or load a sample dataset to inspect shape, missing values, stats &amp; auto-chart.</p>
         </div>
-        <button class="btn-primary" id="pipePlayBtn" onclick="playPipeline()" style="padding:10px 20px;font-size:.82rem">▶ Simuler l'Entraînement</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="chart-toggle" onclick="loadSampleCSV()">⚡ Load Sample Dataset</button>
+          <label class="chart-toggle" style="cursor:pointer">📤 Upload CSV<input type="file" accept=".csv" style="display:none" onchange="handleCSVUpload(this)"/></label>
+        </div>
       </div>
-      <div class="pipeline-steps" id="pipeSteps">
-        <button type="button" class="pipe-step active" onclick="selectPipe(0)">
-          <div class="pipe-num"><span>01</span><span>Cleaning</span></div>
-          <div class="pipe-name">Nettoyage des Données</div>
-          <div class="pipe-sub">Doublons &amp; Encodage</div>
-        </button>
-        <button type="button" class="pipe-step" onclick="selectPipe(1)">
-          <div class="pipe-num"><span>02</span><span>Features</span></div>
-          <div class="pipe-name">Feature Engineering</div>
-          <div class="pipe-sub">Sélection &amp; Scaling</div>
-        </button>
-        <button type="button" class="pipe-step" onclick="selectPipe(2)">
-          <div class="pipe-num"><span>03</span><span>Split &amp; CV</span></div>
-          <div class="pipe-name">Validation Croisée</div>
-          <div class="pipe-sub">80/20 · 5-Fold CV</div>
-        </button>
-        <button type="button" class="pipe-step" onclick="selectPipe(3)">
-          <div class="pipe-num"><span>04</span><span>Training</span></div>
-          <div class="pipe-name">Random Forest</div>
-          <div class="pipe-sub">100 Arbres (Bagging)</div>
-        </button>
-        <button type="button" class="pipe-step" onclick="selectPipe(4)">
-          <div class="pipe-num"><span>05</span><span>Score</span></div>
-          <div class="pipe-name">Évaluation Finale</div>
-          <div class="pipe-sub">89.0% Accuracy</div>
-        </button>
+      <div id="csvStatsRow" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px">
+        <div class="stat-box" style="padding:12px"><div class="stat-num" id="csvRows" style="font-size:1.35rem">—</div><div class="stat-label">Rows</div></div>
+        <div class="stat-box" style="padding:12px"><div class="stat-num" id="csvCols" style="font-size:1.35rem">—</div><div class="stat-label">Columns</div></div>
+        <div class="stat-box" style="padding:12px"><div class="stat-num" id="csvNulls" style="font-size:1.35rem">—</div><div class="stat-label">Missing Cells</div></div>
+        <div class="stat-box" style="padding:12px"><div class="stat-num" id="csvMean" style="font-size:1.35rem">—</div><div class="stat-label">Column Mean</div></div>
       </div>
-      <div class="pipe-detail" id="pipeDetail"></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+        <span style="font-size:.82rem;color:var(--muted)">Visualize Column:</span>
+        <select id="csvColSelect" onchange="renderCSVChart()" style="max-width:240px;padding:7px 12px;font-size:.82rem"></select>
+      </div>
+      <canvas id="csvChart" height="110"></canvas>
     </div>
 
     <div class="charts-grid reveal">
       <div class="chart-card">
         <div class="chart-header">
-          <div class="chart-title">Distribution des Notes</div>
-          <button class="chart-toggle" onclick="toggleDataset()">Changer de Cohorte ↻</button>
+          <div class="chart-title">📊 Grade Distribution</div>
+          <button class="chart-toggle" onclick="toggleDataset()">Switch Cohort ↻</button>
         </div>
         <canvas id="chart1" height="210"></canvas>
       </div>
       <div class="chart-card">
         <div class="chart-header">
-          <div class="chart-title">Modèles ML — Précision %</div>
-          <span style="font-size:.74rem;color:var(--green);font-family:'JetBrains Mono',monospace">Meilleur : RF (89%)</span>
+          <div class="chart-title">🤖 ML Models — Accuracy %</div>
+          <span style="font-size:.74rem;color:var(--green);font-family:'JetBrains Mono',monospace">Best: RF (89%)</span>
         </div>
         <canvas id="chart2" height="210"></canvas>
       </div>
       <div class="chart-card">
-        <div class="chart-header"><div class="chart-title">Radar de Compétences</div></div>
+        <div class="chart-header"><div class="chart-title">📈 Skills Proficiency Radar</div></div>
         <canvas id="chart3" height="210"></canvas>
       </div>
       <div class="chart-card">
-        <div class="chart-header"><div class="chart-title">Heures d'Étude vs Trajectoire Prédite</div></div>
+        <div class="chart-header"><div class="chart-title">📅 Study Hours vs Predicted Trajectory</div></div>
         <canvas id="chart4" height="210"></canvas>
       </div>
     </div>
@@ -957,61 +638,81 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <section id="contact" class="contact-bg">
   <div class="container">
     <div style="text-align:center;margin-bottom:50px" class="reveal">
-      <div class="section-label">Contact</div>
-      <h2 class="section-title">Travaillons <span>Ensemble</span></h2>
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's <span>Collaborate</span></h2>
     </div>
     <div class="contact-wrapper">
       <div class="reveal">
-        <h3 style="font-size:1.45rem;margin-bottom:14px">Ouverte aux Opportunités</h3>
-        <p style="color:var(--muted);line-height:1.8;font-size:.93rem">Que ce soit pour collaborer sur un projet Data Science / ML, discuter d'un stage ou échanger — n'hésitez pas à m'écrire !</p>
+        <h3 style="font-size:1.45rem;margin-bottom:14px">Open to Opportunities</h3>
+        <p style="color:var(--muted);line-height:1.8;font-size:.93rem">Whether you want to collaborate on a Data Science / ML project, discuss an internship, or connect — send a message anytime!</p>
         <div class="contact-links">
-          <a href="mailto:ikramelkarkadi@gmail.com" class="contact-link-item"><div class="contact-link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><span>ikramelkarkadi@gmail.com</span></a>
-          <a href="https://linkedin.com/in/ikram-elkarkadi/" target="_blank" class="contact-link-item"><div class="contact-link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div><span>linkedin.com/in/ikram-elkarkadi</span></a>
-          <a href="https://github.com/Ikram-Elkarkadi" target="_blank" class="contact-link-item"><div class="contact-link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></div><span>github.com/Ikram-Elkarkadi</span></a>
+          <a href="mailto:ikramelkarkadi@gmail.com" class="contact-link-item"><div class="contact-link-icon">📧</div><span>ikramelkarkadi@gmail.com</span></a>
+          <a href="https://linkedin.com/in/ikram-elkarkadi/" target="_blank" class="contact-link-item"><div class="contact-link-icon">💼</div><span>linkedin.com/in/ikram-elkarkadi</span></a>
+          <a href="https://github.com/Ikram-Elkarkadi" target="_blank" class="contact-link-item"><div class="contact-link-icon">⬡</div><span>github.com/Ikram-Elkarkadi</span></a>
         </div>
       </div>
       <div class="reveal">
-        <form class="contact-form" id="contactForm" onsubmit="event.preventDefault();sendMessage()" novalidate>
-          <input type="text" id="fhoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off"/>
+        <div class="contact-form">
           <div class="form-row">
-            <div class="form-group"><label for="fname">Votre Nom</label><input type="text" id="fname" placeholder="Nom Prénom"/></div>
-            <div class="form-group"><label for="femail">Email</label><input type="email" id="femail" placeholder="vous@exemple.com"/></div>
+            <div class="form-group"><label>Your Name</label><input type="text" id="fname" placeholder="Name Surname"/></div>
+            <div class="form-group"><label>Email</label><input type="email" id="femail" placeholder="you@example.com"/></div>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="fsubject">Objet</label>
-              <select id="fsubject">
-                <option value="Collaboration">Collaboration sur un Projet</option>
-                <option value="Stage / Emploi">Opportunité de Stage / Emploi</option>
-                <option value="Recherche">Partenariat de Recherche</option>
-                <option value="Général">Demande Générale</option>
-              </select>
-            </div>
-            <div class="form-group"><label for="forg">Organisation (optionnel)</label><input type="text" id="forg" placeholder="Entreprise / Université"/></div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select id="fsubject">
+              <option value="Collaboration">Collaboration on a Project</option>
+              <option value="Internship">Internship / Job Opportunity</option>
+              <option value="Research">Research Partnership</option>
+              <option value="General">General Inquiry</option>
+            </select>
           </div>
-          <div class="form-group"><label for="fmessage">Message</label><textarea id="fmessage" placeholder="Parlez-moi de votre projet ou opportunité..."></textarea></div>
-          <button type="submit" class="btn-submit" id="fsubmitBtn">Envoyer le Message →</button>
-          <div class="contact-status" id="contactStatus" role="status" aria-live="polite"></div>
-        </form>
+          <div class="form-group"><label>Message</label><textarea id="fmessage" placeholder="Tell me about your project or opportunity..."></textarea></div>
+          <button class="btn-submit" onclick="sendMessage()">Send Message →</button>
+        </div>
       </div>
     </div>
   </div>
 </section>
-</main>
 
 <footer>
   <div class="footer-logo">IK.</div>
   <div class="footer-socials">
-    <a href="https://github.com/Ikram-Elkarkadi" target="_blank" class="footer-social" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
-    <a href="https://linkedin.com/in/ikram-elkarkadi/" target="_blank" class="footer-social" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-    <a href="mailto:ikramelkarkadi@gmail.com" class="footer-social" aria-label="Email"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+    <a href="https://github.com/Ikram-Elkarkadi" target="_blank" class="footer-social">⬡</a>
+    <a href="https://linkedin.com/in/ikram-elkarkadi/" target="_blank" class="footer-social">💼</a>
+    <a href="mailto:ikramelkarkadi@gmail.com" class="footer-social">📧</a>
   </div>
-  <div class="footer-copy">© 2026 <span>Ikram Elkarkadi</span> · Transformer les Données en Intelligence · Maroc</div>
+  <div class="footer-copy">© 2024 <span>Ikram Elkarkadi</span> · Turning Data Into Intelligence · Morocco 🇲🇦</div>
 </footer>
+
+<a href="admin.html" class="admin-btn" title="Admin Dashboard">⚙️</a>
+
+<!-- FLOATING AI ASSISTANT -->
+<button onclick="toggleAI()" style="position:fixed;bottom:28px;left:28px;padding:12px 18px;background:linear-gradient(135deg,#06B6D4,#6366F1);border:none;border-radius:50px;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;z-index:1000;box-shadow:0 6px 25px rgba(0,212,255,0.4);display:flex;align-items:center;gap:8px">🤖 Ask Ikram AI</button>
+<div id="aiBox" style="display:none;position:fixed;bottom:84px;left:28px;width:340px;max-width:90vw;background:#0b1124;border:1px solid rgba(0,212,255,0.35);border-radius:20px;z-index:1500;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.7)">
+  <div style="padding:12px 16px;background:rgba(0,212,255,0.1);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+    <span style="font-weight:700;font-size:.88rem;color:var(--cyan)">🤖 Ikram AI Assistant</span>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button onclick="aiVoice=!aiVoice;this.textContent=aiVoice?'🔊':'🔇'" title="Toggle Voice" style="background:none;border:none;color:var(--text);cursor:pointer;font-size:.9rem">🔊</button>
+      <button onclick="toggleAI()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem">✕</button>
+    </div>
+  </div>
+  <div id="aiMsgs" style="padding:14px;height:210px;overflow-y:auto;font-size:.82rem;line-height:1.5;display:flex;flex-direction:column;gap:8px">
+    <div style="background:rgba(255,255,255,0.05);padding:9px 12px;border-radius:12px;color:var(--text)">Hi! Ask me anything about Ikram's Data Science skills, ML accuracy, or Ménara Holding internship!</div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px">
+    <button class="term-chip" onclick="askAI('ML accuracy')">ML Accuracy?</button>
+    <button class="term-chip" onclick="askAI('Menara')">Ménara Holding?</button>
+    <button class="term-chip" onclick="askAI('Contact')">Contact?</button>
+  </div>
+  <div style="display:flex;border-top:1px solid var(--border);padding:8px 12px;gap:8px">
+    <input id="aiIn" placeholder="Ask a question..." style="padding:8px 10px;font-size:.82rem" onkeydown="if(event.key==='Enter')askAI()"/>
+    <button onclick="askAI()" class="btn-primary" style="padding:8px 14px;border-radius:10px;font-size:.8rem">→</button>
+  </div>
+</div>
 
 <!-- PROJECT DETAILS MODAL -->
 <div class="modal-overlay" id="projectModal" onclick="if(event.target===this)closeModal('projectModal')">
-  <div class="modal-box wide">
+  <div class="modal-box">
     <button class="modal-close" onclick="closeModal('projectModal')">✕</button>
     <div id="modalContent"></div>
   </div>
@@ -1021,62 +722,22 @@ footer{position:relative;z-index:1;padding:45px 5% 30px;border-top:1px solid var
 <div class="modal-overlay" id="cmdModal" onclick="if(event.target===this)closeModal('cmdModal')">
   <div class="modal-box" style="max-width:480px">
     <button class="modal-close" onclick="closeModal('cmdModal')">✕</button>
-    <h3 style="margin-bottom:12px">Navigation Rapide</h3>
+    <h3 style="margin-bottom:12px">⌘ Quick Navigation</h3>
     <div class="cmd-list">
-      <div class="cmd-item" onclick="jumpTo('#about')"><span>À propos d'Ikram</span><span class="cmd-kbd">#about</span></div>
-      <div class="cmd-item" onclick="jumpTo('#skills')"><span>Matrice de Compétences</span><span class="cmd-kbd">#skills</span></div>
-      <div class="cmd-item" onclick="jumpTo('#projects')"><span>Projets Phares</span><span class="cmd-kbd">#projects</span></div>
-      <div class="cmd-item" onclick="jumpTo('#experience')"><span>Formation &amp; Expérience</span><span class="cmd-kbd">#experience</span></div>
-      <div class="cmd-item" onclick="jumpTo('#datalab')"><span>Simulateur ML en Direct</span><span class="cmd-kbd">#datalab</span></div>
-      <div class="cmd-item" onclick="jumpTo('#contact')"><span>Contact &amp; Collaboration</span><span class="cmd-kbd">#contact</span></div>
-      <div class="cmd-item" onclick="closeModal('cmdModal');openCV()"><span>Voir / Imprimer CV (PDF)</span><span class="cmd-kbd">PDF</span></div>
-      <div class="cmd-item" onclick="closeModal('cmdModal');toggleAssistant(true)"><span>Assistant Recruteur (IA)</span><span class="cmd-kbd">AI</span></div>
-      <div class="cmd-item" onclick="copyText('ikramelkarkadi@gmail.com','Email copié !');closeModal('cmdModal')"><span>Copier l'adresse Email</span><span class="cmd-kbd">copier</span></div>
-      <div class="cmd-item" onclick="window.open('https://github.com/Ikram-Elkarkadi','_blank')"><span>Ouvrir le profil GitHub</span><span class="cmd-kbd">↗</span></div>
+      <div class="cmd-item" onclick="jumpTo('#about')"><span>👩‍💻 About Ikram</span><span class="cmd-kbd">#about</span></div>
+      <div class="cmd-item" onclick="jumpTo('#skills')"><span>⚡ Interactive Skills Matrix</span><span class="cmd-kbd">#skills</span></div>
+      <div class="cmd-item" onclick="jumpTo('#projects')"><span>🚀 Featured Projects</span><span class="cmd-kbd">#projects</span></div>
+      <div class="cmd-item" onclick="jumpTo('#datalab')"><span>🎯 Live ML Grade Simulator</span><span class="cmd-kbd">#datalab</span></div>
+      <div class="cmd-item" onclick="jumpTo('#contact')"><span>📧 Contact & Collaboration</span><span class="cmd-kbd">#contact</span></div>
+      <div class="cmd-item" onclick="copyText('ikramelkarkadi@gmail.com','Email copied!');closeModal('cmdModal')"><span>📋 Copy Email Address</span><span class="cmd-kbd">copy</span></div>
+      <div class="cmd-item" onclick="window.open('https://github.com/Ikram-Elkarkadi','_blank')"><span>⬡ Open GitHub Profile</span><span class="cmd-kbd">↗</span></div>
     </div>
   </div>
 </div>
 
-<!-- RECRUITER AI ASSISTANT WIDGET -->
-<button type="button" class="ik-chat-fab" id="ikChatFab" onclick="toggleAssistant()" aria-label="Ouvrir l'assistant recruteur IA" aria-expanded="false">
-  <span class="fab-dot"></span>
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-  <span>Assistant IA</span>
-</button>
-<aside class="ik-chat-box" id="ikChatBox" role="dialog" aria-label="Assistant Recruteur Ikram Elkarkadi">
-  <div class="ik-chat-head">
-    <div class="ik-chat-id">
-      <div class="ik-chat-av"><img src="assets/ikram-profile.jpg" alt="Ikram Elkarkadi" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;border-radius:12px;display:block"/></div>
-      <div>
-        <div class="ik-chat-title" id="ikChatTitle">Assistant Ikram · IA</div>
-        <div class="ik-chat-sub" id="ikChatSub">Réponses directes · Portfolio</div>
-      </div>
-    </div>
-    <div class="ik-chat-ctrl">
-      <div class="ik-lang-pill" role="group" aria-label="Langue de l'assistant">
-        <button type="button" class="ik-lang-btn active" id="ikLangFr" onclick="setAssistantLang('fr')">FR</button>
-        <button type="button" class="ik-lang-btn" id="ikLangEn" onclick="setAssistantLang('en')">EN</button>
-      </div>
-      <button type="button" class="ik-icon-btn" onclick="resetAssistant()" title="Nouvelle conversation" aria-label="Réinitialiser">↻</button>
-      <button type="button" class="ik-icon-btn" onclick="toggleAssistant(false)" title="Fermer" aria-label="Fermer">✕</button>
-    </div>
-  </div>
-  <div class="ik-chat-body" id="ikChatBody"></div>
-  <div class="ik-chat-chips" id="ikChatChips"></div>
-  <form class="ik-chat-foot" onsubmit="event.preventDefault();submitAssistantInput()">
-    <input type="text" class="ik-chat-input" id="ikChatInput" placeholder="Posez une question sur Ikram..." autocomplete="off"/>
-    <button type="submit" class="ik-chat-send" aria-label="Envoyer">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-    </button>
-  </form>
-</aside>
-
 <div class="toast" id="toast"></div>
-<input type="file" id="cvPdfInput" accept="application/pdf,.pdf" style="display:none"/>
-<div id="cvPrintArea" aria-hidden="true"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script>
 // TOAST
 let toastTimer;
@@ -1087,7 +748,7 @@ function toast(msg){
   toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
 }
 function copyText(txt,msg){
-  navigator.clipboard.writeText(txt).then(()=>toast(msg)).catch(()=>toast(txt));
+  navigator.clipboard.writeText(txt).then(()=>toast('✅ '+msg)).catch(()=>toast(txt));
 }
 
 // CURSOR
@@ -1110,7 +771,7 @@ window.addEventListener('resize',()=>{W=canvas.width=window.innerWidth;H=canvas.
 const particles=[];
 for(let i=0;i<90;i++)particles.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.8+.6,o:Math.random()*.5+.2});
 window.addEventListener('click',e=>{
-  if(e.target.closest('button,a,input,select,textarea,.modal-box,.ik-chat-box,.ik-chat-fab'))return;
+  if(e.target.closest('button,a,input,select,textarea,.modal-box'))return;
   for(let i=0;i<6;i++)particles.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*2.5,vy:(Math.random()-.5)*2.5,r:2,o:.8});
   if(particles.length>130)particles.splice(0,particles.length-130);
 });
@@ -1139,7 +800,7 @@ function drawParticles(){
 drawParticles();
 
 // TYPEWRITER
-const phrases=["Transformer les Données en Intelligence.","Machine Learning & Analytique Interactive.","De la Donnée Brute à l'Impact Réel.","Python · SQL · Scikit-learn · BI."];
+const phrases=["Turning Data Into Intelligence.","Interactive ML & Analytics.","From Raw Data to Real Impact.","Python · SQL · Scikit-learn · BI."];
 let pi=0,ci=0,del=false;
 function type(){
   const t=phrases[pi];
@@ -1153,28 +814,25 @@ type();
 
 // INTERACTIVE TERMINAL
 const termResponses={
-  help:'Commandes Data : <b>dataset</b>, <b>eda</b>, <b>models</b>, <b>pipeline</b> | Infos : <b>whoami</b>, <b>menara</b>, <b>cv</b>, <b>education</b>, <b>skills</b>, <b>projects</b>, <b>clear</b>',
-  dataset:'df.shape = (649, 33) | Cible : Note Finale G3 (0–20) | Valeurs manquantes : 0 | Variables clés : G1, G2, studytime, absences.',
-  eda:'[Analyse EDA] r(G1, G3)=0.83 | Étudier > 5h/sem. augmente le taux de réussite de +24% | Absences > 10 corrélées à -3.2 pts.',
-  models:'Benchmark -> Random Forest : 89% | SVM : 86% | Arbre de Décision : 82% | KNN : 80% | Régression Logistique : 78%.',
-  pipeline:'01. Ingestion SQL/CSV -> 02. EDA Pandas -> 03. Feature Scaling -> 04. ML Scikit-learn -> 05. Chart.js / Power BI.',
-  whoami:'Ikram Elkarkadi — Étudiante en Licence Science des Données (SD) 2026–2027 @ EST Kelaâ des Sraghna, Université Cadi Ayyad | DUT Ingénierie des Données (2024–2026) | Ex-Stagiaire @ Ménara Holding.',
-  menara:'Stage Juin 2026 @ Ménara Holding (Marrakech) : Plateforme BI immobilière Laravel MVC + MySQL + Chart.js + LIZA AI + Security Hub (-40% latence SQL).',
-  cv:'Ouverture du module Voir / Imprimer CV (PDF)...',
+  help:'Data Commands: <b>dataset</b>, <b>eda</b>, <b>models</b>, <b>pipeline</b> | Info: <b>whoami</b>, <b>skills</b>, <b>projects</b>, <b>clear</b>',
+  dataset:'df.shape = (649, 33) | Target: Final Grade G3 (0–20) | Missing Values: 0 | Top Features: G1, G2, studytime, absences.',
+  eda:'[EDA Insights] r(G1, G3)=0.83 | Study > 5h/wk boosts pass rate by +24% | High absences (>10) correlate with -3.2 pts.',
+  models:'Benchmark -> Random Forest: 89% | SVM: 86% | Decision Tree: 82% | KNN: 80% | Logistic Reg: 78%.',
+  pipeline:'01. SQL/CSV Ingestion -> 02. Pandas EDA -> 03. Feature Scaling -> 04. Scikit-learn ML -> 05. Chart.js / Power BI.',
+  whoami:'Ikram Elkarkadi — Data Science Student (Bachelor SD) @ EST Kelaâ des Sraghna, Morocco. Ex-Intern @ Ménara Holding.',
   skills:'Python (90%), Pandas/NumPy (92%), Scikit-learn (88%), SQL (85%), Power BI/Tableau (75%), PHP/Laravel (75%).',
-  projects:'1) Analyse Performance Étudiants (UCI + ML 89%) | 2) Ménara Holding (BI Full-Stack) | 3) Système de Gestion des Absences.',
-  education:'Licence Science des Données (2026–2027) & DUT Ingénierie des Données (2024–2026) — EST Kelaâ des Sraghna, Université Cadi Ayyad.',
-  contact:'Email : ikramelkarkadi@gmail.com | GitHub : @Ikram-Elkarkadi'
+  projects:'1) Student Performance Analysis (UCI + ML 89%) | 2) Ménara Holding (Full-stack BI) | 3) Attendance System.',
+  education:'Bachelor Data Science (2024–Present) & DUT Data Engineering (2022–2024) — Université Cadi Ayyad.',
+  contact:'Email: ikramelkarkadi@gmail.com | GitHub: @Ikram-Elkarkadi'
 };
 function runTerm(raw){
   const cmd=(raw||'').trim().toLowerCase();
   if(!cmd)return;
   const body=document.getElementById('termBody');
   if(cmd==='clear'){body.innerHTML='';return;}
-  const out=termResponses[cmd]||`Commande introuvable : "${cmd}". Tapez <b>help</b>.`;
+  const out=termResponses[cmd]||`Command not found: "${cmd}". Try <b>help</b>.`;
   body.innerHTML+=`<div class="terminal-line"><span class="term-prompt">ikram@ai:~$</span> <span class="term-cmd">${cmd}</span></div><div class="term-out">${out}</div>`;
   body.scrollTop=body.scrollHeight;
-  if(cmd==='cv')setTimeout(openCV,300);
 }
 
 // SCROLL REVEAL + ANIMATED COUNTERS
@@ -1185,13 +843,13 @@ const obs=new IntersectionObserver(entries=>{
       e.target.querySelectorAll('.skill-fill').forEach(f=>f.classList.add('animated'));
       e.target.querySelectorAll('.stat-num[data-target]').forEach(el=>{
         if(el.dataset.done)return;el.dataset.done=1;
-        const target=+el.dataset.target;const suffix=el.dataset.suffix!==undefined?el.dataset.suffix:'';let cur=0;
+        const target=+el.dataset.target;let cur=0;
         const step=Math.max(1,Math.ceil(target/25));
-        const iv=setInterval(()=>{cur=Math.min(target,cur+step);el.textContent=cur+suffix;if(cur>=target)clearInterval(iv);},35);
+        const iv=setInterval(()=>{cur=Math.min(target,cur+step);el.textContent=cur+(target===89?'%':'+');if(cur>=target)clearInterval(iv);},35);
       });
     }
   });
-},{threshold:.12});
+},{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
 // FILTERS
@@ -1219,96 +877,63 @@ function makeCoverSvg(label,metric,c1,c2){
 }
 const defaultProjects=[
   {
-    title:'Analyse de Performance des Étudiants',
-    sub:'Data Science & Machine Learning · Dépôt Public',
+    title:'Student Performance Analysis',
+    sub:'Data Science & Machine Learning · Public Repo',
     type:'ml',
-    image:makeCoverSvg('ML · DATASET UCI','89% Précision','#00D4FF','#7C3AED'),
-    shortDesc:'Analyse exploratoire (EDA) et modélisation prédictive sur le dataset UCI avec Decision Tree & Random Forest (89% de précision). Voir détails →',
-    desc:'Pipeline complet d\'analyse exploratoire et d\'apprentissage supervisé sur le dataset UCI Student Performance. Évaluation comparative de Logistic Regression, Decision Trees, KNN, SVM et Random Forest.',
-    highlights:['89% de précision avec le classificateur Random Forest (F1: 0.88)','Étude de corrélation entre temps d\'étude, absences et notes','Visualisations statistiques claires avec Seaborn & Matplotlib'],
-    arch:[
-      {h:'01 · Ingestion & EDA',p:'Chargement CSV (649 lignes, 33 variables), contrôle qualité et analyse des corrélations (Pandas / Seaborn).'},
-      {h:'02 · Feature Engineering',p:'Encodage des variables, sélection des attributs clés (G1, G2, studytime, absences) et StandardScaler.'},
-      {h:'03 · Modélisation ML',p:'Benchmark de 5 classificateurs (Random Forest, SVM, Arbre de Décision, KNN, Régression Logistique).'},
-      {h:'04 · Validation & Score',p:'Validation croisée 5-Fold et évaluation finale : Random Forest atteint 89.0% de précision.'}
-    ],
-    gallery:[
-      {label:'Benchmark ML (89%)',src:makeCoverSvg('RANDOM FOREST','89% Précision','#00D4FF','#7C3AED')},
-      {label:'Pipeline EDA',src:makeCoverSvg('ANALYSE EDA','649 Lignes · 33 Cols','#00FF88','#00D4FF')}
-    ],
+    image:makeCoverSvg('ML · UCI DATASET','89% Accuracy','#00D4FF','#7C3AED'),
+    shortDesc:'EDA and predictive modeling on the UCI Student Performance dataset using Decision Tree & Random Forest (89% accuracy). Click for details →',
+    desc:'End-to-end exploratory data analysis and supervised learning pipeline on the UCI Student Performance dataset. Evaluated Logistic Regression, Decision Trees, KNN, SVM, and Random Forest.',
+    highlights:['89% prediction accuracy with Random Forest Classifier','Correlation analysis of study time, absences, and prior grades','Clean Seaborn & Matplotlib visual storytelling'],
     tags:['Python','Scikit-learn','Pandas','Seaborn'],
     link:'https://github.com/Ikram-Elkarkadi/python-data-analysis',
     featured:true
   },
   {
-    title:'Ménara Holding · Actifs Immobiliers',
-    sub:'Stage Technique Juin 2026 · Ménara Holding, Marrakech',
+    title:'Ménara Holding',
+    sub:'Internship @ Ménara Holding · Marrakech',
     type:'web',
-    image:'assets/p26_fig1.jpeg',
-    shortDesc:'Écosystème décisionnel Full-Stack Laravel pour la gestion et l\'analyse des actifs immobiliers : Hub Analytique, AI Price Simulator, LIZA AI & Security Hub. Voir détails →',
-    desc:'Application web décisionnelle conçue durant mon stage technique chez Ménara Holding à Marrakech. Elle centralise le patrimoine immobilier national, automatise le nettoyage des données (Data Cleaning) et intègre un moteur de simulation prédictive des prix ainsi qu\'un assistant IA conversationnel (LIZA AI).',
-    highlights:[
-      'Hub Analytique : Valorisation moyenne au m², Indice de liquidité et Score d\'intégrité (100%)',
-      'AI Price Simulator : Estimation de valeur marchande par ville, surface et typologie',
-      'Pipeline CSV & Santé des Données : Détection et normalisation automatique des anomalies',
-      'Security Hub & Audit Logs : Traçabilité immuable des opérations + -40% latence SQL'
-    ],
-    arch:[
-      {h:'1 · Couche Présentation (UI)',p:'Laravel Blade, Bootstrap/Tailwind CSS, Chart.js (comparatifs régionaux) et cartes géospatiales Leaflet.js.'},
-      {h:'2 · Logique Métier (Laravel MVC)',p:'DashboardController, PropertyController (CRUD & filtrage multi-critères), AuthController, AiController (LIZA AI).'},
-      {h:'3 · Traitement & Moteur IA',p:'Pipeline d\'importation/nettoyage CSV (zéro erreur), AI Price Simulator et génération de rapports PDF.'},
-      {h:'4 · Base MySQL & Security Hub',p:'4 tables relationnelles (USER, PROPERTY, SIMULATION_HISTORY, AUDIT_LOG) avec journalisation immuable.'}
-    ],
-    gallery:[
-      {label:'Hub Analytique KPI',src:'assets/p26_fig1.jpeg'},
-      {label:'Comparatif Régional',src:'assets/p26_fig2.png'},
-      {label:'AI Price Simulator',src:'assets/p28_fig2.jpeg'},
-      {label:'Santé des Données',src:'assets/p28_fig3.png'},
-      {label:'Architecture MVC',src:'assets/p24_fig1.jpeg'}
-    ],
-    tags:['PHP','Laravel MVC','MySQL','Chart.js','Leaflet.js','LIZA AI'],
-    link:'menara-holding.html',
-    linkText:'Présentation & Photos ↗',
+    image:makeCoverSvg('FULL-STACK BI','-40% SQL Latency','#7C3AED','#F72585'),
+    shortDesc:'Full-stack real estate intelligence web app built during internship at Ménara Holding, Marrakech with BI dashboards. Click for details →',
+    desc:'Full-stack real estate intelligence web platform combining property operations with interactive analytics dashboards for management.',
+    highlights:['Built end-to-end with PHP, Laravel, MySQL & Chart.js','Optimized complex SQL queries (-40% page load time)','Interactive KPIs and real-time property filtering'],
+    tags:['PHP','Laravel','MySQL','Chart.js'],
+    link:'',
     featured:false
   },
   {
-    title:'Système de Gestion des Absences',
-    sub:'Automatisation & Reporting Académique',
+    title:'Attendance Management System',
+    sub:'Automation & Reporting',
     type:'auto',
-    image:makeCoverSvg('AUTOMATISATION','PDF Temps Réel','#00FF88','#00D4FF'),
-    shortDesc:'Système automatisé de suivi des présences étudiantes avec analytique en temps réel, alertes d\'absence et export PDF. Voir détails →',
-    desc:'Application automatisée de suivi des présences conçue pour le milieu académique avec génération instantanée de rapports et détection des absences.',
-    highlights:['Tableau de bord analytique des présences en temps réel','Déclenchement automatique d\'alertes d\'absence','Génération de rapports récapitulatifs PDF en un clic'],
-    arch:[
-      {h:'1 · Saisie & Suivi',p:'Interface de pointage rapide par séance, module et groupe d\'étudiants.'},
-      {h:'2 · Base Relationnelle SQL',p:'Stockage structuré des présences, justificatifs et seuils d\'alerte.'},
-      {h:'3 · Moteur d\'Alertes',p:'Détection automatique des dépassements de seuil d\'absence.'},
-      {h:'4 · Export PDF Automatisé',p:'Génération instantanée de bilans individuels et collectifs prêts à imprimer.'}
-    ],
-    gallery:[
-      {label:'Dashboard Présences',src:makeCoverSvg('SUIVI TEMPS RÉEL','Alertes Auto','#00FF88','#00D4FF')},
-      {label:'Export PDF',src:makeCoverSvg('RAPPORT PDF','Export 1-Clic','#00D4FF','#7C3AED')}
-    ],
-    tags:['Python','SQL','Automatisation','Reporting'],
+    image:makeCoverSvg('AUTOMATION','Real-Time PDF','#00FF88','#00D4FF'),
+    shortDesc:'Automated student attendance tracking system with real-time analytics, absence alerts, and PDF reporting. Click for details →',
+    desc:'Automated attendance tracking application designed for academic environments with instant reporting and absence monitoring.',
+    highlights:['Real-time attendance analytics dashboard','Automated absence alert triggers','One-click PDF summary report generation'],
+    tags:['Python','SQL','Automation','Reporting'],
     link:'',
     featured:false
   }
 ];
 function getProjects(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('ikram_projects')||'null');
+    if(Array.isArray(saved)&&saved.length)return saved;
+  }catch{}
   return defaultProjects;
 }
 function renderProjectsGrid(){
   const list=getProjects();
   const grid=document.getElementById('projectsGrid');
+  const typeLabels={ml:'DATA SCIENCE & ML',web:'FULL-STACK WEB',auto:'AUTOMATION'};
   grid.innerHTML=list.map((p,i)=>`
     <div class="project-card tilt-card" data-type="${p.type||'ml'}" onclick="openProject(${i})">
       <div class="project-cover">
-        <img src="${p.image||makeCoverSvg('PROJET',p.title.slice(0,18),'#00D4FF','#7C3AED')}" alt="${p.title}"/>
+        <img src="${p.image||makeCoverSvg('PROJECT',p.title.slice(0,18),'#00D4FF','#7C3AED')}" alt="${p.title}"/>
+        <span class="project-cover-badge">${typeLabels[p.type]||'PROJECT'}</span>
       </div>
       <div class="project-header">
         <div class="project-name" style="margin:0">${p.title}</div>
         <div class="project-links" onclick="event.stopPropagation()">
-          ${p.link?`<a href="${p.link}" ${p.link.startsWith('http')?'target="_blank"':''} class="project-link">${p.linkText||'GitHub ↗'}</a>`:`<span class="project-link" onclick="openProject(${i})">Détails →</span>`}
+          ${p.link?`<a href="${p.link}" target="_blank" class="project-link">GitHub ↗</a>`:`<span class="project-link" onclick="openProject(${i})">Details →</span>`}
         </div>
       </div>
       <div class="project-body" style="padding-top:12px">
@@ -1328,48 +953,17 @@ function renderProjectsGrid(){
 }
 renderProjectsGrid();
 
-function switchPModalTab(idx,btn){
-  document.querySelectorAll('.pmodal-tab').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.pmodal-pane').forEach((p,i)=>p.classList.toggle('active',i===idx));
-}
-function setGalleryImg(src,thumb){
-  document.getElementById('pmMainImg').src=src;
-  document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active'));
-  if(thumb)thumb.classList.add('active');
-}
 function openProject(i){
-  cvModalActive=false;
-  document.querySelector('#projectModal .modal-box').classList.remove('cv-wide');
   const p=getProjects()[i];if(!p)return;
-  const imgSrc=p.image||makeCoverSvg('PROJET',p.title.slice(0,18),'#00D4FF','#7C3AED');
-  const gal=(p.gallery&&p.gallery.length)?p.gallery:[{label:'Aperçu',src:imgSrc}];
-  const archHtml=(p.arch&&p.arch.length)?`<div class="arch-grid">${p.arch.map(a=>`<div class="arch-box"><h5>${a.h}</h5><p>${a.p}</p></div>`).join('')}</div>`:'';
+  const imgSrc=p.image||makeCoverSvg('PROJECT',p.title.slice(0,18),'#00D4FF','#7C3AED');
   document.getElementById('modalContent').innerHTML=`
-    <div style="font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--cyan);margin-bottom:6px">${p.sub||''}</div>
-    <h2 style="font-size:1.5rem;margin-bottom:4px">${p.title}</h2>
-    <div class="pmodal-tabs">
-      <button type="button" class="pmodal-tab active" onclick="switchPModalTab(0,this)">Aperçu &amp; Fonctions</button>
-      <button type="button" class="pmodal-tab" onclick="switchPModalTab(1,this)">Schéma d'Architecture</button>
-      <button type="button" class="pmodal-tab" onclick="switchPModalTab(2,this)">Galerie (${gal.length})</button>
-    </div>
-    <div class="pmodal-pane active">
-      <img src="${imgSrc}" alt="${p.title}" style="width:100%;height:190px;object-fit:cover;border-radius:14px;border:1px solid var(--border);margin-bottom:16px"/>
-      <p style="color:var(--muted);line-height:1.75;margin-bottom:14px;font-size:.92rem">${p.desc||p.shortDesc||''}</p>
-      ${(p.highlights&&p.highlights.length)?`<div style="margin-bottom:16px"><strong style="font-size:.85rem;color:var(--text)">Fonctionnalités &amp; Résultats Clés :</strong><ul style="margin-top:8px;padding-left:20px;color:var(--muted);font-size:.87rem;line-height:1.7">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul></div>`:''}
-    </div>
-    <div class="pmodal-pane">
-      <p style="color:var(--muted);font-size:.86rem;margin-bottom:8px">Architecture technique et modules principaux du projet :</p>
-      ${archHtml}
-    </div>
-    <div class="pmodal-pane">
-      <img id="pmMainImg" src="${gal[0].src}" alt="${gal[0].label}" class="gallery-main"/>
-      <div class="gallery-thumbs">
-        ${gal.map((g,idx)=>`<img src="${g.src}" title="${g.label}" alt="${g.label}" class="gallery-thumb${idx===0?' active':''}" onclick="setGalleryImg('${g.src}',this)"/>`).join('')}
-      </div>
-    </div>
-    <div class="project-tags" style="margin:18px 0 20px">${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-    ${p.link?`<a href="${p.link}" ${p.link.startsWith('http')?'target="_blank"':''} class="btn-primary" style="display:inline-block;padding:11px 24px;font-size:.86rem">${p.linkText||'Ouvrir le Projet ↗'}</a>`:`<span style="font-size:.82rem;color:var(--muted)">Projet d'Entreprise / Interne Privé</span>`}
+    <img src="${imgSrc}" alt="${p.title}" style="width:100%;height:220px;object-fit:cover;border-radius:14px;border:1px solid var(--border);margin-bottom:18px"/>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan);margin-bottom:6px">${p.sub||''}</div>
+    <h2 style="font-size:1.5rem;margin-bottom:12px">${p.title}</h2>
+    <p style="color:var(--muted);line-height:1.75;margin-bottom:16px;font-size:.93rem">${p.desc||p.shortDesc||''}</p>
+    ${(p.highlights&&p.highlights.length)?`<div style="margin-bottom:18px"><strong style="font-size:.85rem;color:var(--text)">Key Highlights:</strong><ul style="margin-top:8px;padding-left:20px;color:var(--muted);font-size:.88rem;line-height:1.7">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul></div>`:''}
+    <div class="project-tags" style="margin-bottom:22px">${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    ${p.link?`<a href="${p.link}" target="_blank" class="btn-primary" style="display:inline-block;padding:11px 24px;font-size:.86rem">Open Project Link ↗</a>`:`<span style="font-size:.82rem;color:var(--muted)">🔒 Private / Internal Enterprise Project</span>`}
   `;
   document.getElementById('projectModal').classList.add('open');
 }
@@ -1378,444 +972,43 @@ function switchAbout(idx,btn){
   btn.classList.add('active');
   document.querySelectorAll('.about-panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
 }
-// CV PDF IMPORT, VIEWER & PRINT
-const CV_DB_NAME='ikram_portfolio_db',CV_STORE='cv_files',CV_KEY='active_cv';
-const PDF_WORKER_URL='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
-let cvModalActive=false,cvDbChecked=false;
-let cvState={name:'',size:0,buffer:null,blobUrl:'',pageImages:[],numPages:0,loading:false,useFallbackIframe:false,renderId:0};
-
-function escHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function formatBytes(b){
-  if(!b||b<1024)return (b||0)+' o';
-  if(b<1024*1024)return (b/1024).toFixed(1)+' Ko';
-  return (b/(1024*1024)).toFixed(2)+' Mo';
-}
-function openCvDb(){
-  return new Promise(resolve=>{
-    try{
-      if(!window.indexedDB){resolve(null);return;}
-      const req=indexedDB.open(CV_DB_NAME,1);
-      req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(CV_STORE))req.result.createObjectStore(CV_STORE);};
-      req.onsuccess=()=>resolve(req.result);
-      req.onerror=()=>resolve(null);
-    }catch{resolve(null);}
-  });
-}
-async function saveCvToDb(record){
-  const db=await openCvDb();if(!db)return;
-  return new Promise(resolve=>{
-    try{
-      const tx=db.transaction(CV_STORE,'readwrite');
-      tx.objectStore(CV_STORE).put(record,CV_KEY);
-      tx.oncomplete=()=>{db.close();resolve(true);};
-      tx.onerror=()=>{db.close();resolve(false);};
-    }catch{try{db.close();}catch{}resolve(false);}
-  });
-}
-async function loadCvFromDb(){
-  const db=await openCvDb();if(!db)return null;
-  return new Promise(resolve=>{
-    try{
-      const tx=db.transaction(CV_STORE,'readonly');
-      const req=tx.objectStore(CV_STORE).get(CV_KEY);
-      req.onsuccess=()=>{db.close();resolve(req.result||null);};
-      req.onerror=()=>{db.close();resolve(null);};
-    }catch{try{db.close();}catch{}resolve(null);}
-  });
-}
-async function deleteCvFromDb(){
-  const db=await openCvDb();if(!db)return;
-  return new Promise(resolve=>{
-    try{
-      const tx=db.transaction(CV_STORE,'readwrite');
-      tx.objectStore(CV_STORE).delete(CV_KEY);
-      tx.oncomplete=()=>{db.close();resolve(true);};
-      tx.onerror=()=>{db.close();resolve(false);};
-    }catch{try{db.close();}catch{}resolve(false);}
-  });
-}
-function syncPrintArea(){
-  const area=document.getElementById('cvPrintArea');
-  if(!area)return;
-  if(!cvState.pageImages.length){area.innerHTML='';return;}
-  area.innerHTML=cvState.pageImages.map((src,idx)=>`<img class="cv-print-page" src="${src}" alt="Page ${idx+1}"/>`).join('');
-}
-async function renderPdfPages(buffer,myRenderId){
-  if(!window.pdfjsLib)return null;
-  pdfjsLib.GlobalWorkerOptions.workerSrc=PDF_WORKER_URL;
-  const loadDoc=disableWorker=>pdfjsLib.getDocument({data:new Uint8Array(buffer.slice(0)),disableWorker}).promise;
-  let pdf;
-  try{
-    pdf=await loadDoc(location.protocol==='file:');
-  }catch{
-    pdf=await loadDoc(true);
-  }
-  const images=[];
-  for(let p=1;p<=pdf.numPages;p++){
-    if(myRenderId!==cvState.renderId)return null;
-    const page=await pdf.getPage(p);
-    const vp1=page.getViewport({scale:1});
-    const scale=Math.min(2.6,Math.max(1.8,1500/vp1.width));
-    const vp=page.getViewport({scale});
-    const c=document.createElement('canvas');
-    c.width=Math.round(vp.width);
-    c.height=Math.round(vp.height);
-    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
-    images.push(c.toDataURL('image/png'));
-    c.width=0;c.height=0;
-  }
-  return {images,numPages:pdf.numPages};
-}
-async function activateCvBuffer({name,size,buffer}){
-  const myRenderId=++cvState.renderId;
-  if(cvState.blobUrl)URL.revokeObjectURL(cvState.blobUrl);
-  const blobUrl=URL.createObjectURL(new Blob([buffer],{type:'application/pdf'}));
-  cvState={name,size,buffer,blobUrl,pageImages:[],numPages:0,loading:true,useFallbackIframe:false,renderId:myRenderId};
-  syncPrintArea();
-  if(cvModalActive)renderCVModal();
-  try{
-    const res=await renderPdfPages(buffer,myRenderId);
-    if(myRenderId!==cvState.renderId)return;
-    if(res&&res.images.length){
-      cvState.pageImages=res.images;
-      cvState.numPages=res.numPages;
-      cvState.useFallbackIframe=false;
-    }else{
-      cvState.useFallbackIframe=true;
-    }
-  }catch{
-    if(myRenderId!==cvState.renderId)return;
-    cvState.useFallbackIframe=true;
-  }
-  cvState.loading=false;
-  syncPrintArea();
-  if(cvModalActive)renderCVModal();
-}
-async function handleCvFile(file){
-  if(!file)return;
-  const isPdfType=file.type==='application/pdf'||/\.pdf$/i.test(file.name);
-  if(!isPdfType){toast('Veuillez sélectionner un fichier au format PDF (.pdf).');return;}
-  try{
-    const buffer=await file.arrayBuffer();
-    const head=new TextDecoder('latin1').decode(new Uint8Array(buffer,0,Math.min(1024,buffer.byteLength)));
-    if(!head.includes('%PDF-')){toast('Ce fichier ne semble pas être un PDF valide.');return;}
-    await saveCvToDb({name:file.name,size:file.size,buffer:buffer.slice(0)});
-    await activateCvBuffer({name:file.name,size:file.size,buffer});
-    toast('CV PDF importé avec succès !');
-  }catch{
-    toast('Impossible de lire ce fichier PDF.');
-  }
-}
-function triggerCvPicker(){
-  const inp=document.getElementById('cvPdfInput');
-  if(inp)inp.click();
-}
-function bindCvDropEvents(el){
-  if(!el)return;
-  el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('dragover');});
-  el.addEventListener('dragleave',()=>el.classList.remove('dragover'));
-  el.addEventListener('drop',e=>{
-    e.preventDefault();
-    el.classList.remove('dragover');
-    const file=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
-    if(file)handleCvFile(file);
-  });
-}
-function downloadImportedCV(){
-  if(!cvState.blobUrl){toast('Veuillez d\'abord importer un CV en PDF.');return;}
-  const a=document.createElement('a');
-  a.href=cvState.blobUrl;
-  a.download=cvState.name||'CV_Ikram_Elkarkadi.pdf';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-function openImportedCVTab(){
-  if(!cvState.blobUrl){toast('Veuillez d\'abord importer un CV en PDF.');return;}
-  window.open(cvState.blobUrl,'_blank','noopener');
-}
-function printImportedCV(){
-  if(!cvState.buffer){toast('Veuillez d\'abord importer un CV au format PDF.');return;}
-  if(cvState.loading){toast('Préparation du PDF pour l\'impression, veuillez patienter...');return;}
-  if(cvState.pageImages.length){
-    syncPrintArea();
-    window.print();
-    return;
-  }
-  const frame=document.getElementById('cvFallbackFrame');
-  if(frame&&frame.contentWindow){
-    try{frame.contentWindow.focus();frame.contentWindow.print();return;}catch{}
-  }
-  openImportedCVTab();
-  toast('Ouverture du PDF — utilisez Ctrl+P pour imprimer ou enregistrer en PDF.');
-}
-async function clearImportedCV(){
-  cvState.renderId++;
-  if(cvState.blobUrl)URL.revokeObjectURL(cvState.blobUrl);
-  cvState={name:'',size:0,buffer:null,blobUrl:'',pageImages:[],numPages:0,loading:false,useFallbackIframe:false,renderId:cvState.renderId};
-  syncPrintArea();
-  await deleteCvFromDb();
-  if(cvModalActive)renderCVModal();
-  toast('CV PDF retiré.');
-}
-function renderCVModal(){
-  const hasFile=Boolean(cvState.buffer);
-  const metaBadge=hasFile
-    ?`<span class="cv-badge">● PDF Importé · ${escHtml(cvState.name)} (${formatBytes(cvState.size)}${cvState.numPages?` · ${cvState.numPages} page${cvState.numPages>1?'s':''}`:''})</span>`
-    :`<span class="cv-badge empty">Aucun CV PDF importé</span>`;
-  let bodyHtml='';
-  if(!hasFile){
-    bodyHtml=`
-      <div class="cv-dropzone" id="cvDropZone" onclick="triggerCvPicker()">
-        <div class="cv-drop-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
-        </div>
-        <h3 style="font-size:1.15rem;margin-bottom:8px;color:var(--text)">Importer votre CV sous forme de PDF</h3>
-        <p style="color:var(--muted);font-size:.88rem;max-width:460px;margin:0 auto 22px;line-height:1.6">Glissez-déposez votre fichier <b style="color:var(--cyan)">.pdf</b> ici ou cliquez pour le choisir depuis votre ordinateur afin de le visualiser et l'imprimer en PDF.</p>
-        <button type="button" class="btn-primary" style="padding:11px 24px;font-size:.88rem" onclick="event.stopPropagation();triggerCvPicker()">Importer un CV (PDF)</button>
-      </div>
-    `;
-  }else{
-    let viewerInner='';
-    if(cvState.loading){
-      viewerInner=`<div class="cv-loading">Chargement et rendu du CV PDF en cours...</div>`;
-    }else if(cvState.pageImages.length){
-      viewerInner=`<div class="cv-pages">${cvState.pageImages.map((src,idx)=>`<div class="cv-page-wrap"><img src="${src}" alt="Page ${idx+1} du CV"/></div>${cvState.numPages>1?`<div class="cv-page-num">Page ${idx+1} / ${cvState.numPages}</div>`:''}`).join('')}</div>`;
-    }else{
-      viewerInner=`<iframe id="cvFallbackFrame" class="cv-iframe" src="${cvState.blobUrl}" title="Aperçu du CV PDF"></iframe>`;
-    }
-    bodyHtml=`
-      <div class="cv-toolbar">
-        <div class="cv-toolbar-group">
-          <button type="button" class="cv-btn-sm primary" onclick="printImportedCV()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            Imprimer / Enregistrer en PDF
-          </button>
-          <button type="button" class="cv-btn-sm" onclick="downloadImportedCV()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Télécharger PDF
-          </button>
-          <button type="button" class="cv-btn-sm" onclick="openImportedCVTab()">Ouvrir ↗</button>
-        </div>
-        <div class="cv-toolbar-group">
-          <button type="button" class="cv-btn-sm" onclick="triggerCvPicker()">Changer le PDF</button>
-          <button type="button" class="cv-btn-sm danger" onclick="clearImportedCV()">Retirer</button>
-        </div>
-      </div>
-      <div class="cv-viewer" id="cvViewerArea">${viewerInner}</div>
-    `;
-  }
+function openCV(){
   document.getElementById('modalContent').innerHTML=`
-    <div class="cv-header">
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--cyan);margin-bottom:4px">CURRICULUM VITAE · FORMAT PDF</div>
-        <h2 style="font-size:1.45rem;margin:0">Voir &amp; Imprimer le CV</h2>
-        <div class="cv-meta">${metaBadge}</div>
-      </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan);margin-bottom:6px">CURRICULUM VITAE · SUMMARY</div>
+    <h2 style="font-size:1.5rem;margin-bottom:4px">Ikram Elkarkadi</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:16px">Data Science Student (Bachelor SD) · Kelaâ des Sraghna, Morocco · ikramelkarkadi@gmail.com</p>
+    <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:14px">
+      <strong style="color:var(--cyan);font-size:.85rem">EDUCATION</strong>
+      <p style="color:var(--muted);font-size:.86rem;margin-top:6px">• <b>Bachelor in Data Science (SD)</b> — EST Kelaâ des Sraghna, Université Cadi Ayyad (2024–Present)<br/>• <b>DUT in Data Engineering</b> — EST Kelaâ des Sraghna, Université Cadi Ayyad (2022–2024)</p>
     </div>
-    ${bodyHtml}
+    <div style="margin-bottom:14px">
+      <strong style="color:var(--cyan);font-size:.85rem">EXPERIENCE & PROJECTS</strong>
+      <p style="color:var(--muted);font-size:.86rem;margin-top:6px">• <b>Data & Web Developer Intern @ Ménara Holding</b> (Summer 2024) — Built Ménara Holding (-40% SQL latency)<br/>• <b>Student Performance ML Study</b> — 89% accuracy with Random Forest on UCI dataset<br/>• <b>Attendance Management System</b> — Automated tracking & PDF reporting</p>
+    </div>
+    <div style="margin-bottom:18px">
+      <strong style="color:var(--cyan);font-size:.85rem">CORE STACK</strong>
+      <p style="color:var(--muted);font-size:.86rem;margin-top:6px">Python, SQL, R, Scikit-learn, Pandas, NumPy, TensorFlow, Power BI, MySQL, MongoDB, PHP/Laravel, Git</p>
+    </div>
+    <button onclick="window.print()" class="btn-primary" style="padding:10px 22px;font-size:.85rem">Print / Save as PDF 🖨️</button>
   `;
-  bindCvDropEvents(document.getElementById('cvDropZone')||document.getElementById('cvViewerArea'));
-}
-async function openCV(){
-  cvModalActive=true;
-  document.querySelector('#projectModal .modal-box').classList.add('cv-wide');
-  renderCVModal();
-  document.getElementById('projectModal').classList.add('open');
-  if(!cvDbChecked&&!cvState.buffer){
-    cvDbChecked=true;
-    const saved=await loadCvFromDb();
-    if(saved&&saved.buffer&&!cvState.buffer){
-      await activateCvBuffer(saved);
-    }
-  }
-}
-document.getElementById('cvPdfInput').addEventListener('change',e=>{
-  const file=e.target.files&&e.target.files[0];
-  e.target.value='';
-  if(file)handleCvFile(file);
-});
-// VIDEO PRESENTATION MODAL (YOUTUBE / GOOGLE DRIVE)
-const DEFAULT_VIDEO_URL='';
-let videoModalActive=false;
-function getStoredVideoUrl(){
-  try{return localStorage.getItem('ikram_video_url')||DEFAULT_VIDEO_URL;}catch{return DEFAULT_VIDEO_URL;}
-}
-function parseVideoEmbed(raw){
-  const url=String(raw||'').trim();
-  if(!/^https?:\/\//i.test(url))return null;
-  const yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,15})/);
-  if(yt)return {kind:'iframe',src:`https://www.youtube.com/embed/${yt[1]}?rel=0`};
-  const gd=url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/)||url.match(/drive\.google\.com\/open\?id=([A-Za-z0-9_-]+)/);
-  if(gd)return {kind:'iframe',src:`https://drive.google.com/file/d/${gd[1]}/preview`};
-  if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url))return {kind:'video',src:url};
-  return null;
-}
-function renderVideoModal(){
-  const saved=getStoredVideoUrl();
-  const parsed=saved?parseVideoEmbed(saved):null;
-  const playerHtml=parsed
-    ?(parsed.kind==='video'
-      ?`<div class="vid-frame-wrap"><video controls autoplay playsinline src="${escHtml(parsed.src)}"></video></div>`
-      :`<div class="vid-frame-wrap"><iframe src="${escHtml(parsed.src)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vidéo de présentation Ikram Elkarkadi"></iframe></div>`)
-    :`<div class="cv-dropzone" style="cursor:default;padding:30px 20px;margin:14px 0">
-        <div class="cv-drop-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-        <h3 style="font-size:1.1rem;margin-bottom:6px;color:var(--text)">Aucune vidéo configurée pour le moment</h3>
-        <p style="color:var(--muted);font-size:.85rem;max-width:460px;margin:0 auto">Collez ci-dessous votre lien <b>YouTube</b> ou <b>Google Drive</b> pour afficher et lire la vidéo ici.</p>
-      </div>`;
-  document.getElementById('modalContent').innerHTML=`
-    <div style="font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--cyan);margin-bottom:4px">VIDÉO DE PRÉSENTATION · YOUTUBE / GOOGLE DRIVE</div>
-    <h2 style="font-size:1.45rem;margin-bottom:4px">Présentation Vidéo d'Ikram</h2>
-    ${playerHtml}
-    <form class="vid-url-row" onsubmit="event.preventDefault();saveVideoUrl()">
-      <input type="url" id="ikVideoUrlInput" value="${escHtml(saved)}" placeholder="https://www.youtube.com/watch?v=... ou lien Google Drive"/>
-      <button type="submit" class="cv-btn-sm primary">Charger la Vidéo</button>
-      ${saved?`<button type="button" class="cv-btn-sm danger" onclick="clearVideoUrl()">Retirer</button>`:''}
-    </form>
-  `;
-}
-function saveVideoUrl(){
-  const val=(document.getElementById('ikVideoUrlInput')?.value||'').trim();
-  const parsed=parseVideoEmbed(val);
-  if(!parsed){toast('Lien invalide : utilisez un lien YouTube, Google Drive ou .mp4.');return;}
-  try{localStorage.setItem('ikram_video_url',val);}catch{}
-  renderVideoModal();
-  toast('Vidéo chargée avec succès !');
-}
-function clearVideoUrl(){
-  try{localStorage.removeItem('ikram_video_url');}catch{}
-  renderVideoModal();
-  toast('Vidéo retirée.');
-}
-function openVideoModal(){
-  cvModalActive=false;videoModalActive=true;
-  document.querySelector('#projectModal .modal-box').classList.add('cv-wide');
-  renderVideoModal();
   document.getElementById('projectModal').classList.add('open');
 }
 function openCmd(){document.getElementById('cmdModal').classList.add('open');}
-function closeModal(id){
-  document.getElementById(id).classList.remove('open');
-  if(id==='projectModal'){
-    cvModalActive=false;
-    if(videoModalActive){videoModalActive=false;document.getElementById('modalContent').innerHTML='';}
-  }
-}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
 function jumpTo(sel){closeModal('cmdModal');document.querySelector(sel).scrollIntoView({behavior:'smooth'});}
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd();}if(e.key==='Escape'){closeModal('cmdModal');closeModal('projectModal');toggleAssistant(false);}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd();}if(e.key==='Escape'){closeModal('cmdModal');closeModal('projectModal');}});
 
 // MENU & CONTACT
-function toggleMenu(){
-  const nav=document.getElementById('navLinks');
-  const btn=document.getElementById('hamburger');
-  const open=nav.classList.toggle('open');
-  btn.classList.toggle('open',open);
-  btn.setAttribute('aria-expanded',open?'true':'false');
-}
-document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
-  document.getElementById('navLinks').classList.remove('open');
-  const btn=document.getElementById('hamburger');
-  btn.classList.remove('open');
-  btn.setAttribute('aria-expanded','false');
-}));
-let sendingContact=false;
-function setContactStatus(kind,text,mailtoUrl){
-  const box=document.getElementById('contactStatus');
-  if(!box)return;
-  box.className='contact-status'+(kind?' '+kind:'');
-  box.textContent='';
-  if(!kind){return;}
-  const p=document.createElement('div');
-  p.textContent=text;
-  box.appendChild(p);
-  if(mailtoUrl){
-    const row=document.createElement('div');
-    row.className='contact-fallback-row';
-    const a=document.createElement('a');
-    a.href=mailtoUrl;
-    a.className='cv-btn-sm primary';
-    a.textContent='Ouvrir votre messagerie ↗';
-    const cp=document.createElement('button');
-    cp.type='button';
-    cp.className='cv-btn-sm';
-    cp.textContent='Copier ikramelkarkadi@gmail.com';
-    cp.onclick=()=>copyText('ikramelkarkadi@gmail.com','Email copié !');
-    row.appendChild(a);
-    row.appendChild(cp);
-    box.appendChild(row);
-  }
-}
-function saveContactLocally(entry){
-  try{
-    const msgs=JSON.parse(localStorage.getItem('contact_messages')||'[]');
-    msgs.push({id:entry.id,name:entry.name,email:entry.email,org:entry.org,subject:entry.subject,message:entry.message,date:entry.date});
-    localStorage.setItem('contact_messages',JSON.stringify(msgs));
-    if(entry.subject==='Collaboration'||entry.subject==='Recherche'){
-      const cols=JSON.parse(localStorage.getItem('collab_requests')||'[]');
-      cols.push({id:entry.id,name:entry.name,email:entry.email,type:entry.subject,org:entry.org,message:entry.message,date:entry.date});
-      localStorage.setItem('collab_requests',JSON.stringify(cols));
-    }
-  }catch{}
-}
-async function sendMessage(){
-  if(sendingContact)return;
-  const nEl=document.getElementById('fname'),eEl=document.getElementById('femail'),oEl=document.getElementById('forg'),sEl=document.getElementById('fsubject'),mEl=document.getElementById('fmessage'),hEl=document.getElementById('fhoney'),btn=document.getElementById('fsubmitBtn');
-  if(hEl&&hEl.value.trim()){document.getElementById('contactForm').reset();return;}
-  const n=nEl.value.trim(),e=eEl.value.trim(),o=(oEl?oEl.value.trim():''),s=sEl.value,m=mEl.value.trim();
-  if(!n||!e||!m){
-    const msg='Veuillez renseigner votre nom, email et message.';
-    setContactStatus('err',msg);toast(msg);return;
-  }
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){
-    const msg='Veuillez saisir une adresse email valide.';
-    setContactStatus('err',msg);toast(msg);return;
-  }
-  const mailto=`mailto:ikramelkarkadi@gmail.com?subject=${encodeURIComponent('['+s+'] Message de '+n)}&body=${encodeURIComponent('Nom: '+n+'\nEmail: '+e+(o?'\nOrganisation: '+o:'')+'\n\n'+m)}`;
-  saveContactLocally({id:Date.now(),name:n,email:e,org:o,subject:s,message:m,date:new Date().toISOString()});
-  sendingContact=true;
-  if(btn){btn.disabled=true;btn.textContent='Envoi en cours...';}
-  setContactStatus('');
-  const ctrl=new AbortController();
-  const timer=setTimeout(()=>ctrl.abort(),12000);
-  try{
-    const res=await fetch('https://formsubmit.co/ajax/ikramelkarkadi@gmail.com',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      signal:ctrl.signal,
-      body:JSON.stringify({
-        name:n,
-        email:e,
-        organisation:o||'Non précisée',
-        objet:s,
-        message:m,
-        _subject:`[Portfolio] ${s} — ${n}`,
-        _replyto:e,
-        _template:'table',
-        _captcha:'false',
-        _honey:''
-      })
-    });
-    const data=await res.json().catch(()=>({}));
-    const rawMsg=String(data.message||'').toLowerCase();
-    if(res.ok&&(data.success===true||data.success==='true')){
-      nEl.value='';eEl.value='';if(oEl)oEl.value='';mEl.value='';
-      setContactStatus('ok','Message envoyé avec succès ! Ikram a bien reçu votre demande et vous répondra rapidement par email.');
-      toast('Message envoyé avec succès !');
-    }else if(rawMsg.includes('activat')||rawMsg.includes('confirm')){
-      setContactStatus('warn','Première activation requise : Ikram doit valider le lien envoyé par FormSubmit sur ikramelkarkadi@gmail.com (vérifiez boîte de réception ou spam). En attendant, vous pouvez aussi envoyer directement :',mailto);
-      toast('Activation requise une seule fois sur ikramelkarkadi@gmail.com');
-    }else{
-      setContactStatus('warn','Envoi automatique indisponible pour le moment. Vous pouvez envoyer votre message directement via votre messagerie :',mailto);
-      toast('Utilisez le bouton ci-dessous pour envoyer par email.');
-    }
-  }catch{
-    setContactStatus('warn','Impossible de joindre le service d\'envoi depuis ce réseau (ou en mode fichier local). Envoyez votre message directement :',mailto);
-    toast('Envoi direct indisponible — option messagerie affichée.');
-  }finally{
-    clearTimeout(timer);
-    sendingContact=false;
-    if(btn){btn.disabled=false;btn.textContent='Envoyer le Message →';}
-  }
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+function sendMessage(){
+  const n=document.getElementById('fname').value.trim(),e=document.getElementById('femail').value.trim(),s=document.getElementById('fsubject').value,m=document.getElementById('fmessage').value.trim();
+  if(!n||!e||!m){toast('⚠️ Please fill in your name, email, and message.');return;}
+  const msgs=JSON.parse(localStorage.getItem('contact_messages')||'[]');
+  msgs.push({id:Date.now(),name:n,email:e,subject:s,message:m,date:new Date().toISOString(),read:false});
+  localStorage.setItem('contact_messages',JSON.stringify(msgs));
+  document.getElementById('fname').value='';document.getElementById('femail').value='';document.getElementById('fmessage').value='';
+  toast('✅ Message sent! Saved to Admin Dashboard.');
 }
 
 // CHARTS + LIVE ML SIMULATOR
@@ -1824,519 +1017,101 @@ Chart.defaults.borderColor='rgba(255,255,255,.08)';
 const c1Ctx=document.getElementById('chart1').getContext('2d');
 const g1=c1Ctx.createLinearGradient(0,0,0,210);g1.addColorStop(0,'rgba(0,212,255,.85)');g1.addColorStop(1,'rgba(0,212,255,.1)');
 let cohortA=true;
-const chart1=new Chart(c1Ctx,{type:'bar',data:{labels:['F(0-9)','D(10-11)','C(12-13)','B(14-15)','A(16-20)'],datasets:[{label:'Étudiants',data:[12,25,35,48,30],backgroundColor:g1,borderRadius:8,borderSkipped:false}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(255,255,255,.05)'}},x:{grid:{display:false}}}}});
+const chart1=new Chart(c1Ctx,{type:'bar',data:{labels:['F(0-9)','D(10-11)','C(12-13)','B(14-15)','A(16-20)'],datasets:[{label:'Students',data:[12,25,35,48,30],backgroundColor:g1,borderRadius:8,borderSkipped:false}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(255,255,255,.05)'}},x:{grid:{display:false}}}}});
 function toggleDataset(){
   cohortA=!cohortA;
   chart1.data.datasets[0].data=cohortA?[12,25,35,48,30]:[8,18,40,52,38];
   chart1.update();
-  toast(cohortA?'Affichage Cohorte Maths':'Affichage Cohorte Portugais');
+  toast(cohortA?'📊 Showing Cohort 2024 (Math)':'📊 Showing Cohort 2024 (Portuguese)');
 }
 
-new Chart(document.getElementById('chart2'),{type:'bar',data:{labels:['Logistique','Arbre Décision','Random Forest','SVM','KNN'],datasets:[{label:'Précision %',data:[78,82,89,86,80],backgroundColor:['rgba(0,212,255,.7)','rgba(124,58,237,.7)','rgba(0,255,136,.85)','rgba(247,37,133,.7)','rgba(0,212,255,.4)'],borderRadius:8,borderSkipped:false}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{min:60,max:100,grid:{color:'rgba(255,255,255,.05)'}},y:{grid:{display:false}}}}});
+new Chart(document.getElementById('chart2'),{type:'bar',data:{labels:['Logistic','Decision Tree','Random Forest','SVM','KNN'],datasets:[{label:'Accuracy %',data:[78,82,89,86,80],backgroundColor:['rgba(0,212,255,.7)','rgba(124,58,237,.7)','rgba(0,255,136,.85)','rgba(247,37,133,.7)','rgba(0,212,255,.4)'],borderRadius:8,borderSkipped:false}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{min:60,max:100,grid:{color:'rgba(255,255,255,.05)'}},y:{grid:{display:false}}}}});
 
-new Chart(document.getElementById('chart3'),{type:'radar',data:{labels:['Python','ML/IA','SQL','Visualisation','Big Data','Dev Web'],datasets:[{label:'Niveau',data:[90,82,85,80,65,75],fill:true,backgroundColor:'rgba(0,212,255,.14)',borderColor:'rgba(0,212,255,.9)',pointBackgroundColor:'#00d4ff',pointRadius:5}]},options:{scales:{r:{grid:{color:'rgba(255,255,255,.08)'},angleLines:{color:'rgba(255,255,255,.08)'},pointLabels:{color:'rgba(255,255,255,.75)',font:{size:11}},ticks:{display:false}}},plugins:{legend:{display:false}}}});
+new Chart(document.getElementById('chart3'),{type:'radar',data:{labels:['Python','ML/AI','SQL','Visualization','Big Data','Web Dev'],datasets:[{label:'Skill Level',data:[90,82,85,80,65,75],fill:true,backgroundColor:'rgba(0,212,255,.14)',borderColor:'rgba(0,212,255,.9)',pointBackgroundColor:'#00d4ff',pointRadius:5}]},options:{scales:{r:{grid:{color:'rgba(255,255,255,.08)'},angleLines:{color:'rgba(255,255,255,.08)'},pointLabels:{color:'rgba(255,255,255,.75)',font:{size:11}},ticks:{display:false}}},plugins:{legend:{display:false}}}});
 
 const g4ctx=document.getElementById('chart4').getContext('2d');
 const g4=g4ctx.createLinearGradient(0,0,0,210);g4.addColorStop(0,'rgba(124,58,237,.45)');g4.addColorStop(1,'rgba(124,58,237,.0)');
-const chart4=new Chart(g4ctx,{type:'line',data:{labels:['1h','2h','4h','6h','8h','10h','12h','15h'],datasets:[{label:'Score Prédit',data:[9.5,11,13,15.1,16.5,17.5,18.4,19.2],fill:true,backgroundColor:g4,borderColor:'rgba(124,58,237,.95)',tension:.4,pointBackgroundColor:'#00d4ff',pointRadius:5}]},options:{plugins:{legend:{display:false}},scales:{y:{min:0,max:20,grid:{color:'rgba(255,255,255,.05)'}},x:{grid:{display:false}}}}});
+const chart4=new Chart(g4ctx,{type:'line',data:{labels:['1h','2h','4h','6h','8h','10h','12h','15h'],datasets:[{label:'Predicted Score',data:[9.5,11,13,15.1,16.5,17.5,18.4,19.2],fill:true,backgroundColor:g4,borderColor:'rgba(124,58,237,.95)',tension:.4,pointBackgroundColor:'#00d4ff',pointRadius:5}]},options:{plugins:{legend:{display:false}},scales:{y:{min:0,max:20,grid:{color:'rgba(255,255,255,.05)'}},x:{grid:{display:false}}}}});
 
 function updateSim(){
   const study=+document.getElementById('slStudy').value;
   const g1v=+document.getElementById('slG1').value;
   const abs=+document.getElementById('slAbs').value;
-  document.getElementById('valStudy').textContent=study+'h / sem.';
+  document.getElementById('valStudy').textContent=study+'h / week';
   document.getElementById('valG1').textContent=g1v+' / 20';
-  document.getElementById('valAbs').textContent=abs+' jours';
+  document.getElementById('valAbs').textContent=abs+' days';
   const pred=Math.max(0,Math.min(20,0.72*g1v+0.36*study-0.18*abs+2.9));
   document.getElementById('simScore').textContent=pred.toFixed(1);
   const badge=document.getElementById('simBadge');
-  if(pred>=16){badge.textContent='Mention A · Excellent';badge.style.color='#00ff88';}
-  else if(pred>=14){badge.textContent='Mention B · Très Bon Niveau';badge.style.color='#00d4ff';}
-  else if(pred>=11){badge.textContent='Mention C · En Progression';badge.style.color='#f59e0b';}
-  else{badge.textContent='À Renforcer · Augmenter les heures d\'étude';badge.style.color='#f72585';}
+  if(pred>=16){badge.textContent='Grade A · Excellent';badge.style.color='#00ff88';}
+  else if(pred>=14){badge.textContent='Grade B · Strong Performance';badge.style.color='#00d4ff';}
+  else if(pred>=11){badge.textContent='Grade C · Solid Progress';badge.style.color='#f59e0b';}
+  else{badge.textContent='Needs Support · Increase Study Hours';badge.style.color='#f72585';}
   chart4.data.datasets[0].data=[1,2,4,6,8,10,12,15].map(h=>+Math.max(0,Math.min(20,0.72*g1v+0.36*h-0.18*abs+2.9)).toFixed(1));
   chart4.update('none');
 }
 updateSim();
 
-// INTERACTIVE ML PIPELINE VISUALIZER
-const pipeData=[
-  {
-    title:'01 · Nettoyage & Préparation (Data Cleaning)',
-    desc:'Vérification de l\'intégrité des entrées, suppression des doublons, traitement des valeurs aberrantes et encodage des variables catégorielles (One-Hot / Label Encoding).',
-    pills:['0 Valeur Manquante','Encodage Catégoriel','Contrôle Qualité'],
-    code:`# 1. Nettoyage & Encodage\ndf = df.drop_duplicates()\ndf = pd.get_dummies(df, drop_first=True)\nassert df.isna().sum().sum() == 0`
-  },
-  {
-    title:'02 · Ingénierie des Variables (Feature Engineering)',
-    desc:'Sélection des variables les plus corrélées à la réussite (notes précédentes, temps d\'étude, absences) et standardisation des échelles numériques.',
-    pills:['Corrélation r = 0.83','StandardScaler','Sélection K-Best'],
-    code:`# 2. Sélection & Normalisation\nfeatures = ['G1', 'G2', 'studytime', 'absences']\nX_scaled = StandardScaler().fit_transform(X[features])`
-  },
-  {
-    title:'03 · Découpage & Validation Croisée (5-Fold CV)',
-    desc:'Séparation stratifiée en 80% pour l\'apprentissage et 20% pour le test final, combinée à une validation croisée à 5 plis pour éviter tout biais.',
-    pills:['Train 80% / Test 20%','5-Fold Cross-Validation','Stratified Split'],
-    code:`# 3. Découpage & Validation Croisée\nX_tr, X_te, y_tr, y_te = train_test_split(\n    X_scaled, y, test_size=0.2, random_state=42\n)`
-  },
-  {
-    title:'04 · Entraînement Random Forest (100 Arbres)',
-    desc:'Construction d\'un ensemble de 100 arbres de décision indépendants (Bagging + sélection aléatoire de variables) afin de réduire la variance et le surapprentissage.',
-    pills:['n_estimators = 100','Critère : Gini','Anti-Overfitting'],
-    code:`# 4. Modèle Random Forest\nrf = RandomForestClassifier(\n    n_estimators=100, max_depth=8, random_state=42\n)\nrf.fit(X_tr, y_tr)`
-  },
-  {
-    title:'05 · Évaluation & Performance Finale (89.0%)',
-    desc:'Prédiction sur le jeu de test jamais vu : Random Forest obtient les meilleurs résultats face à SVM (86%), Arbre de Décision (82%) et KNN (80%).',
-    pills:['Accuracy : 89.0%','F1-Score : 0.88','Meilleur Modèle'],
-    isFinal:true,
-    code:`# 5. Évaluation sur Test Set\ny_pred = rf.predict(X_te)\n# Accuracy: 89.0% | F1-Score: 0.88`
+// LIVE CSV DATA EXPLORER
+let csvHeaders=[],csvRowsData=[],csvChartInst=null;
+function parseAndLoadCSV(text){
+  const lines=text.trim().split(/\r?\n/).filter(Boolean);
+  if(lines.length<2){toast('⚠️ CSV needs header + at least 1 row.');return;}
+  csvHeaders=lines[0].split(',').map(h=>h.trim());
+  csvRowsData=lines.slice(1).map(l=>l.split(',').map(v=>v.trim()));
+  let nulls=0;
+  csvRowsData.forEach(r=>r.forEach(v=>{if(v===''||v.toLowerCase()==='na'||v.toLowerCase()==='null')nulls++;}));
+  document.getElementById('csvRows').textContent=csvRowsData.length;
+  document.getElementById('csvCols').textContent=csvHeaders.length;
+  document.getElementById('csvNulls').textContent=nulls;
+  const sel=document.getElementById('csvColSelect');
+  sel.innerHTML=csvHeaders.map((h,i)=>`<option value="${i}">${h}</option>`).join('');
+  renderCSVChart();
+}
+function renderCSVChart(){
+  const idx=+document.getElementById('csvColSelect').value||0;
+  const vals=csvRowsData.map(r=>parseFloat(r[idx])).filter(v=>!isNaN(v));
+  const ctxCsv=document.getElementById('csvChart').getContext('2d');
+  if(csvChartInst)csvChartInst.destroy();
+  if(vals.length){
+    const mean=(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(2);
+    document.getElementById('csvMean').textContent=mean;
+    csvChartInst=new Chart(ctxCsv,{type:'bar',data:{labels:vals.slice(0,20).map((_,i)=>'#'+(i+1)),datasets:[{label:csvHeaders[idx],data:vals.slice(0,20),backgroundColor:'rgba(0,212,255,0.65)',borderRadius:6}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(255,255,255,0.05)'}},x:{grid:{display:false}}}}});
+  } else {
+    document.getElementById('csvMean').textContent='Text';
+    const counts={};csvRowsData.forEach(r=>{const k=r[idx]||'Empty';counts[k]=(counts[k]||0)+1;});
+    csvChartInst=new Chart(ctxCsv,{type:'bar',data:{labels:Object.keys(counts).slice(0,10),datasets:[{data:Object.values(counts).slice(0,10),backgroundColor:'rgba(124,58,237,0.7)',borderRadius:6}]},options:{plugins:{legend:{display:false}}}});
   }
-];
-let pipeTimer=null;
-function selectPipe(idx){
-  const steps=document.querySelectorAll('#pipeSteps .pipe-step');
-  steps.forEach((s,i)=>{
-    s.classList.toggle('active',i===idx);
-    s.classList.toggle('done',i<idx||(idx===4&&i===4));
-  });
-  const d=pipeData[idx];
-  document.getElementById('pipeDetail').innerHTML=`
-    <div>
-      <h4 style="font-size:1.05rem;color:var(--text);margin-bottom:8px">${d.title}</h4>
-      <p style="font-size:.86rem;color:var(--muted);line-height:1.65;margin:0">${d.desc}</p>
-      <div class="pipe-metrics">${d.pills.map(p=>`<span class="pipe-pill${d.isFinal?' green':''}">${p}</span>`).join('')}</div>
-    </div>
-    <pre class="pipe-code">${d.code}</pre>
-  `;
 }
-function playPipeline(){
-  if(pipeTimer){clearInterval(pipeTimer);pipeTimer=null;}
-  const btn=document.getElementById('pipePlayBtn');
-  btn.textContent='⏳ Simulation en cours...';
-  let step=0;
-  selectPipe(0);
-  pipeTimer=setInterval(()=>{
-    step++;
-    if(step>=pipeData.length){
-      clearInterval(pipeTimer);pipeTimer=null;
-      btn.textContent='▶ Simuler l\'Entraînement';
-      toast('Pipeline terminé : Random Forest prêt (89.0% Précision) !');
-      return;
-    }
-    selectPipe(step);
-  },1200);
+function handleCSVUpload(input){
+  const f=input.files&&input.files[0];if(!f)return;
+  const r=new FileReader();r.onload=e=>{parseAndLoadCSV(e.target.result);toast('✅ Loaded '+f.name);};r.readAsText(f);
 }
-selectPipe(0);
+function loadSampleCSV(){
+  const sample=`Student,StudyHours,Absences,G1,G3\nS1,6,2,14,15.5\nS2,3,8,10,10.2\nS3,10,0,17,18.4\nS4,5,4,12,13.1\nS5,8,1,15,16.8\nS6,2,12,8,7.5\nS7,7,2,14,15.2\nS8,9,0,16,17.6\nS9,4,6,11,11.4\nS10,11,1,18,19.0`;
+  parseAndLoadCSV(sample);
+  toast('⚡ Sample UCI Student Dataset loaded!');
+}
+loadSampleCSV();
 
-// RECRUITER AI ASSISTANT
-const IK_BOT_UI={
-  fr:{
-    title:'Assistant Ikram · IA',
-    sub:'Réponses directes · Portfolio',
-    placeholder:'Posez une question sur Ikram...',
-    welcome:'Bonjour ! Je suis l\'assistant d\'<b>Ikram Elkarkadi</b>. Posez-moi une question sur sa formation, son stage chez <b>Ménara Holding</b>, ses projets ML/Data, ses compétences ou son CV.',
-    chips:[
-      {label:'Formation',q:'Quelle est sa formation ?'},
-      {label:'Stage Ménara',q:'Parle-moi du stage Ménara Holding'},
-      {label:'Projets ML',q:'Quels sont ses projets ML et Data ?'},
-      {label:'PFE Absences',q:'Détails sur le système de gestion des absences'},
-      {label:'Stack Tech',q:'Quelles compétences techniques maîtrise-t-elle ?'},
-      {label:'CV & Contact',q:'Comment voir son CV et la contacter ?'}
-    ]
-  },
-  en:{
-    title:'Ikram Assistant · AI',
-    sub:'Instant Q&A · Portfolio',
-    placeholder:'Ask anything about Ikram...',
-    welcome:'Hello! I\'m <b>Ikram Elkarkadi</b>\'s portfolio assistant. Ask me about her education, <b>Ménara Holding</b> internship, ML/Data projects, tech stack, or CV.',
-    chips:[
-      {label:'Education',q:'What is her education background?'},
-      {label:'Ménara Internship',q:'Tell me about the Ménara Holding internship'},
-      {label:'ML Projects',q:'What are her Machine Learning projects?'},
-      {label:'Attendance PFE',q:'Tell me about the attendance management system'},
-      {label:'Tech Stack',q:'What technical skills does she have?'},
-      {label:'CV & Contact',q:'How can I view her CV and contact her?'}
-    ]
-  }
-};
-const IK_BOT_ACTIONS={
-  open_cv:{fr:'Voir / Imprimer CV (PDF)',en:'View / Print CV (PDF)'},
-  open_menara:{fr:'Présentation Ménara ↗',en:'Ménara Showcase ↗'},
-  proj_ml:{fr:'Fiche Projet ML',en:'ML Project Details'},
-  proj_abs:{fr:'Fiche Gestion Absences',en:'Attendance Details'},
-  goto_projects:{fr:'Explorer Projets',en:'Explore Projects'},
-  goto_datalab:{fr:'Simulateur ML',en:'Live ML Simulator'},
-  goto_skills:{fr:'Matrice Compétences',en:'Skills Matrix'},
-  goto_contact:{fr:'Formulaire Contact',en:'Contact Form'},
-  copy_email:{fr:'Copier Email',en:'Copy Email'},
-  open_github:{fr:'GitHub ↗',en:'GitHub ↗'},
-  open_linkedin:{fr:'LinkedIn ↗',en:'LinkedIn ↗'}
-};
-const IK_BOT_RULES=[
-  {
-    id:'menara',
-    keys:[['menara',4],['marrakech',3],['immobil',3],['laravel',3],['liza',3],['price simulator',3],['security hub',3],['leaflet',2],['latence',2],['latency',2],['stage',2],['internship',2],['bi',1]],
-    fr:'Chez <b>Ménara Holding (Marrakech · Juin 2026)</b>, Ikram a conçu une plateforme web décisionnelle Full-Stack (<b>PHP / Laravel MVC</b>, <b>MySQL</b>, <b>Chart.js</b>, <b>Leaflet.js</b>) incluant un Hub Analytique, <b>AI Price Simulator</b>, l\'assistant <b>LIZA AI</b>, un pipeline de Data Cleaning (100% intégrité) et un Security Hub — réduisant la latence SQL de <b>40%</b>.',
-    en:'During her internship at <b>Ménara Holding (Marrakech · June 2026)</b>, Ikram built a full-stack BI real estate web platform (<b>PHP / Laravel MVC</b>, <b>MySQL</b>, <b>Chart.js</b>, <b>Leaflet.js</b>) featuring an Analytics Hub, <b>AI Price Simulator</b>, <b>LIZA AI</b> assistant, automated Data Cleaning, Security Hub, and <b>40% lower SQL latency</b>.',
-    acts:['open_menara','goto_projects']
-  },
-  {
-    id:'ml',
-    keys:[['random forest',4],['uci',4],['machine learning',3],['ml',2],['svm',3],['knn',3],['performance',3],['etudiant',2],['student',2],['simulateur',2],['simulator',2],['data lab',3],['eda',2],['projet',1],['project',1]],
-    fr:'Son projet phare <b>Analyse de Performance des Étudiants</b> (dataset UCI, 649 lignes, 33 colonnes) compare 5 algorithmes avec validation croisée 5-Fold : <b>Random Forest atteint 89.0% de précision (F1 : 0.88)</b> devant SVM (86%), Arbre de Décision (82%), KNN (80%) et Régression Logistique (78%). Vous pouvez même tester son Simulateur ML en direct sur cette page.',
-    en:'Her flagship <b>Student Performance Analysis</b> project (UCI dataset, 649 rows, 33 features) benchmarks 5 classifiers with 5-fold cross-validation: <b>Random Forest achieves 89.0% accuracy (F1: 0.88)</b> ahead of SVM (86%), Decision Tree (82%), KNN (80%), and Logistic Regression (78%). You can also test her live ML Simulator on this page.',
-    acts:['proj_ml','goto_datalab']
-  },
-  {
-    id:'attendance',
-    keys:[['absence',4],['presence',4],['attendance',4],['pfe',4],['automat',2],['alerte',2],['alert',2]],
-    fr:'Son <b>Système de Gestion des Absences</b> automatise le pointage par séance/module, stocke les données dans une base SQL relationnelle, déclenche des alertes d\'absence automatiques et génère des rapports récapitulatifs <b>PDF en un clic</b>.',
-    en:'Her <b>Attendance Management System</b> automates session/module attendance tracking in a relational SQL database, triggers automated absence alerts, and generates <b>one-click PDF summary reports</b>.',
-    acts:['proj_abs','goto_projects']
-  },
-  {
-    id:'formation',
-    keys:[['formation',4],['diplome',4],['diploma',4],['education',4],['licence',4],['bachelor',4],['dut',4],['cadi ayyad',3],['est',2],['kelaa',2],['etude',3],['study',2],['parcours',2]],
-    fr:'Ikram prépare actuellement une <b>Licence / Bachelor en Science des Données (SD)</b> (2026–2027) à l\'<b>EST Kelaâ des Sraghna · Université Cadi Ayyad</b>, après avoir obtenu son <b>DUT en Ingénierie des Données</b> (2024–2026) dans le même établissement.',
-    en:'Ikram is pursuing a <b>Bachelor in Data Science (SD)</b> (2026–2027) at <b>EST Kelaâ des Sraghna · Cadi Ayyad University</b>, following her <b>DUT in Data Engineering</b> (2024–2026) at the same institution.',
-    acts:['open_cv','goto_projects']
-  },
-  {
-    id:'skills',
-    keys:[['competence',4],['skill',4],['stack',4],['tech',3],['python',3],['pandas',3],['scikit',3],['sql',2],['power bi',3],['tableau',2],['spark',3],['hadoop',3],['mongodb',3],['tensorflow',3],['git',2],['html',2],['css',2],['javascript',2],['r',2],['outil',2],['tool',2]],
-    fr:'Sa stack principale : <b>Python (90%)</b>, <b>Pandas/NumPy (92%)</b>, <b>Scikit-learn (88%)</b>, <b>SQL / MySQL (85% / 82%)</b>, <b>Power BI / Tableau (75%)</b>, <b>Matplotlib/Seaborn (85%)</b>, <b>MongoDB (72%)</b>, <b>Hadoop/Spark (65%)</b>, <b>PHP/Laravel (75%)</b>, <b>R (70%)</b> et <b>Git/GitHub (85%)</b>.',
-    en:'Core stack: <b>Python (90%)</b>, <b>Pandas/NumPy (92%)</b>, <b>Scikit-learn (88%)</b>, <b>SQL / MySQL (85% / 82%)</b>, <b>Power BI / Tableau (75%)</b>, <b>Matplotlib/Seaborn (85%)</b>, <b>MongoDB (72%)</b>, <b>Hadoop/Spark (65%)</b>, <b>PHP/Laravel (75%)</b>, <b>R (70%)</b>, and <b>Git/GitHub (85%)</b>.',
-    acts:['goto_skills','goto_datalab']
-  },
-  {
-    id:'languages',
-    keys:[['langue',4],['language',4],['arabe',3],['arabic',3],['francais',3],['french',3],['anglais',3],['english',3]],
-    fr:'Ikram maîtrise 3 langues : <b>Arabe (Maternel)</b>, <b>Français (Courant)</b> et <b>Anglais (Professionnel)</b> pour la communication technique et la rédaction de rapports analytiques.',
-    en:'Ikram speaks 3 languages: <b>Arabic (Native)</b>, <b>French (Fluent)</b>, and <b>English (Professional)</b> for technical communication and analytical reporting.',
-    acts:['open_cv']
-  },
-  {
-    id:'cv',
-    keys:[['cv',4],['resume',4],['pdf',3],['imprim',3],['print',3],['telecharg',3],['download',3]],
-    fr:'Vous pouvez ouvrir la section <b>Voir / Imprimer CV (PDF)</b> pour importer un CV PDF, le visualiser page par page, le télécharger ou l\'imprimer proprement au format PDF.',
-    en:'You can open the <b>View / Print CV (PDF)</b> modal to load, preview page-by-page, download, or cleanly print a CV as PDF.',
-    acts:['open_cv']
-  },
-  {
-    id:'contact',
-    keys:[['contact',4],['email',4],['mail',4],['linkedin',4],['github',4],['disponible',3],['available',3],['joindre',3],['reach',3],['recrut',3],['hire',3],['opportunit',2],['bonjour',1],['salut',1],['hello',1],['hi',1]],
-    fr:'Ikram est <b>disponible pour des stages et collaborations en Data Science / ML / BI</b>. Email : <b>ikramelkarkadi@gmail.com</b> · Basée à Kelaâ des Sraghna, Maroc.',
-    en:'Ikram is <b>available for Data Science, ML & BI internships and collaborations</b>. Email: <b>ikramelkarkadi@gmail.com</b> · Based in Kelaâ des Sraghna, Morocco.',
-    acts:['copy_email','goto_contact','open_linkedin','open_github']
-  }
-];
-let ikBotOpen=false,ikBotLang='fr',ikBotInit=false;
-
-function ikNormText(s){
-  return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+// AI ASSISTANT WITH VOICE
+let aiVoice=true;
+function toggleAI(){const b=document.getElementById('aiBox');b.style.display=b.style.display==='none'?'block':'none';}
+function askAI(preset){
+  const inp=document.getElementById('aiIn');
+  const q=(preset||inp.value).trim();if(!q)return;
+  if(!preset)inp.value='';
+  const box=document.getElementById('aiMsgs');
+  box.innerHTML+=`<div style="align-self:flex-end;background:linear-gradient(135deg,#00d4ff,#7c3aed);color:#fff;padding:8px 12px;border-radius:12px;max-width:85%">${q}</div>`;
+  const ql=q.toLowerCase();
+  let ans="Ikram Elkarkadi is a Bachelor in Data Science student at EST Kelaâ des Sraghna (Université Cadi Ayyad), skilled in Python, SQL, Scikit-learn & BI.";
+  if(ql.includes('accuracy')||ql.includes('ml')||ql.includes('model'))ans="Her Random Forest model on the UCI Student Performance dataset achieved 89% accuracy (F1-Score 0.88), beating SVM (86%) and Decision Tree (82%).";
+  else if(ql.includes('menara')||ql.includes('intern')||ql.includes('stage'))ans="During her internship at Ménara Holding in Marrakech, she built a full-stack real estate BI platform and cut SQL query latency by 40%.";
+  else if(ql.includes('contact')||ql.includes('email'))ans="You can reach Ikram at ikramelkarkadi@gmail.com or via LinkedIn & GitHub (@Ikram-Elkarkadi).";
+  box.innerHTML+=`<div style="background:rgba(255,255,255,0.06);padding:9px 12px;border-radius:12px;color:var(--text);max-width:90%">${ans}</div>`;
+  box.scrollTop=box.scrollHeight;
+  if(aiVoice&&'speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(ans);u.lang='en-US';window.speechSynthesis.speak(u);}
 }
-function runAssistantAction(act){
-  if(act==='open_cv')openCV();
-  else if(act==='open_menara')window.open('menara-holding.html','_blank','noopener');
-  else if(act==='proj_ml')openProject(0);
-  else if(act==='proj_abs')openProject(2);
-  else if(act==='goto_projects')document.querySelector('#projects').scrollIntoView({behavior:'smooth'});
-  else if(act==='goto_datalab')document.querySelector('#datalab').scrollIntoView({behavior:'smooth'});
-  else if(act==='goto_skills')document.querySelector('#skills').scrollIntoView({behavior:'smooth'});
-  else if(act==='goto_contact')document.querySelector('#contact').scrollIntoView({behavior:'smooth'});
-  else if(act==='copy_email')copyText('ikramelkarkadi@gmail.com',ikBotLang==='en'?'Email copied!':'Email copié !');
-  else if(act==='open_github')window.open('https://github.com/Ikram-Elkarkadi','_blank','noopener');
-  else if(act==='open_linkedin')window.open('https://linkedin.com/in/ikram-elkarkadi/','_blank','noopener');
-}
-const IK_WORD_EXACT=new Set(['bi','ml','est','hi','cv','dut','uci','svm','knn','eda','pfe','sql','git','html','css','r']);
-function ikMatchKw(q,kw){
-  if(IK_WORD_EXACT.has(kw))return new RegExp('(^|[^a-z0-9])'+kw+'([^a-z0-9]|$)').test(q);
-  return q.includes(kw);
-}
-function getAssistantReply(raw){
-  const q=ikNormText(raw);
-  let best=null,bestScore=0;
-  for(const rule of IK_BOT_RULES){
-    let score=0;
-    for(const [kw,w] of rule.keys){
-      if(ikMatchKw(q,kw))score+=w;
-    }
-    if(score>bestScore){bestScore=score;best=rule;}
-  }
-  if(best&&bestScore>0){
-    return {html:best[ikBotLang],acts:best.acts};
-  }
-  return ikBotLang==='en'
-    ?{html:'I can tell you about Ikram\'s <b>education</b>, her <b>Ménara Holding internship (-40% SQL latency)</b>, her <b>ML projects (89% Random Forest)</b>, her <b>tech stack</b>, or her <b>CV & contact</b>.',acts:['open_cv','goto_projects','copy_email']}
-    :{html:'Je peux vous renseigner sur la <b>formation</b> d\'Ikram, son <b>stage chez Ménara Holding (-40% latence SQL)</b>, ses <b>projets ML (89% Random Forest)</b>, sa <b>stack technique</b> ou son <b>CV & contact</b>.',acts:['open_cv','goto_projects','copy_email']};
-}
-function appendAssistantMsg(role,content,acts){
-  const body=document.getElementById('ikChatBody');
-  const msg=document.createElement('div');
-  msg.className='ik-msg '+role;
-  if(role==='user'){
-    msg.textContent=content;
-  }else{
-    msg.innerHTML=content;
-    if(acts&&acts.length){
-      const row=document.createElement('div');
-      row.className='ik-msg-actions';
-      acts.forEach(a=>{
-        const def=IK_BOT_ACTIONS[a];if(!def)return;
-        const b=document.createElement('button');
-        b.type='button';
-        b.className='ik-act-btn';
-        b.textContent=def[ikBotLang];
-        b.onclick=()=>runAssistantAction(a);
-        row.appendChild(b);
-      });
-      msg.appendChild(row);
-    }
-  }
-  body.appendChild(msg);
-  body.scrollTop=body.scrollHeight;
-  return msg;
-}
-function renderAssistantChrome(){
-  const cfg=IK_BOT_UI[ikBotLang];
-  document.getElementById('ikChatTitle').textContent=cfg.title;
-  document.getElementById('ikChatSub').textContent=cfg.sub;
-  document.getElementById('ikChatInput').placeholder=cfg.placeholder;
-  document.getElementById('ikLangFr').classList.toggle('active',ikBotLang==='fr');
-  document.getElementById('ikLangEn').classList.toggle('active',ikBotLang==='en');
-  const chips=document.getElementById('ikChatChips');
-  chips.innerHTML='';
-  cfg.chips.forEach(c=>{
-    const b=document.createElement('button');
-    b.type='button';
-    b.className='ik-chip';
-    b.textContent=c.label;
-    b.onclick=()=>askAssistant(c.q);
-    chips.appendChild(b);
-  });
-}
-function resetAssistant(){
-  document.getElementById('ikChatBody').innerHTML='';
-  renderAssistantChrome();
-  appendAssistantMsg('bot',IK_BOT_UI[ikBotLang].welcome,['open_cv','goto_projects']);
-}
-function setAssistantLang(lang){
-  if(lang!=='fr'&&lang!=='en'||lang===ikBotLang)return;
-  ikBotLang=lang;
-  resetAssistant();
-}
-function askAssistant(text){
-  const q=String(text||'').trim();
-  if(!q)return;
-  if(!ikBotInit){ikBotInit=true;resetAssistant();}
-  appendAssistantMsg('user',q);
-  const body=document.getElementById('ikChatBody');
-  const typing=document.createElement('div');
-  typing.className='ik-msg bot';
-  typing.innerHTML='<span class="ik-typing"><span></span><span></span><span></span></span>';
-  body.appendChild(typing);
-  body.scrollTop=body.scrollHeight;
-  setTimeout(()=>{
-    typing.remove();
-    const res=getAssistantReply(q);
-    appendAssistantMsg('bot',res.html,res.acts);
-  },200);
-}
-function submitAssistantInput(){
-  const inp=document.getElementById('ikChatInput');
-  const val=inp.value.trim();
-  if(!val)return;
-  inp.value='';
-  askAssistant(val);
-}
-function toggleAssistant(force){
-  ikBotOpen=typeof force==='boolean'?force:!ikBotOpen;
-  const box=document.getElementById('ikChatBox'),fab=document.getElementById('ikChatFab');
-  box.classList.toggle('open',ikBotOpen);
-  fab.setAttribute('aria-expanded',ikBotOpen?'true':'false');
-  if(ikBotOpen){
-    if(!ikBotInit){ikBotInit=true;resetAssistant();}
-    setTimeout(()=>document.getElementById('ikChatInput').focus(),120);
-  }
-}
-renderAssistantChrome();
-
-// HORIZONTAL INTERACTIVE EXPERIENCE STEPPER
-const expData=[
-  {
-    badge:'DIPLÔME OBTENU · 2024–2026',
-    title:'DUT en Ingénierie des Données',
-    org:'EST Kelaâ des Sraghna · Université Cadi Ayyad, Maroc',
-    lead:'Socle technique complet en bases de données, génie logiciel, algorithmique et systèmes d\'information.',
-    metrics:[
-      {val:'SQL / MCD',lbl:'Modélisation & Requêtes'},
-      {val:'UML & GL',lbl:'Architecture Logicielle'},
-      {val:'Python & C',lbl:'Algorithmique & POO'},
-      {val:'Réseaux',lbl:'Systèmes & Sécurité'}
-    ],
-    tags:['SQL / MCD / MLD','Algorithmes','Génie Logiciel','UML'],
-    barsTitle:'Piliers du Diplôme DUT',
-    bars:[
-      {name:'Bases de Données & SQL',pct:90},
-      {name:'Algorithmique & Python',pct:88},
-      {name:'Génie Logiciel & UML',pct:85},
-      {name:'Réseaux & Systèmes',pct:80}
-    ]
-  },
-  {
-    badge:'EXPÉRIENCE PRO · JUIN 2026',
-    title:'Stagiaire Data & Développeuse Web — Actifs Immobiliers',
-    org:'Ménara Holding · Marrakech, Maroc',
-    lead:'Plateforme décisionnelle Full-Stack Laravel pour piloter le patrimoine immobilier, simuler les prix et sécuriser les flux.',
-    metrics:[
-      {val:'-40%',lbl:'Latence SQL optimisée'},
-      {val:'100%',lbl:'Intégrité Pipeline CSV'},
-      {val:'LIZA AI',lbl:'Assistant & Price Simulator'},
-      {val:'Security Hub',lbl:'Audit Logs Immuables'}
-    ],
-    tags:['Laravel MVC','MySQL','Chart.js','Leaflet.js','LIZA AI','Security Hub'],
-    cta:{label:'Voir la Présentation & Photos Réelles ↗',href:'menara-holding.html'},
-    photo:{src:'assets/p26_fig1.jpeg',cap:'Hub Analytique KPI · Ménara Holding',href:'menara-holding.html'}
-  },
-  {
-    badge:'EN COURS · 2026–2027',
-    title:'Licence / Bachelor en Science des Données (SD)',
-    org:'EST Kelaâ des Sraghna · Université Cadi Ayyad, Maroc',
-    lead:'Spécialisation avancée en Machine Learning, Big Data distribué, statistique inférentielle et analytique décisionnelle.',
-    metrics:[
-      {val:'ML & IA',lbl:'Random Forest · SVM · DL'},
-      {val:'Big Data',lbl:'Hadoop · Spark · NoSQL'},
-      {val:'89.0%',lbl:'Record Modèle ML (UCI)'},
-      {val:'BI & Viz',lbl:'Power BI · Seaborn · Chart.js'}
-    ],
-    tags:['Machine Learning','Big Data','Python','Statistiques'],
-    barsTitle:'Spécialisation Licence SD',
-    bars:[
-      {name:'Machine Learning & EDA',pct:90},
-      {name:'Statistiques & Modélisation',pct:86},
-      {name:'Big Data (Spark / MongoDB)',pct:75},
-      {name:'Business Intelligence',pct:84}
-    ]
-  }
-];
-let currentExp=2;
-function selectExp(idx){
-  currentExp=Math.max(0,Math.min(expData.length-1,idx));
-  document.querySelectorAll('#expStepper .exp-step').forEach((el,i)=>el.classList.toggle('active',i===currentExp));
-  const d=expData[currentExp];
-  const rightHtml=d.photo
-    ?`<a href="${d.photo.href}" style="text-decoration:none;display:block" class="exp-visual">
-        <img src="${d.photo.src}" alt="${d.photo.cap}"/>
-        <div class="exp-visual-cap"><span>${d.photo.cap}</span><span>Ouvrir ↗</span></div>
-      </a>`
-    :`<div class="exp-visual"><div class="exp-card-panel">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan);margin-bottom:14px;text-transform:uppercase">${d.barsTitle}</div>
-        ${d.bars.map(b=>`<div class="exp-bar-row"><div class="exp-bar-top"><span>${b.name}</span><span>${b.pct}%</span></div><div class="exp-bar-track"><div class="exp-bar-fill" style="width:${b.pct}%"></div></div></div>`).join('')}
-      </div></div>`;
-  document.getElementById('expStage').innerHTML=`
-    <div class="exp-stage-grid">
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--green);margin-bottom:6px;letter-spacing:1px">${d.badge}</div>
-        <h3 class="exp-stage-title">${d.title}</h3>
-        <div class="exp-stage-org">${d.org}</div>
-        <p class="exp-stage-lead">${d.lead}</p>
-        <div class="exp-metrics">
-          ${d.metrics.map(m=>`<div class="exp-metric"><div class="exp-metric-val">${m.val}</div><div class="exp-metric-lbl">${m.lbl}</div></div>`).join('')}
-        </div>
-        ${d.cta?`<div style="margin-bottom:12px"><a href="${d.cta.href}" class="btn-primary" style="display:inline-block;padding:10px 22px;font-size:.82rem">${d.cta.label}</a></div>`:''}
-        <div class="timeline-tags">${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-      </div>
-      <div>${rightHtml}</div>
-    </div>
-    <div class="exp-nav">
-      <button type="button" class="exp-nav-btn" onclick="selectExp(${currentExp-1})" ${currentExp===0?'disabled':''}>← Étape précédente</button>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted)">Étape ${currentExp+1} / ${expData.length}</span>
-      <button type="button" class="exp-nav-btn" onclick="selectExp(${currentExp+1})" ${currentExp===expData.length-1?'disabled':''}>Étape suivante →</button>
-    </div>
-  `;
-}
-selectExp(2);
-
-// WELCOME SPLASH GATE + CURTAIN, SEQUENTIAL Q&A & AUDIO
-let splashDismissed=false,splashAutoTimer=null;
-function playWelcomeAudio(){
-  try{
-    const AC=window.AudioContext||window.webkitAudioContext;
-    if(AC){
-      const ctx=new AC();
-      const notes=[523.25,659.25,783.99,987.77];
-      notes.forEach((freq,idx)=>{
-        const osc=ctx.createOscillator(),gain=ctx.createGain();
-        osc.type='sine';
-        osc.frequency.setValueAtTime(freq,ctx.currentTime+idx*0.09);
-        gain.gain.setValueAtTime(0.0001,ctx.currentTime+idx*0.09);
-        gain.gain.exponentialRampToValueAtTime(0.06,ctx.currentTime+idx*0.09+0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+idx*0.09+0.42);
-        osc.connect(gain);gain.connect(ctx.destination);
-        osc.start(ctx.currentTime+idx*0.09);
-        osc.stop(ctx.currentTime+idx*0.09+0.45);
-      });
-    }
-  }catch{}
-  try{
-    if('speechSynthesis' in window){
-      window.speechSynthesis.cancel();
-      const u=new SpeechSynthesisUtterance('Bienvenue sur le portfolio d\'Ikram Elkarkadi, spécialiste en Science des Données et Intelligence Artificielle.');
-      u.lang='fr-FR';u.rate=1.0;u.pitch=1.05;u.volume=0.85;
-      const voices=window.speechSynthesis.getVoices();
-      const fr=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('fr'));
-      if(fr)u.voice=fr;
-      setTimeout(()=>{try{window.speechSynthesis.speak(u);}catch{}},180);
-    }
-  }catch{}
-}
-function enterPortfolio(withAudio){
-  if(splashDismissed)return;
-  splashDismissed=true;
-  clearTimeout(splashAutoTimer);
-  try{sessionStorage.setItem('ik_splash_seen','1');}catch{}
-  if(withAudio)playWelcomeAudio();
-  const sp=document.getElementById('ikSplash');
-  document.body.classList.remove('splash-lock');
-  if(sp){
-    sp.classList.add('leaving');
-    setTimeout(()=>{sp.style.display='none';},600);
-  }
-}
-(function initSplashSequence(){
-  const sp=document.getElementById('ikSplash'),st=document.getElementById('ikSpStatus');
-  if(!sp)return;
-  if(document.documentElement.classList.contains('no-splash')){
-    splashDismissed=true;
-    document.body.classList.remove('splash-lock');
-    sp.style.display='none';
-    return;
-  }
-  try{sessionStorage.setItem('ik_splash_seen','1');}catch{}
-  setTimeout(()=>sp.classList.add('curtain-open'),400);
-  setTimeout(()=>{document.getElementById('ikQa0')?.classList.add('show');if(st)st.textContent='Question 1 / 4...';},1300);
-  setTimeout(()=>{document.getElementById('ikQa1')?.classList.add('show');if(st)st.textContent='Question 2 / 4...';},2000);
-  setTimeout(()=>{document.getElementById('ikQa2')?.classList.add('show');if(st)st.textContent='Question 3 / 4...';},2700);
-  setTimeout(()=>{document.getElementById('ikQa3')?.classList.add('show');if(st)st.textContent='Question 4 / 4 · Entrée dans le portfolio...';},3400);
-  splashAutoTimer=setTimeout(()=>enterPortfolio(false),6200);
-})();
-window.addEventListener('pageshow',e=>{
-  if(e.persisted){
-    splashDismissed=true;
-    document.documentElement.classList.add('no-splash');
-    document.body.classList.remove('splash-lock');
-    const sp=document.getElementById('ikSplash');
-    if(sp)sp.style.display='none';
-  }
-});
-document.addEventListener('keydown',e=>{
-  if(!splashDismissed&&(e.key==='Enter'||e.key==='Escape')){
-    if(document.activeElement&&document.activeElement.tagName==='INPUT')return;
-    enterPortfolio(e.key==='Enter');
-  }
-});
 </script>
-
 </body>
 </html>
