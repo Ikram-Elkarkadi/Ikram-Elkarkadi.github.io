@@ -1641,12 +1641,13 @@ function getStoredVideoUrl(){
 }
 function parseVideoEmbed(raw){
   const url=String(raw||'').trim();
+  if(!url)return null;
+  if(/^(https?:\/\/|assets\/)[^\s]+\.(mp4|webm|ogg)(\?.*)?$/i.test(url))return {kind:'video',src:url};
   if(!/^https?:\/\//i.test(url))return null;
   const yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,15})/);
   if(yt)return {kind:'iframe',src:`https://www.youtube.com/embed/${yt[1]}?rel=0`};
   const gd=url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/)||url.match(/drive\.google\.com\/open\?id=([A-Za-z0-9_-]+)/);
   if(gd)return {kind:'iframe',src:`https://drive.google.com/file/d/${gd[1]}/preview`};
-  if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url))return {kind:'video',src:url};
   return null;
 }
 function renderVideoModal(){
